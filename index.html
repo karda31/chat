@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -126,6 +125,23 @@ button { cursor:pointer; }
 .auth-form button:disabled {
     opacity:.6;
     cursor:wait;
+}
+
+.remember-row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#aab5c6;
+    font-size:13px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.remember-row input {
+    width:16px;
+    height:16px;
+    accent-color:#347fe5;
+    cursor:pointer;
 }
 
 .error {
@@ -391,6 +407,12 @@ button { cursor:pointer; }
         <form id="login-form" class="auth-form">
             <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
+
+            <label class="remember-row">
+                <input type="checkbox" id="remember-me" checked>
+                Bilgilerimi bu cihazda kaydet
+            </label>
+
             <button type="submit" id="login-button">Giriş Yap</button>
             <p id="login-error" class="error"></p>
         </form>
@@ -399,6 +421,12 @@ button { cursor:pointer; }
             <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
             <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
+
+            <label class="remember-row">
+                <input type="checkbox" id="remember-me-reg" checked>
+                Bilgilerimi bu cihazda kaydet
+            </label>
+
             <button type="submit" id="register-button">Hesap Oluştur</button>
             <p id="reg-error" class="error"></p>
         </form>
@@ -597,8 +625,16 @@ button { cursor:pointer; }
 
             const email = document.getElementById("login-email").value.trim();
             const password = document.getElementById("login-pass").value;
+            const remember = document.getElementById("remember-me").checked;
 
             try {
+                // Oturum kalıcılığı
+                await auth.setPersistence(
+                    remember
+                        ? firebase.auth.Auth.Persistence.LOCAL
+                        : firebase.auth.Auth.Persistence.SESSION
+                );
+
                 await auth.signInWithEmailAndPassword(email, password);
 
                 loginError.textContent = "";
@@ -624,6 +660,7 @@ button { cursor:pointer; }
             const nick = document.getElementById("reg-nick").value.trim();
             const email = document.getElementById("reg-email").value.trim();
             const password = document.getElementById("reg-pass").value;
+            const remember = document.getElementById("remember-me-reg").checked;
 
             try {
 
@@ -634,6 +671,13 @@ button { cursor:pointer; }
                 if (nick.length > 20) {
                     throw new Error("Nick en fazla 20 karakter olabilir.");
                 }
+
+                // Oturum kalıcılığı
+                await auth.setPersistence(
+                    remember
+                        ? firebase.auth.Auth.Persistence.LOCAL
+                        : firebase.auth.Auth.Persistence.SESSION
+                );
 
                 const result = await auth.createUserWithEmailAndPassword(email, password);
 
