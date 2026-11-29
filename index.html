@@ -18,108 +18,160 @@ button { cursor:pointer; font-family:inherit; }
 .auth-titlebar { background:linear-gradient(90deg,#0a246a 0%,#a6caf0 100%); color:#fff; font-weight:bold; font-size:12px; padding:4px 8px; display:flex; align-items:center; gap:6px; }
 .auth-titlebar .icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; border-radius:2px; }
 .auth-body { padding:18px 20px 16px; }
-.auth-desc { text-align:center; color:#333; margin-bottom:14px; font-size:12px; }
+.auth-desc { text-align:center; color:#333; margin-bottom:14px; }
 .tabs { display:flex; gap:4px; margin-bottom:12px; }
-.tabs button { flex:1; padding:6px; background:#d4d0c8; color:#000; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:12px; }
+.tabs button { flex:1; padding:6px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:12px; }
 .tabs button.active { background:#ece9d8; border-color:#808080 #fff #fff #808080; font-weight:bold; }
 .auth-form { display:flex; flex-direction:column; gap:8px; }
-.auth-form input[type="text"], .auth-form input[type="email"], .auth-form input[type="password"] {
-  width:100%; padding:6px 8px; background:#fff; color:#000; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-size:12px;
-}
-.auth-form button[type="button"] { padding:7px; background:#d4d0c8; color:#000; font-weight:bold; font-size:12px; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.auth-form button[type="button"]:hover { background:#e8e4d8; }
-.auth-form button:disabled { opacity:.6; cursor:wait; }
-.remember-row { display:flex; align-items:center; gap:6px; color:#333; font-size:11px; cursor:pointer; user-select:none; }
+.auth-form input { width:100%; padding:6px 8px; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-size:12px; }
+.auth-form button[type="button"] { padding:7px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
+.auth-form button:disabled { opacity:.6; }
+.remember-row { display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer; }
 .error { color:#c00; font-size:11px; min-height:16px; }
 .success { color:#060; font-size:11px; }
 .setup-note { margin-top:12px; text-align:center; color:#666; font-size:11px; }
 
 .app { min-height:100vh; display:flex; flex-direction:column; background:#d4d0c8; position:relative; }
-.titlebar { height:26px; background:linear-gradient(90deg,#0a246a 0%,#a6caf0 100%); color:#fff; font-weight:bold; font-size:12px; display:flex; align-items:center; justify-content:space-between; padding:0 4px 0 6px; user-select:none; }
+.titlebar { height:26px; background:linear-gradient(90deg,#0a246a 0%,#a6caf0 100%); color:#fff; font-weight:bold; font-size:12px; display:flex; align-items:center; justify-content:space-between; padding:0 4px 0 6px; }
 .titlebar-left { display:flex; align-items:center; gap:6px; }
 .titlebar-icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; border-radius:1px; }
 .titlebar-btns { display:flex; gap:2px; }
-.titlebar-btns button { width:21px; height:21px; background:#d4d0c8; color:#000; font-size:11px; border:2px solid; border-color:#fff #404040 #404040 #fff; display:flex; align-items:center; justify-content:center; line-height:1; padding:0; }
+.titlebar-btns button { width:21px; height:21px; background:#d4d0c8; border:2px solid; border-color:#fff #404040 #404040 #fff; font-size:11px; line-height:1; padding:0; }
 .titlebar-btns button.close-btn:hover { background:#c44; color:#fff; }
-
 .toolbar { height:28px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:center; gap:4px; padding:0 6px; }
-.toolbar button { padding:3px 10px; background:#d4d0c8; color:#000; font-size:11px; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.toolbar button:hover { background:#e8e4d8; }
-.toolbar button.profile-btn { font-weight:bold; }
+.toolbar button { padding:3px 10px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
 .toolbar-status { margin-left:auto; color:#003399; font-size:11px; padding-right:6px; }
-
 .chantabs { height:24px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:flex-end; padding:0 4px; gap:2px; overflow-x:auto; }
-.chantab { padding:3px 12px 2px; background:#c0c0c0; color:#000; font-size:11px; border:1px solid; border-color:#fff #808080 #c0c0c0 #fff; border-bottom:none; cursor:pointer; white-space:nowrap; border-radius:3px 3px 0 0; }
+.chantab { padding:3px 12px 2px; background:#c0c0c0; font-size:11px; border:1px solid; border-color:#fff #808080 #c0c0c0 #fff; border-bottom:none; cursor:pointer; border-radius:3px 3px 0 0; white-space:nowrap; }
 .chantab.active { background:#fff; font-weight:bold; border-color:#fff #808080 #fff #fff; padding-bottom:3px; margin-bottom:-1px; }
-
-.main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 150px; min-height:0; height:calc(100vh - 26px - 28px - 24px - 22px - 6px); background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; margin:2px 3px 0; }
-.chat-area { display:flex; flex-direction:column; min-width:0; background:#fff; border-right:1px solid #808080; }
+.main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 150px; min-height:0; height:calc(100vh - 106px); background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; margin:2px 3px 0; }
+.chat-area { display:flex; flex-direction:column; min-width:0; border-right:1px solid #808080; }
 .channel-bar { height:22px; background:#ece9d8; border-bottom:1px solid #808080; display:flex; align-items:center; padding:0 8px; gap:10px; font-size:11px; }
 .chan-name { font-weight:bold; color:#000080; }
 .topic { color:#333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.messages { flex:1; overflow-y:auto; padding:4px 6px; font-family:"Courier New",Consolas,monospace; font-size:12px; line-height:1.45; background:#fff; color:#000; }
+.messages { flex:1; overflow-y:auto; padding:4px 6px; font-family:"Courier New",monospace; font-size:12px; line-height:1.45; background:#fff; }
 .message { margin-bottom:1px; word-break:break-word; }
 .message .time { color:#808080; margin-right:4px; }
 .message .nick { font-weight:bold; margin-right:4px; }
-.message .text { color:#000; }
 .message.system .text { color:#808080; }
 .message.own .nick { color:#008000; }
-.message .tag { font-size:10px; padding:0 4px; border-radius:2px; margin-right:3px; font-family:Tahoma,sans-serif; }
 .message .prime { color:#b8860b; font-weight:bold; margin-right:2px; font-family:Tahoma,sans-serif; font-size:10px; }
-
+.message .tag { font-size:10px; padding:0 4px; background:#e8e0c0; border-radius:2px; margin-right:3px; font-family:Tahoma,sans-serif; }
 .input-area { display:flex; align-items:center; gap:4px; padding:4px 6px; background:#d4d0c8; border-top:1px solid #808080; }
-.nick-box { color:#000080; font-weight:bold; font-size:11px; white-space:nowrap; padding:2px 6px; background:#ece9d8; border:1px solid; border-color:#808080 #fff #fff #808080; cursor:pointer; }
-#message-input { flex:1; min-width:0; padding:4px 6px; background:#fff; color:#000; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-family:"Courier New",monospace; font-size:12px; }
-#send-btn { padding:4px 14px; background:#d4d0c8; color:#000; font-size:11px; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-#send-btn:disabled, #message-input:disabled { opacity:.5; cursor:not-allowed; }
-
+.nick-box { color:#000080; font-weight:bold; font-size:11px; padding:2px 6px; background:#ece9d8; border:1px solid; border-color:#808080 #fff #fff #808080; cursor:pointer; white-space:nowrap; }
+#message-input { flex:1; padding:4px 6px; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-family:"Courier New",monospace; font-size:12px; }
+#send-btn { padding:4px 14px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
+#send-btn:disabled, #message-input:disabled { opacity:.5; }
 .nicks { background:#fff; overflow-y:auto; display:flex; flex-direction:column; }
 .nicks-title { padding:4px 6px; background:#ece9d8; border-bottom:1px solid #808080; font-weight:bold; font-size:11px; }
 #user-list { list-style:none; padding:2px 0; flex:1; }
-#user-list li { padding:1px 6px; font-family:"Courier New",monospace; font-size:12px; color:#000; cursor:default; }
+#user-list li { padding:1px 6px; font-family:"Courier New",monospace; font-size:12px; }
 #user-list li.me { font-weight:bold; color:#000080; }
 #user-list li:hover { background:#000080; color:#fff; }
 #user-list li .prime-mark { color:#b8860b; font-weight:bold; }
 #user-list li .tag-mark { font-size:9px; background:#ddd; padding:0 3px; border-radius:2px; margin-left:3px; font-family:Tahoma,sans-serif; }
-
-.statusbar { height:22px; background:#d4d0c8; border-top:1px solid #fff; display:flex; align-items:center; padding:0 4px; gap:4px; font-size:11px; color:#000; margin:2px 3px 3px; }
-.sb-panel { padding:1px 8px; background:#d4d0c8; border:1px solid; border-color:#808080 #fff #fff #808080; white-space:nowrap; }
+.statusbar { height:22px; background:#d4d0c8; display:flex; align-items:center; padding:0 4px; gap:4px; font-size:11px; margin:2px 3px 3px; }
+.sb-panel { padding:1px 8px; border:1px solid; border-color:#808080 #fff #fff #808080; white-space:nowrap; }
 .sb-panel.grow { flex:1; }
-
 .profile-panel { position:absolute; top:54px; right:8px; width:240px; z-index:100; background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:3px 3px 10px #0005; }
 .profile-panel .ptitle { background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; font-size:11px; padding:4px 8px; }
 .profile-panel .pbody { padding:10px 12px; }
 .profile-row { margin-bottom:8px; font-size:11px; }
 .profile-row label { display:block; color:#555; font-size:10px; margin-bottom:2px; }
-.profile-row input { width:100%; padding:4px 6px; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; font-size:11px; outline:none; }
+.profile-row input { width:100%; padding:4px 6px; border:2px solid; border-color:#808080 #fff #fff #808080; font-size:11px; outline:none; }
 .profile-actions { display:flex; gap:6px; margin-top:8px; }
 .profile-actions button { flex:1; padding:5px; background:#d4d0c8; font-size:11px; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
 
-.modal-overlay { position:fixed; inset:0; background:#0008; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; }
-.modal { width:100%; max-width:460px; background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:4px 4px 16px #0008; overflow:hidden; max-height:90vh; display:flex; flex-direction:column; }
-.modal-header { background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; font-size:12px; padding:5px 8px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
-.modal-close { background:#d4d0c8; border:2px solid; border-color:#fff #404040 #404040 #fff; width:20px; height:20px; font-size:12px; line-height:1; color:#000; padding:0; }
-.modal-body { padding:12px 14px; overflow-y:auto; }
-.modal-body input[type="password"], .modal-body input[type="text"] {
-  width:100%; padding:5px 8px; background:#fff; color:#000; font-size:12px; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; margin-bottom:8px;
+/* ===== MODERN ADMIN PANEL ===== */
+.modal-overlay { position:fixed; inset:0; background:#000a; z-index:200; display:flex; align-items:center; justify-content:center; padding:16px; }
+.admin-shell {
+  width:100%; max-width:420px; max-height:92vh; overflow:hidden;
+  background:#1a1525; border-radius:18px; border:1px solid #3d2f55;
+  box-shadow:0 20px 60px #000c; display:flex; flex-direction:column;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:#e8e0f0;
 }
-.modal-body button.primary { width:100%; padding:6px; background:#d4d0c8; color:#000; font-weight:bold; font-size:12px; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.admin-error { color:#c00; font-size:11px; min-height:16px; margin-bottom:4px; }
+.admin-shell-head {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; border-bottom:1px solid #2e2440;
+}
+.admin-shell-head h2 { font-size:15px; font-weight:700; color:#c4b5fd; }
+.admin-x {
+  width:32px; height:32px; border-radius:10px; border:none;
+  background:#2a2038; color:#aaa; font-size:18px; line-height:1;
+}
+.admin-x:hover { background:#3d2f55; color:#fff; }
+.admin-shell-body { padding:14px 16px 18px; overflow-y:auto; }
 
-.admin-tabs { display:flex; gap:2px; margin-bottom:12px; flex-wrap:wrap; }
-.admin-tabs button { padding:5px 10px; background:#d4d0c8; font-size:11px; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.admin-tabs button.active { background:#ece9d8; border-color:#808080 #fff #fff #808080; font-weight:bold; }
-.admin-pane { display:none; }
-.admin-pane.active { display:block; }
-.admin-pane h3 { font-size:12px; color:#000080; margin-bottom:8px; }
-.admin-row { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
-.admin-row input, .admin-row select { flex:1; min-width:100px; padding:5px 8px; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; font-size:12px; outline:none; }
-.admin-row button { padding:5px 12px; background:#d4d0c8; font-size:11px; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; white-space:nowrap; }
-.admin-list { list-style:none; max-height:180px; overflow-y:auto; }
-.admin-list li { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 8px; background:#fff; border:1px solid #c0c0c0; margin-bottom:4px; font-size:12px; }
-.admin-list li button { padding:2px 8px; background:#d4d0c8; font-size:10px; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.admin-list li button.danger:hover { background:#e8c0c0; }
-.admin-hint { font-size:10px; color:#666; margin-bottom:8px; }
+.admin-menu { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+.admin-menu button {
+  width:100%; padding:14px 16px; border:none; border-radius:14px;
+  background:#2a1848; color:#f0e6ff; font-size:14px; font-weight:600;
+  text-align:left; display:flex; align-items:center; gap:10px;
+  transition:background .15s, transform .1s;
+}
+.admin-menu button:hover { background:#3b2260; }
+.admin-menu button.active { background:#5b2d9e; box-shadow:0 0 0 2px #a78bfa44; }
+.admin-menu button span.icon { font-size:16px; width:22px; text-align:center; }
+
+.admin-section-label {
+  font-size:12px; color:#9b8bb8; margin-bottom:10px; font-weight:500;
+}
+.admin-action-bar {
+  display:none; gap:8px; margin-bottom:12px; flex-wrap:wrap;
+}
+.admin-action-bar.show { display:flex; }
+.admin-action-bar input {
+  flex:1; min-width:120px; padding:10px 12px; border-radius:10px;
+  border:1px solid #3d2f55; background:#120e1c; color:#fff; font-size:13px; outline:none;
+}
+.admin-action-bar input:focus { border-color:#7c3aed; }
+.admin-action-bar button {
+  padding:10px 14px; border:none; border-radius:10px;
+  background:#7c3aed; color:#fff; font-weight:600; font-size:12px;
+}
+.admin-action-bar button:hover { background:#6d28d9; }
+.admin-action-bar button.danger { background:#7f1d1d; }
+.admin-action-bar button.danger:hover { background:#991b1b; }
+.admin-msg { font-size:12px; min-height:16px; margin-bottom:8px; color:#f87171; }
+.admin-msg.ok { color:#4ade80; }
+
+.user-pick-list { display:flex; flex-direction:column; gap:8px; }
+.user-card {
+  display:flex; align-items:center; gap:12px; padding:12px 14px;
+  background:#221a32; border-radius:14px; border:2px solid transparent;
+  cursor:pointer; transition:border-color .15s, background .15s;
+}
+.user-card:hover { background:#2a203e; }
+.user-card.selected { border-color:#a78bfa; background:#2f2148; }
+.user-card .avatar {
+  width:36px; height:36px; border-radius:50%; background:#4c1d95;
+  display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+}
+.user-card .info { flex:1; min-width:0; }
+.user-card .name-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.user-card .name { font-weight:700; font-size:14px; color:#fff; }
+.user-card .badge {
+  font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; text-transform:uppercase;
+}
+.badge-prime { background:#fbbf24; color:#422006; }
+.badge-ban { background:#ef4444; color:#fff; }
+.badge-tag { background:#6366f1; color:#fff; }
+.badge-you { background:#22c55e; color:#052e16; }
+.user-card .meta { font-size:11px; color:#8b7aa8; margin-top:3px; }
+.user-card .uid-short { font-size:10px; color:#6b5b80; font-family:monospace; }
+
+.pass-box input {
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid #3d2f55;
+  background:#120e1c; color:#fff; font-size:14px; outline:none; margin-bottom:10px;
+}
+.pass-box input:focus { border-color:#7c3aed; }
+.pass-box button {
+  width:100%; padding:12px; border:none; border-radius:12px;
+  background:#7c3aed; color:#fff; font-weight:700; font-size:14px;
+}
+.pass-box button:hover { background:#6d28d9; }
+.pass-hint { font-size:12px; color:#9b8bb8; margin-bottom:10px; text-align:center; }
 
 @media(max-width:700px) {
   .main { grid-template-columns:minmax(0,1fr); }
@@ -162,13 +214,12 @@ button { cursor:pointer; font-family:inherit; }
   <div class="titlebar">
     <div class="titlebar-left"><span class="titlebar-icon">m</span><span id="titlebar-text">mIRC Online</span></div>
     <div class="titlebar-btns">
-      <button type="button">_</button>
-      <button type="button">□</button>
+      <button type="button">_</button><button type="button">□</button>
       <button type="button" class="close-btn" id="btn-logout">×</button>
     </div>
   </div>
   <div class="toolbar">
-    <button type="button" id="btn-profile" class="profile-btn">Profil</button>
+    <button type="button" id="btn-profile">Profil</button>
     <span class="toolbar-status" id="connection-status">Bağlanıyor...</span>
   </div>
   <div class="chantabs" id="channel-tabs"></div>
@@ -209,95 +260,45 @@ button { cursor:pointer; font-family:inherit; }
   </div>
 </div>
 
-<!-- ADMIN ŞİFRE -->
+<!-- ADMIN PASS -->
 <div id="admin-pass-modal" class="modal-overlay hidden">
-  <div class="modal">
-    <div class="modal-header"><span>Admin Girişi</span><button type="button" class="modal-close" id="admin-pass-close">×</button></div>
-    <div class="modal-body">
-      <p class="admin-hint">Sohbete <b>admin</b> yazarak da açabilirsin. Şifre: mod123</p>
-      <p class="admin-error" id="admin-pass-error"></p>
+  <div class="admin-shell" style="max-width:340px;">
+    <div class="admin-shell-head">
+      <h2>Admin Girişi</h2>
+      <button type="button" class="admin-x" id="admin-pass-close">×</button>
+    </div>
+    <div class="admin-shell-body pass-box">
+      <p class="pass-hint">Şifre: <b>mod123</b></p>
+      <p class="admin-msg" id="admin-pass-error"></p>
       <input type="password" id="admin-pass-input" placeholder="Admin şifresi" autocomplete="off">
-      <button type="button" class="primary" id="admin-pass-submit">Giriş</button>
+      <button type="button" id="admin-pass-submit">Giriş</button>
     </div>
   </div>
 </div>
 
-<!-- ADMIN MENÜ -->
+<!-- ADMIN PANEL -->
 <div id="admin-panel-modal" class="modal-overlay hidden">
-  <div class="modal">
-    <div class="modal-header"><span>Admin Menü</span><button type="button" class="modal-close" id="admin-panel-close">×</button></div>
-    <div class="modal-body">
-      <div class="admin-tabs">
-        <button type="button" class="admin-tab active" data-pane="ban">Ban</button>
-        <button type="button" class="admin-tab" data-pane="prime">Prime</button>
-        <button type="button" class="admin-tab" data-pane="tag">Tag</button>
-        <button type="button" class="admin-tab" data-pane="page">Sayfa</button>
+  <div class="admin-shell">
+    <div class="admin-shell-head">
+      <h2>Moderatör Paneli</h2>
+      <button type="button" class="admin-x" id="admin-panel-close">×</button>
+    </div>
+    <div class="admin-shell-body">
+      <div class="admin-menu">
+        <button type="button" class="admin-act active" data-act="ban"><span class="icon">🚫</span> Ban / Ban Kaldır</button>
+        <button type="button" class="admin-act" data-act="prime"><span class="icon">⭐</span> Prime Ver / Al</button>
+        <button type="button" class="admin-act" data-act="tag"><span class="icon">🏷️</span> Tag Ekle / Sil</button>
+        <button type="button" class="admin-act" data-act="page"><span class="icon">📄</span> Sayfa Ekle / Sil</button>
       </div>
 
-      <!-- BAN -->
-      <div class="admin-pane active" id="pane-ban">
-        <h3>Kullanıcı banla</h3>
-        <p class="admin-hint">Online listeden seç veya nick / UID yaz.</p>
-        <div class="admin-row">
-          <select id="ban-online-select"><option value="">— Online kullanıcı —</option></select>
-        </div>
-        <div class="admin-row">
-          <input type="text" id="ban-nick-input" placeholder="Nick veya UID">
-          <button type="button" id="ban-btn">Banla</button>
-        </div>
-        <p class="admin-error" id="ban-error"></p>
-        <h3>Banlı kullanıcılar</h3>
-        <ul class="admin-list" id="ban-list"></ul>
+      <div id="admin-extra" class="admin-action-bar">
+        <input type="text" id="admin-extra-input" placeholder="">
+        <button type="button" id="admin-do-btn">Uygula</button>
       </div>
+      <p class="admin-msg" id="admin-msg"></p>
 
-      <!-- PRIME -->
-      <div class="admin-pane" id="pane-prime">
-        <h3>Prime ver / al</h3>
-        <p class="admin-hint">Prime alan kullanıcının yanında ★ görünür.</p>
-        <div class="admin-row">
-          <select id="prime-online-select"><option value="">— Online kullanıcı —</option></select>
-        </div>
-        <div class="admin-row">
-          <input type="text" id="prime-nick-input" placeholder="Nick veya UID">
-          <button type="button" id="prime-give-btn">Prime Ver</button>
-          <button type="button" id="prime-take-btn">Prime Al</button>
-        </div>
-        <p class="admin-error" id="prime-error"></p>
-        <h3>Prime kullanıcılar</h3>
-        <ul class="admin-list" id="prime-list"></ul>
-      </div>
-
-      <!-- TAG -->
-      <div class="admin-pane" id="pane-tag">
-        <h3>Tag ekle / kaldır</h3>
-        <p class="admin-hint">Örn: VIP, MOD, YT — nick yanında görünür.</p>
-        <div class="admin-row">
-          <select id="tag-online-select"><option value="">— Online kullanıcı —</option></select>
-        </div>
-        <div class="admin-row">
-          <input type="text" id="tag-nick-input" placeholder="Nick veya UID">
-          <input type="text" id="tag-text-input" placeholder="Tag (VIP)" maxlength="12" style="max-width:100px;">
-          <button type="button" id="tag-set-btn">Tag Ver</button>
-          <button type="button" id="tag-clear-btn">Tag Sil</button>
-        </div>
-        <p class="admin-error" id="tag-error"></p>
-        <h3>Tag'li kullanıcılar</h3>
-        <ul class="admin-list" id="tag-list"></ul>
-      </div>
-
-      <!-- SAYFA -->
-      <div class="admin-pane" id="pane-page">
-        <h3>Yeni sayfa (kanal) ekle</h3>
-        <p class="admin-hint">Sadece admin ekleyebilir. Sekme olarak görünür.</p>
-        <div class="admin-row">
-          <input type="text" id="page-name-input" placeholder="sayfa-adi" maxlength="30">
-          <input type="text" id="page-topic-input" placeholder="Konu / topic" maxlength="80">
-          <button type="button" id="page-add-btn">Ekle</button>
-        </div>
-        <p class="admin-error" id="page-error"></p>
-        <h3>Sayfalar</h3>
-        <ul class="admin-list" id="page-list"></ul>
-      </div>
+      <p class="admin-section-label" id="admin-list-label">İşlem yapmak istediğin kişiyi seç:</p>
+      <div class="user-pick-list" id="admin-user-list"></div>
     </div>
   </div>
 </div>
@@ -306,579 +307,431 @@ button { cursor:pointer; font-family:inherit; }
 (function () {
   const ADMIN_PASSWORD = "mod123";
   const DEFAULT_CHANNELS = {
-    turkiye: { id: "turkiye", name: "türkiye", topic: "Türkiye sohbet kanalı | Saygılı olun" },
-    genel:   { id: "genel",   name: "genel",   topic: "Genel sohbet" },
-    sohbet:  { id: "sohbet",  name: "sohbet",  topic: "Rahat sohbet ortamı" },
-    oyun:    { id: "oyun",    name: "oyun",    topic: "Oyun muhabbeti" },
-    yardim:  { id: "yardim",  name: "yardim",  topic: "Yardım kanalı" }
+    turkiye: { id:"turkiye", name:"türkiye", topic:"Türkiye sohbet kanalı | Saygılı olun" },
+    genel: { id:"genel", name:"genel", topic:"Genel sohbet" },
+    sohbet: { id:"sohbet", name:"sohbet", topic:"Rahat sohbet ortamı" },
+    oyun: { id:"oyun", name:"oyun", topic:"Oyun muhabbeti" },
+    yardim: { id:"yardim", name:"yardim", topic:"Yardım kanalı" }
   };
-
   const firebaseConfig = {
-    apiKey: "AIzaSyAk-zMIOyelZn_KdLfgWQ3ZUgcqCKZkfEI",
-    authDomain: "chat-a6b61.firebaseapp.com",
-    databaseURL: "https://chat-a6b61-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "chat-a6b61",
-    storageBucket: "chat-a6b61.firebasestorage.app",
-    messagingSenderId: "169703949034",
-    appId: "1:169703949034:web:7ee1aa472708a5c2c28d93",
-    measurementId: "G-NMWQWQDMH2"
+    apiKey:"AIzaSyAk-zMIOyelZn_KdLfgWQ3ZUgcqCKZkfEI",
+    authDomain:"chat-a6b61.firebaseapp.com",
+    databaseURL:"https://chat-a6b61-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId:"chat-a6b61",
+    storageBucket:"chat-a6b61.firebasestorage.app",
+    messagingSenderId:"169703949034",
+    appId:"1:169703949034:web:7ee1aa472708a5c2c28d93",
+    measurementId:"G-NMWQWQDMH2"
   };
-
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.database();
+  const auth = firebase.auth(), db = firebase.database();
 
-  let currentUser = null;
-  let currentChannel = "turkiye";
-  let messagesRef = null, presenceRef = null, onlineRef = null;
-  let channelUsers = {};
-  let channelsMap = {};
-  let bansMap = {};
-  let primesMap = {};
-  let tagsMap = {};
-  let isAdminSession = false;
+  let currentUser=null, currentChannel="turkiye";
+  let messagesRef=null, presenceRef=null, onlineRef=null;
+  let channelUsers={}, channelsMap={}, bansMap={}, primesMap={}, tagsMap={};
+  let adminAct="ban", selectedUid=null;
 
-  const nickColors = ["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000","#006600","#660066"];
+  const nickColors=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
+  const $ = function(id){ return document.getElementById(id); };
 
-  const $ = function (id) { return document.getElementById(id); };
-  const authScreen = $("auth-screen"), chatScreen = $("chat-screen");
-  const loginForm = $("login-form"), registerForm = $("register-form");
-  const loginError = $("login-error"), regError = $("reg-error");
-  const loginButton = $("login-button"), registerButton = $("register-button");
-  const messagesEl = $("messages"), inputEl = $("message-input"), sendBtn = $("send-btn");
-  const myNickEl = $("my-nick"), userListEl = $("user-list"), userCountEl = $("user-count");
-  const statusEl = $("connection-status"), sbInfo = $("sb-info"), sbTime = $("sb-time"), sbChannel = $("sb-channel");
-  const currentChannelEl = $("current-channel"), topicEl = $("channel-topic");
-  const channelTabsEl = $("channel-tabs"), profilePanel = $("profile-panel");
-  const adminPassModal = $("admin-pass-modal"), adminPanelModal = $("admin-panel-modal");
-  const titlebarText = $("titlebar-text");
-
-  function getNickColor(n) { let h=0; for(let i=0;i<n.length;i++) h=n.charCodeAt(i)+((h<<5)-h); return nickColors[Math.abs(h)%nickColors.length]; }
-  function escapeHtml(t) { const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
-  function formatTime(ts) { return new Date(ts||Date.now()).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
-  function showChat(){ authScreen.classList.add("hidden"); chatScreen.classList.remove("hidden"); }
-  function showAuth(){ chatScreen.classList.add("hidden"); authScreen.classList.remove("hidden"); }
-  function slugify(name){ return name.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa"; }
-
-  function isBanned(uid, nick) {
-    if (uid && bansMap[uid]) return true;
-    if (nick) {
-      const low = nick.toLowerCase();
-      return Object.keys(bansMap).some(function(k){ return (bansMap[k].nick||"").toLowerCase()===low || k===uid; });
-    }
+  function getNickColor(n){ let h=0; for(let i=0;i<n.length;i++) h=n.charCodeAt(i)+((h<<5)-h); return nickColors[Math.abs(h)%nickColors.length]; }
+  function escapeHtml(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+  function formatTime(ts){ return new Date(ts||Date.now()).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
+  function showChat(){ $("auth-screen").classList.add("hidden"); $("chat-screen").classList.remove("hidden"); }
+  function showAuth(){ $("chat-screen").classList.add("hidden"); $("auth-screen").classList.remove("hidden"); }
+  function slugify(n){ return n.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa"; }
+  function isBanned(uid,nick){
+    if(uid&&bansMap[uid]) return true;
+    if(nick){ const low=nick.toLowerCase(); return Object.keys(bansMap).some(function(k){ return (bansMap[k].nick||"").toLowerCase()===low; }); }
     return false;
   }
+  function setMsg(t,ok){ const el=$("admin-msg"); el.textContent=t||""; el.className="admin-msg"+(ok?" ok":""); }
 
-  function resolveUser(input) {
-    input = (input||"").trim();
-    if (!input) return null;
-    // online by uid
-    if (channelUsers[input]) return { uid: input, nick: channelUsers[input].nick };
-    // online by nick
-    const vals = Object.values(channelUsers);
-    for (let i=0;i<vals.length;i++) {
-      if ((vals[i].nick||"").toLowerCase()===input.toLowerCase()) return { uid: vals[i].uid, nick: vals[i].nick };
-    }
-    // treat as nick-only (no uid)
-    return { uid: null, nick: input, key: "nick_"+input.toLowerCase() };
+  // ----- channels / mod data -----
+  function ensureDefaults(){
+    return db.ref("channelList").once("value").then(function(s){ if(!s.exists()) return db.ref("channelList").set(DEFAULT_CHANNELS); });
   }
-
-  function fillOnlineSelects() {
-    ["ban-online-select","prime-online-select","tag-online-select"].forEach(function(id){
-      const sel = $(id);
-      const cur = sel.value;
-      sel.innerHTML = '<option value="">— Online kullanıcı —</option>';
-      Object.values(channelUsers).forEach(function(u){
-        const opt = document.createElement("option");
-        opt.value = u.uid;
-        opt.textContent = u.nick + (primesMap[u.uid]?" ★":"") + (tagsMap[u.uid]?" ["+tagsMap[u.uid].tag+"]":"");
-        sel.appendChild(opt);
-      });
-      if (cur) sel.value = cur;
+  function listenMeta(){
+    db.ref("channelList").on("value", function(s){
+      channelsMap=s.val()||{}; renderChannelTabs(); refreshAdminList();
+      if(!channelsMap[currentChannel]){ const ids=Object.keys(channelsMap); if(ids.length) joinChannel(ids[0]); }
     });
+    db.ref("moderation/bans").on("value", function(s){ bansMap=s.val()||{}; refreshAdminList(); checkSelfBan(); renderUsers(); });
+    db.ref("moderation/primes").on("value", function(s){ primesMap=s.val()||{}; refreshAdminList(); renderUsers(); });
+    db.ref("moderation/tags").on("value", function(s){ tagsMap=s.val()||{}; refreshAdminList(); renderUsers(); });
+  }
+  function checkSelfBan(){
+    if(!currentUser) return;
+    if(isBanned(currentUser.uid,currentUser.nick)){ $("message-input").disabled=true; $("send-btn").disabled=true; }
+    else { $("message-input").disabled=false; $("send-btn").disabled=false; }
   }
 
-  // ----- data listeners -----
-  function listenMeta() {
-    db.ref("channelList").on("value", function(snap){
-      channelsMap = snap.val()||{};
-      renderChannelTabs();
-      renderPageList();
-      if (!channelsMap[currentChannel]) {
-        const ids=Object.keys(channelsMap);
-        if (ids.length) joinChannel(ids[0]);
-      }
-    });
-    db.ref("moderation/bans").on("value", function(snap){ bansMap=snap.val()||{}; renderBanList(); checkSelfBan(); });
-    db.ref("moderation/primes").on("value", function(snap){ primesMap=snap.val()||{}; renderPrimeList(); renderUsers(); fillOnlineSelects(); });
-    db.ref("moderation/tags").on("value", function(snap){ tagsMap=snap.val()||{}; renderTagList(); renderUsers(); fillOnlineSelects(); });
-  }
-
-  function ensureDefaults() {
-    return db.ref("channelList").once("value").then(function(snap){
-      if (!snap.exists()) return db.ref("channelList").set(DEFAULT_CHANNELS);
-    });
-  }
-
-  function checkSelfBan() {
-    if (currentUser && isBanned(currentUser.uid, currentUser.nick)) {
-      addSystem("Banlandın. Mesaj gönderemezsin.");
-      inputEl.disabled = true;
-      sendBtn.disabled = true;
-    } else if (currentUser) {
-      inputEl.disabled = false;
-      sendBtn.disabled = false;
-    }
-  }
-
-  // ----- render lists -----
-  function renderChannelTabs() {
-    channelTabsEl.innerHTML="";
+  function renderChannelTabs(){
+    const el=$("channel-tabs"); el.innerHTML="";
     Object.keys(channelsMap).forEach(function(id){
       const ch=channelsMap[id];
       const tab=document.createElement("div");
       tab.className="chantab"+(id===currentChannel?" active":"");
       tab.textContent="#"+ (ch.name||id);
-      tab.addEventListener("click", function(){ joinChannel(id); });
-      channelTabsEl.appendChild(tab);
+      tab.onclick=function(){ joinChannel(id); };
+      el.appendChild(tab);
     });
   }
 
-  function renderBanList() {
-    const list=$("ban-list"); list.innerHTML="";
-    const keys=Object.keys(bansMap);
-    if (!keys.length) { list.innerHTML="<li><span>Ban yok</span></li>"; return; }
-    keys.forEach(function(k){
-      const b=bansMap[k];
-      const li=document.createElement("li");
-      li.innerHTML="<span>"+escapeHtml(b.nick||k)+(b.uid?" <small>("+escapeHtml(b.uid.slice(0,8))+")</small>":"")+"</span>";
-      const btn=document.createElement("button"); btn.textContent="Kaldır"; btn.className="danger";
-      btn.addEventListener("click", function(){ db.ref("moderation/bans/"+k).remove(); });
-      li.appendChild(btn); list.appendChild(li);
-    });
-  }
-
-  function renderPrimeList() {
-    const list=$("prime-list"); list.innerHTML="";
-    const keys=Object.keys(primesMap);
-    if (!keys.length) { list.innerHTML="<li><span>Prime yok</span></li>"; return; }
-    keys.forEach(function(k){
-      const p=primesMap[k];
-      const li=document.createElement("li");
-      li.innerHTML="<span>★ "+escapeHtml(p.nick||k)+"</span>";
-      const btn=document.createElement("button"); btn.textContent="Al"; btn.className="danger";
-      btn.addEventListener("click", function(){ db.ref("moderation/primes/"+k).remove(); });
-      li.appendChild(btn); list.appendChild(li);
-    });
-  }
-
-  function renderTagList() {
-    const list=$("tag-list"); list.innerHTML="";
-    const keys=Object.keys(tagsMap);
-    if (!keys.length) { list.innerHTML="<li><span>Tag yok</span></li>"; return; }
-    keys.forEach(function(k){
-      const t=tagsMap[k];
-      const li=document.createElement("li");
-      li.innerHTML="<span>"+escapeHtml(t.nick||k)+" <b>["+escapeHtml(t.tag)+"]</b></span>";
-      const btn=document.createElement("button"); btn.textContent="Sil"; btn.className="danger";
-      btn.addEventListener("click", function(){ db.ref("moderation/tags/"+k).remove(); });
-      li.appendChild(btn); list.appendChild(li);
-    });
-  }
-
-  function renderPageList() {
-    const list=$("page-list"); if (!list) return;
-    list.innerHTML="";
-    Object.keys(channelsMap).forEach(function(id){
-      const ch=channelsMap[id];
-      const li=document.createElement("li");
-      li.innerHTML="<span>#"+escapeHtml(ch.name||id)+"</span>";
-      const isDefault = !!DEFAULT_CHANNELS[id];
-      if (!isDefault) {
-        const btn=document.createElement("button"); btn.textContent="Sil"; btn.className="danger";
-        btn.addEventListener("click", function(){
-          if (!confirm("#"+id+" silinsin mi?")) return;
-          db.ref("channelList/"+id).remove();
-          db.ref("channels/"+id).remove();
-        });
-        li.appendChild(btn);
-      } else {
-        const sp=document.createElement("span"); sp.style.color="#888"; sp.style.fontSize="10px"; sp.textContent="varsayılan";
-        li.appendChild(sp);
-      }
-      list.appendChild(li);
-    });
-  }
-
-  // ----- admin actions -----
-  function openAdminPass() {
-    $("admin-pass-error").textContent="";
-    $("admin-pass-input").value="";
-    adminPassModal.classList.remove("hidden");
+  // ----- admin UI -----
+  function openAdminPass(){
+    $("admin-pass-error").textContent=""; $("admin-pass-input").value="";
+    $("admin-pass-modal").classList.remove("hidden");
     setTimeout(function(){ $("admin-pass-input").focus(); },40);
   }
-  function openAdminPanel() {
-    isAdminSession=true;
-    adminPassModal.classList.add("hidden");
-    adminPanelModal.classList.remove("hidden");
-    fillOnlineSelects();
-    renderBanList(); renderPrimeList(); renderTagList(); renderPageList();
+  function openAdminPanel(){
+    $("admin-pass-modal").classList.add("hidden");
+    $("admin-panel-modal").classList.remove("hidden");
+    adminAct="ban"; selectedUid=null;
+    document.querySelectorAll(".admin-act").forEach(function(b){ b.classList.toggle("active", b.dataset.act==="ban"); });
+    updateAdminChrome();
+    refreshAdminList();
   }
-  function closeAdminModals() {
-    adminPassModal.classList.add("hidden");
-    adminPanelModal.classList.add("hidden");
+  function closeAdmin(){
+    $("admin-pass-modal").classList.add("hidden");
+    $("admin-panel-modal").classList.add("hidden");
   }
 
-  $("admin-pass-close").addEventListener("click", closeAdminModals);
-  $("admin-panel-close").addEventListener("click", closeAdminModals);
-  $("admin-pass-submit").addEventListener("click", function(){
-    if ($("admin-pass-input").value === ADMIN_PASSWORD) openAdminPanel();
-    else $("admin-pass-error").textContent="Şifre yanlış!";
+  function updateAdminChrome(){
+    const extra=$("admin-extra"), input=$("admin-extra-input"), btn=$("admin-do-btn"), label=$("admin-list-label");
+    setMsg("");
+    if(adminAct==="ban"){
+      extra.classList.remove("show"); label.textContent="Banlamak / ban kaldırmak için kişiyi seç:";
+    } else if(adminAct==="prime"){
+      extra.classList.remove("show"); label.textContent="Prime vermek / almak için kişiyi seç:";
+    } else if(adminAct==="tag"){
+      extra.classList.add("show"); input.placeholder="Tag yaz (VIP, MOD...)"; input.value="";
+      btn.textContent="Tag Ver"; label.textContent="Tag için kişiyi seç, tag yaz, Uygula:";
+    } else if(adminAct==="page"){
+      extra.classList.add("show"); input.placeholder="Yeni sayfa adı"; input.value="";
+      btn.textContent="Sayfa Ekle"; label.textContent="Sayfalar (silmek için tıkla):";
+    }
+  }
+
+  function refreshAdminList(){
+    const list=$("admin-user-list"); list.innerHTML="";
+    if(adminAct==="page"){
+      Object.keys(channelsMap).forEach(function(id){
+        const ch=channelsMap[id];
+        const card=document.createElement("div");
+        card.className="user-card";
+        card.innerHTML='<div class="avatar">📄</div><div class="info"><div class="name-row"><span class="name">#'+escapeHtml(ch.name||id)+'</span>'+
+          (DEFAULT_CHANNELS[id]?'<span class="badge badge-you">varsayılan</span>':'')+
+          '</div><div class="meta">'+escapeHtml(ch.topic||"")+'</div></div>';
+        if(!DEFAULT_CHANNELS[id]){
+          card.onclick=function(){
+            if(!confirm("#"+id+" silinsin mi?")) return;
+            db.ref("channelList/"+id).remove();
+            db.ref("channels/"+id).remove();
+            setMsg("Sayfa silindi.", true);
+          };
+        }
+        list.appendChild(card);
+      });
+      return;
+    }
+
+    // online users + banned/prime/tag not online
+    const seen={};
+    const entries=[];
+    Object.values(channelUsers).forEach(function(u){
+      if(!u.uid) return;
+      seen[u.uid]=true;
+      entries.push({ uid:u.uid, nick:u.nick, online:true });
+    });
+    // also show banned/prime/tag people not in channel
+    Object.keys(bansMap).forEach(function(k){
+      const b=bansMap[k]; const uid=b.uid||k;
+      if(!seen[uid]){ entries.push({ uid:uid, nick:b.nick||uid, online:false }); seen[uid]=true; }
+    });
+    Object.keys(primesMap).forEach(function(k){
+      if(!seen[k]){ entries.push({ uid:k, nick:primesMap[k].nick||k, online:false }); seen[k]=true; }
+    });
+    Object.keys(tagsMap).forEach(function(k){
+      if(!seen[k]){ entries.push({ uid:k, nick:tagsMap[k].nick||k, online:false }); seen[k]=true; }
+    });
+
+    if(!entries.length){
+      list.innerHTML='<div class="user-card" style="cursor:default;opacity:.7"><div class="info">Kullanıcı yok</div></div>';
+      return;
+    }
+
+    entries.sort(function(a,b){ return (a.nick||"").localeCompare(b.nick||""); });
+    entries.forEach(function(u){
+      const banned=isBanned(u.uid,u.nick);
+      const prime=!!primesMap[u.uid];
+      const tag=tagsMap[u.uid]&&tagsMap[u.uid].tag;
+      const card=document.createElement("div");
+      card.className="user-card"+(selectedUid===u.uid?" selected":"");
+      let badges="";
+      if(u.uid===currentUser.uid) badges+='<span class="badge badge-you">Sen</span>';
+      if(prime) badges+='<span class="badge badge-prime">PRIME</span>';
+      if(banned) badges+='<span class="badge badge-ban">BAN</span>';
+      if(tag) badges+='<span class="badge badge-tag">'+escapeHtml(tag)+'</span>';
+      card.innerHTML='<div class="avatar">👤</div><div class="info"><div class="name-row"><span class="name">'+escapeHtml(u.nick||"?")+'</span>'+badges+
+        '</div><div class="meta">'+(u.online?"Online":"Offline")+' · <span class="uid-short">'+escapeHtml((u.uid||"").slice(0,10))+'</span></div></div>';
+      card.onclick=function(){ selectedUid=u.uid; applyAdminOnUser(u); refreshAdminList(); };
+      list.appendChild(card);
+    });
+  }
+
+  function applyAdminOnUser(u){
+    setMsg("");
+    if(adminAct==="ban"){
+      if(isBanned(u.uid,u.nick)){
+        db.ref("moderation/bans/"+u.uid).remove();
+        // also remove nick_ keys
+        Object.keys(bansMap).forEach(function(k){
+          if((bansMap[k].nick||"").toLowerCase()===(u.nick||"").toLowerCase()) db.ref("moderation/bans/"+k).remove();
+        });
+        setMsg(u.nick+" banı kaldırıldı.", true);
+      } else {
+        db.ref("moderation/bans/"+u.uid).set({ uid:u.uid, nick:u.nick, by:currentUser.nick, at:Date.now() });
+        db.ref("channels/"+currentChannel+"/online/"+u.uid).remove();
+        setMsg(u.nick+" banlandı.", true);
+      }
+    } else if(adminAct==="prime"){
+      if(primesMap[u.uid]){
+        db.ref("moderation/primes/"+u.uid).remove();
+        setMsg(u.nick+" prime alındı.", true);
+      } else {
+        db.ref("moderation/primes/"+u.uid).set({ uid:u.uid, nick:u.nick, at:Date.now() });
+        setMsg(u.nick+" prime verildi.", true);
+      }
+    } else if(adminAct==="tag"){
+      selectedUid=u.uid;
+      setMsg(u.nick+" seçildi — tag yazıp Uygula'ya bas.", true);
+    }
+  }
+
+  $("admin-do-btn").addEventListener("click", function(){
+    const val=($("admin-extra-input").value||"").trim();
+    if(adminAct==="tag"){
+      if(!selectedUid){ setMsg("Önce kullanıcı seç."); return; }
+      if(!val){ setMsg("Tag yaz."); return; }
+      const nick=(channelUsers[selectedUid]&&channelUsers[selectedUid].nick)||(tagsMap[selectedUid]&&tagsMap[selectedUid].nick)||selectedUid;
+      db.ref("moderation/tags/"+selectedUid).set({ uid:selectedUid, nick:nick, tag:val.slice(0,12), at:Date.now() });
+      $("admin-extra-input").value="";
+      setMsg("Tag verildi: "+val, true);
+    } else if(adminAct==="page"){
+      if(!val){ setMsg("Sayfa adı gir."); return; }
+      const id=slugify(val.replace(/^#/,""));
+      if(channelsMap[id]){ setMsg("Zaten var."); return; }
+      db.ref("channelList/"+id).set({ id:id, name:val.toLowerCase().replace(/^#/,""), topic:val+" sayfası", createdAt:Date.now(), byAdmin:true });
+      $("admin-extra-input").value="";
+      setMsg("Sayfa eklendi: #"+id, true);
+    }
   });
-  $("admin-pass-input").addEventListener("keydown", function(e){ if(e.key==="Enter") $("admin-pass-submit").click(); });
-  adminPassModal.addEventListener("click", function(e){ if(e.target===adminPassModal) closeAdminModals(); });
-  adminPanelModal.addEventListener("click", function(e){ if(e.target===adminPanelModal) closeAdminModals(); });
 
-  document.querySelectorAll(".admin-tab").forEach(function(btn){
+  // long-press style: double action for clear tag - if tag act and user already has tag, clicking toggles clear when extra empty
+  // handled: click selects; if already has tag and click again with empty - we toggle on second click in apply - for tag we only select
+
+  document.querySelectorAll(".admin-act").forEach(function(btn){
     btn.addEventListener("click", function(){
-      document.querySelectorAll(".admin-tab").forEach(function(b){ b.classList.remove("active"); });
-      document.querySelectorAll(".admin-pane").forEach(function(p){ p.classList.remove("active"); });
+      document.querySelectorAll(".admin-act").forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
-      $("pane-"+btn.dataset.pane).classList.add("active");
+      adminAct=btn.dataset.act;
+      selectedUid=null;
+      updateAdminChrome();
+      refreshAdminList();
     });
   });
 
-  // Ban
-  $("ban-btn").addEventListener("click", function(){
-    $("ban-error").textContent="";
-    let uid = $("ban-online-select").value;
-    let nick = "";
-    if (uid && channelUsers[uid]) nick = channelUsers[uid].nick;
-    else {
-      const r = resolveUser($("ban-nick-input").value);
-      if (!r) { $("ban-error").textContent="Kullanıcı gir."; return; }
-      uid = r.uid; nick = r.nick;
+  // clear tag: if user has tag, second button - add small helper via clicking selected user when they have tag and input empty
+  // Simpler: right side of tag list - when user selected and has tag, do-btn can say "Tag Sil" if input empty
+  $("admin-extra-input").addEventListener("input", function(){
+    if(adminAct==="tag") $("admin-do-btn").textContent=this.value.trim()?"Tag Ver":"Tag Sil";
+  });
+  // Tag Sil when empty + selected
+  const origDo=$("admin-do-btn").onclick;
+  $("admin-do-btn").addEventListener("click", function(){
+    if(adminAct==="tag" && !($("admin-extra-input").value||"").trim() && selectedUid){
+      db.ref("moderation/tags/"+selectedUid).remove();
+      setMsg("Tag silindi.", true);
     }
-    const key = uid || ("nick_"+(nick||"").toLowerCase());
-    if (!key || key==="nick_") { $("ban-error").textContent="Geçersiz."; return; }
-    db.ref("moderation/bans/"+key).set({ uid: uid||null, nick: nick, by: currentUser.nick, at: Date.now() });
-    $("ban-nick-input").value="";
-    // kick from presence if online
-    if (uid) db.ref("channels/"+currentChannel+"/online/"+uid).remove();
-    addSystem((nick||uid)+" banlandı.");
   });
 
-  // Prime
-  $("prime-give-btn").addEventListener("click", function(){
-    $("prime-error").textContent="";
-    let uid=$("prime-online-select").value, nick="";
-    if (uid && channelUsers[uid]) nick=channelUsers[uid].nick;
-    else {
-      const r=resolveUser($("prime-nick-input").value);
-      if (!r||!r.uid){ $("prime-error").textContent="Online kullanıcı seç (UID gerekli)."; return; }
-      uid=r.uid; nick=r.nick;
-    }
-    if (!uid){ $("prime-error").textContent="UID gerekli."; return; }
-    db.ref("moderation/primes/"+uid).set({ uid:uid, nick:nick, at:Date.now() });
-    $("prime-nick-input").value="";
-  });
-  $("prime-take-btn").addEventListener("click", function(){
-    let uid=$("prime-online-select").value;
-    if (!uid) {
-      const r=resolveUser($("prime-nick-input").value);
-      uid = r && r.uid;
-    }
-    if (!uid){ $("prime-error").textContent="Kullanıcı seç."; return; }
-    db.ref("moderation/primes/"+uid).remove();
-  });
+  $("admin-pass-close").onclick=closeAdmin;
+  $("admin-panel-close").onclick=closeAdmin;
+  $("admin-pass-submit").onclick=function(){
+    if($("admin-pass-input").value===ADMIN_PASSWORD) openAdminPanel();
+    else $("admin-pass-error").textContent="Şifre yanlış!";
+  };
+  $("admin-pass-input").addEventListener("keydown", function(e){ if(e.key==="Enter") $("admin-pass-submit").click(); });
+  $("admin-pass-modal").addEventListener("click", function(e){ if(e.target===this) closeAdmin(); });
+  $("admin-panel-modal").addEventListener("click", function(e){ if(e.target===this) closeAdmin(); });
 
-  // Tag
-  $("tag-set-btn").addEventListener("click", function(){
-    $("tag-error").textContent="";
-    const tagText=($("tag-text-input").value||"").trim().slice(0,12);
-    if (!tagText){ $("tag-error").textContent="Tag yaz."; return; }
-    let uid=$("tag-online-select").value, nick="";
-    if (uid && channelUsers[uid]) nick=channelUsers[uid].nick;
-    else {
-      const r=resolveUser($("tag-nick-input").value);
-      if (!r||!r.uid){ $("tag-error").textContent="Online kullanıcı seç."; return; }
-      uid=r.uid; nick=r.nick;
-    }
-    db.ref("moderation/tags/"+uid).set({ uid:uid, nick:nick, tag:tagText, at:Date.now() });
-    $("tag-text-input").value=""; $("tag-nick-input").value="";
-  });
-  $("tag-clear-btn").addEventListener("click", function(){
-    let uid=$("tag-online-select").value;
-    if (!uid){ const r=resolveUser($("tag-nick-input").value); uid=r&&r.uid; }
-    if (!uid){ $("tag-error").textContent="Kullanıcı seç."; return; }
-    db.ref("moderation/tags/"+uid).remove();
-  });
-
-  // Page
-  $("page-add-btn").addEventListener("click", function(){
-    $("page-error").textContent="";
-    const name=($("page-name-input").value||"").trim().replace(/^#/,"");
-    if (!name){ $("page-error").textContent="İsim gir."; return; }
-    const id=slugify(name);
-    if (channelsMap[id]){ $("page-error").textContent="Zaten var."; return; }
-    const topic=($("page-topic-input").value||"").trim() || (name+" sayfası");
-    db.ref("channelList/"+id).set({ id:id, name:name.toLowerCase(), topic:topic, createdAt:Date.now(), byAdmin:true });
-    $("page-name-input").value=""; $("page-topic-input").value="";
-  });
-
-  // ----- profile -----
-  $("btn-profile").addEventListener("click", function(e){
+  // ----- profile / auth (same as before, condensed) -----
+  $("btn-profile").onclick=function(e){
     e.stopPropagation();
-    if (!currentUser) return;
+    if(!currentUser) return;
     $("profile-nick").value=currentUser.nick||"";
     $("profile-email").textContent=currentUser.email||"-";
     $("profile-uid").textContent=currentUser.uid||"-";
-    profilePanel.classList.toggle("hidden");
-  });
-  $("profile-close").addEventListener("click", function(){ profilePanel.classList.add("hidden"); });
-  $("profile-save").addEventListener("click", function(){
-    const newNick=$("profile-nick").value.trim().slice(0,20);
-    if (!newNick||!currentUser) return;
-    currentUser.nick=newNick; myNickEl.textContent=newNick; statusEl.textContent="Bağlı: "+newNick;
-    if (auth.currentUser) auth.currentUser.updateProfile({ displayName:newNick });
-    db.ref("users/"+currentUser.uid).update({ nick:newNick });
-    if (presenceRef) presenceRef.update({ nick:newNick });
-    profilePanel.classList.add("hidden");
-    addSystem("Nick: "+newNick);
-  });
+    $("profile-panel").classList.toggle("hidden");
+  };
+  $("profile-close").onclick=function(){ $("profile-panel").classList.add("hidden"); };
+  $("profile-save").onclick=function(){
+    const n=$("profile-nick").value.trim().slice(0,20); if(!n||!currentUser) return;
+    currentUser.nick=n; $("my-nick").textContent=n; $("connection-status").textContent="Bağlı: "+n;
+    if(auth.currentUser) auth.currentUser.updateProfile({displayName:n});
+    db.ref("users/"+currentUser.uid).update({nick:n});
+    if(presenceRef) presenceRef.update({nick:n});
+    $("profile-panel").classList.add("hidden");
+  };
   document.addEventListener("click", function(e){
-    if (!profilePanel.classList.contains("hidden") && !profilePanel.contains(e.target) && e.target.id!=="btn-profile")
-      profilePanel.classList.add("hidden");
+    const p=$("profile-panel");
+    if(!p.classList.contains("hidden")&&!p.contains(e.target)&&e.target.id!=="btn-profile") p.classList.add("hidden");
   });
-
-  // ----- auth -----
-  function loginErrorMessage(error) {
-    switch(error.code){
-      case "auth/wrong-password": case "auth/invalid-credential": return "E-posta veya şifre yanlış!";
-      case "auth/user-not-found": return "Hesap bulunamadı.";
-      case "auth/invalid-email": return "Geçersiz e-posta.";
-      case "auth/too-many-requests": return "Çok fazla deneme.";
-      case "auth/network-request-failed": return "İnternet yok.";
-      default: return "Giriş hatası: "+(error.message||"");
-    }
-  }
 
   document.querySelectorAll(".tab").forEach(function(tab){
-    tab.addEventListener("click", function(){
+    tab.onclick=function(){
       document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
       tab.classList.add("active");
-      const isLogin=tab.dataset.tab==="login";
-      loginForm.classList.toggle("hidden",!isLogin);
-      registerForm.classList.toggle("hidden",isLogin);
-      loginError.textContent=""; regError.textContent=""; regError.className="error";
-    });
+      const login=tab.dataset.tab==="login";
+      $("login-form").classList.toggle("hidden",!login);
+      $("register-form").classList.toggle("hidden",login);
+      $("login-error").textContent=""; $("reg-error").textContent="";
+    };
   });
 
-  loginButton.addEventListener("click", async function(){
-    loginError.textContent=""; loginButton.disabled=true; loginButton.textContent="...";
-    try {
-      const email=$("login-email").value.trim(), password=$("login-pass").value;
-      if (!email||!password) throw { code:"auth/invalid-email" };
+  $("login-button").onclick=async function(){
+    $("login-error").textContent=""; this.disabled=true;
+    try{
+      const email=$("login-email").value.trim(), pass=$("login-pass").value;
+      if(!email||!pass) throw {code:"auth/invalid-email"};
       await auth.setPersistence($("remember-me").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-      await auth.signInWithEmailAndPassword(email,password);
-    } catch(e){ loginError.textContent=loginErrorMessage(e); }
-    finally { loginButton.disabled=false; loginButton.textContent="Giriş Yap"; }
-  });
-
-  registerButton.addEventListener("click", async function(){
-    regError.textContent=""; regError.className="error"; registerButton.disabled=true; registerButton.textContent="...";
-    try {
-      const nick=$("reg-nick").value.trim(), email=$("reg-email").value.trim(), password=$("reg-pass").value;
-      if (!nick||nick.length<3) throw new Error("Nick en az 3 karakter.");
-      if (!email||!password) throw new Error("E-posta ve şifre gerekli.");
+      await auth.signInWithEmailAndPassword(email,pass);
+    }catch(e){
+      $("login-error").textContent=(e.code==="auth/invalid-credential"||e.code==="auth/wrong-password")?"E-posta veya şifre yanlış!":(e.message||"Hata");
+    } finally { this.disabled=false; }
+  };
+  $("register-button").onclick=async function(){
+    $("reg-error").textContent=""; $("reg-error").className="error"; this.disabled=true;
+    try{
+      const nick=$("reg-nick").value.trim(), email=$("reg-email").value.trim(), pass=$("reg-pass").value;
+      if(!nick||nick.length<3) throw new Error("Nick en az 3 karakter.");
       await auth.setPersistence($("remember-me-reg").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-      const result=await auth.createUserWithEmailAndPassword(email,password);
-      await result.user.updateProfile({ displayName:nick });
-      await db.ref("users/"+result.user.uid).set({ nick:nick, email:email, createdAt:Date.now() });
-      regError.className="success"; regError.textContent="Hesap oluşturuldu!";
-    } catch(e){
-      regError.className="error";
-      if (e.code==="auth/email-already-in-use") regError.textContent="E-posta kullanılıyor.";
-      else if (e.code==="auth/weak-password") regError.textContent="Şifre en az 6 karakter.";
-      else regError.textContent=e.message||"Kayıt hatası.";
-    } finally { registerButton.disabled=false; registerButton.textContent="Hesap Oluştur"; }
-  });
-
-  $("login-pass").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); loginButton.click(); }});
-  $("reg-pass").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); registerButton.click(); }});
+      const r=await auth.createUserWithEmailAndPassword(email,pass);
+      await r.user.updateProfile({displayName:nick});
+      await db.ref("users/"+r.user.uid).set({nick:nick,email:email,createdAt:Date.now()});
+      $("reg-error").className="success"; $("reg-error").textContent="Hesap oluşturuldu!";
+    }catch(e){ $("reg-error").textContent=e.message||"Kayıt hatası"; }
+    finally { this.disabled=false; }
+  };
+  $("login-pass").onkeydown=function(e){ if(e.key==="Enter") $("login-button").click(); };
+  $("reg-pass").onkeydown=function(e){ if(e.key==="Enter") $("register-button").click(); };
 
   auth.onAuthStateChanged(async function(user){
-    if (user) {
+    if(user){
       let nick=user.displayName;
-      if (!nick) {
-        try { const s=await db.ref("users/"+user.uid).once("value"); nick=(s.val()&&s.val().nick)||user.email.split("@")[0]; }
-        catch(e){ nick=user.email?user.email.split("@")[0]:"User"; }
-      }
-      currentUser={ uid:user.uid, email:user.email, nick:nick };
-      myNickEl.textContent=nick; statusEl.textContent="Bağlı: "+nick; sbInfo.textContent="Online";
-      inputEl.disabled=false; sendBtn.disabled=false;
-      showChat();
-      await ensureDefaults();
-      listenMeta();
-      joinChannel(currentChannel);
+      if(!nick){ try{ const s=await db.ref("users/"+user.uid).once("value"); nick=(s.val()&&s.val().nick)||user.email.split("@")[0]; }catch(e){ nick="User"; } }
+      currentUser={uid:user.uid,email:user.email,nick:nick};
+      $("my-nick").textContent=nick; $("connection-status").textContent="Bağlı: "+nick; $("sb-info").textContent="Online";
+      $("message-input").disabled=false; $("send-btn").disabled=false;
+      showChat(); await ensureDefaults(); listenMeta(); joinChannel(currentChannel);
     } else {
-      if (messagesRef){ messagesRef.off(); messagesRef=null; }
-      if (presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} presenceRef=null; }
-      if (onlineRef){ onlineRef.off(); onlineRef=null; }
+      if(messagesRef) messagesRef.off();
+      if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} }
+      if(onlineRef) onlineRef.off();
       try{ db.ref("channelList").off(); db.ref("moderation/bans").off(); db.ref("moderation/primes").off(); db.ref("moderation/tags").off(); }catch(e){}
-      currentUser=null; isAdminSession=false;
-      inputEl.disabled=true; sendBtn.disabled=true;
-      messagesEl.innerHTML=""; userListEl.innerHTML=""; userCountEl.textContent="(0)";
-      statusEl.textContent="Bağlantı yok"; sbInfo.textContent="Hazır"; myNickEl.textContent="-";
-      profilePanel.classList.add("hidden"); closeAdminModals(); showAuth();
+      currentUser=null; $("message-input").disabled=true; $("send-btn").disabled=true;
+      $("messages").innerHTML=""; $("user-list").innerHTML=""; $("user-count").textContent="(0)";
+      closeAdmin(); showAuth();
     }
   });
 
-  // ----- chat -----
-  function joinChannel(channelId) {
-    if (!currentUser) return;
-    if (messagesRef) messagesRef.off();
-    if (presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} }
-    if (onlineRef) onlineRef.off();
-
-    currentChannel=channelId;
-    const ch=channelsMap[channelId]||{};
-    const dn=ch.name||channelId;
-    currentChannelEl.textContent="#"+dn; topicEl.textContent=ch.topic||"Kanal";
-    titlebarText.textContent="mIRC - [#"+dn+"]"; sbChannel.textContent="#"+dn;
-    renderChannelTabs();
-    messagesEl.innerHTML=""; addSystem(currentUser.nick+" joined #"+dn);
-
-    if (isBanned(currentUser.uid, currentUser.nick)) {
-      addSystem("Banlısın — mesaj gönderemezsin.");
-      inputEl.disabled=true; sendBtn.disabled=true;
-    } else {
-      inputEl.disabled=false; sendBtn.disabled=false;
-    }
-
-    messagesRef=db.ref("channels/"+channelId+"/messages").limitToLast(80);
-    messagesRef.on("child_added", function(snap){ const m=snap.val(); if(m) addMessage(m); });
-
-    if (!isBanned(currentUser.uid, currentUser.nick)) {
-      presenceRef=db.ref("channels/"+channelId+"/online/"+currentUser.uid);
-      presenceRef.set({ nick:currentUser.nick, uid:currentUser.uid, lastSeen:Date.now() });
+  function joinChannel(id){
+    if(!currentUser) return;
+    if(messagesRef) messagesRef.off();
+    if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} }
+    if(onlineRef) onlineRef.off();
+    currentChannel=id;
+    const ch=channelsMap[id]||{}, dn=ch.name||id;
+    $("current-channel").textContent="#"+dn; $("channel-topic").textContent=ch.topic||"Kanal";
+    $("titlebar-text").textContent="mIRC - [#"+dn+"]"; $("sb-channel").textContent="#"+dn;
+    renderChannelTabs(); $("messages").innerHTML=""; addSystem(currentUser.nick+" joined #"+dn);
+    checkSelfBan();
+    messagesRef=db.ref("channels/"+id+"/messages").limitToLast(80);
+    messagesRef.on("child_added", function(s){ if(s.val()) addMessage(s.val()); });
+    if(!isBanned(currentUser.uid,currentUser.nick)){
+      presenceRef=db.ref("channels/"+id+"/online/"+currentUser.uid);
+      presenceRef.set({nick:currentUser.nick,uid:currentUser.uid,lastSeen:Date.now()});
       presenceRef.onDisconnect().remove();
-    } else {
-      presenceRef=null;
-    }
-
-    onlineRef=db.ref("channels/"+channelId+"/online");
-    onlineRef.on("value", function(snap){ channelUsers=snap.val()||{}; renderUsers(); fillOnlineSelects(); });
+    } else presenceRef=null;
+    onlineRef=db.ref("channels/"+id+"/online");
+    onlineRef.on("value", function(s){ channelUsers=s.val()||{}; renderUsers(); refreshAdminList(); });
   }
 
-  function renderUsers() {
-    const list=Object.values(channelUsers);
-    userListEl.innerHTML=""; userCountEl.textContent="("+list.length+")";
+  function renderUsers(){
+    const list=Object.values(channelUsers); const ul=$("user-list"); ul.innerHTML="";
+    $("user-count").textContent="("+list.length+")";
     list.sort(function(a,b){ return (a.nick||"").localeCompare(b.nick||""); }).forEach(function(u){
       const li=document.createElement("li");
-      if (u.uid===currentUser.uid) li.classList.add("me");
-      let html="";
-      if (primesMap[u.uid]) html+='<span class="prime-mark">★</span> ';
-      html+=escapeHtml(u.nick||"?");
-      if (tagsMap[u.uid] && tagsMap[u.uid].tag) html+=' <span class="tag-mark">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
-      li.innerHTML=html;
-      userListEl.appendChild(li);
+      if(u.uid===currentUser.uid) li.classList.add("me");
+      let h=""; if(primesMap[u.uid]) h+='<span class="prime-mark">★</span> ';
+      h+=escapeHtml(u.nick||"?");
+      if(tagsMap[u.uid]&&tagsMap[u.uid].tag) h+=' <span class="tag-mark">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+      li.innerHTML=h; ul.appendChild(li);
     });
   }
 
-  function addMessage(msg) {
+  function addMessage(msg){
     const div=document.createElement("div");
-    const isOwn=msg.uid===(currentUser&&currentUser.uid);
-    div.className="message"+(isOwn?" own":"");
-    if (msg.type==="system") {
-      div.classList.add("system");
-      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
-    } else if (msg.type==="action") {
-      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* <span style="color:'+getNickColor(msg.nick)+'">'+escapeHtml(msg.nick)+'</span> '+escapeHtml(msg.text)+'</span>';
-    } else {
-      const color=isOwn?"#008000":getNickColor(msg.nick||"?");
-      let badges="";
-      if (msg.uid && primesMap[msg.uid]) badges+='<span class="prime">★</span>';
-      if (msg.uid && tagsMap[msg.uid] && tagsMap[msg.uid].tag)
-        badges+='<span class="tag" style="background:#e8e0c0;color:#333;">'+escapeHtml(tagsMap[msg.uid].tag)+'</span>';
-      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>'+badges+
-        '<span class="nick" style="color:'+color+'">&lt;'+escapeHtml(msg.nick||"?")+'&gt;</span>'+
-        '<span class="text">'+escapeHtml(msg.text||"")+'</span>';
-    }
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop=messagesEl.scrollHeight;
-  }
-
-  function addSystem(text) {
-    const div=document.createElement("div");
-    div.className="message system";
-    div.innerHTML='<span class="time">['+formatTime()+']</span><span class="text">*** '+escapeHtml(text)+'</span>';
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop=messagesEl.scrollHeight;
-  }
-
-  function sendMessage() {
-    const text=inputEl.value.trim();
-    if (!text||!currentUser) return;
-
-    // admin veya "admin mod123"
-    const low=text.toLowerCase();
-    if (low==="admin" || low==="admin mod123") {
-      inputEl.value="";
-      if (low==="admin mod123") openAdminPanel();
-      else openAdminPass();
-      return;
-    }
-
-    if (isBanned(currentUser.uid, currentUser.nick)) {
-      addSystem("Banlısın — mesaj gönderemezsin.");
-      inputEl.value="";
-      return;
-    }
-
-    if (text.startsWith("/")) handleCommand(text);
+    const own=msg.uid===(currentUser&&currentUser.uid);
+    div.className="message"+(own?" own":"");
+    if(msg.type==="system") div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
+    else if(msg.type==="action") div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* '+escapeHtml(msg.nick)+" "+escapeHtml(msg.text)+'</span>';
     else {
-      db.ref("channels/"+currentChannel+"/messages").push({
-        uid:currentUser.uid, nick:currentUser.nick, text:text, time:Date.now(), type:"message"
-      });
+      let b=""; if(msg.uid&&primesMap[msg.uid]) b+='<span class="prime">★</span>';
+      if(msg.uid&&tagsMap[msg.uid]&&tagsMap[msg.uid].tag) b+='<span class="tag">'+escapeHtml(tagsMap[msg.uid].tag)+'</span>';
+      const c=own?"#008000":getNickColor(msg.nick||"?");
+      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>'+b+'<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(msg.nick||"?")+'&gt;</span><span class="text">'+escapeHtml(msg.text||"")+'</span>';
     }
-    inputEl.value=""; inputEl.focus();
+    $("messages").appendChild(div); $("messages").scrollTop=$("messages").scrollHeight;
+  }
+  function addSystem(t){
+    const d=document.createElement("div"); d.className="message system";
+    d.innerHTML='<span class="time">['+formatTime()+']</span><span class="text">*** '+escapeHtml(t)+'</span>';
+    $("messages").appendChild(d); $("messages").scrollTop=$("messages").scrollHeight;
   }
 
-  function handleCommand(cmd) {
-    const parts=cmd.slice(1).trim().split(/\s+/);
-    const command=parts[0].toLowerCase();
-    const arg=parts.slice(1).join(" ");
-    if (command==="me" && arg) {
-      db.ref("channels/"+currentChannel+"/messages").push({ uid:currentUser.uid, nick:currentUser.nick, text:arg, time:Date.now(), type:"action" });
-    } else if (command==="nick" && arg) {
-      const newNick=arg.slice(0,20);
-      currentUser.nick=newNick; myNickEl.textContent=newNick; statusEl.textContent="Bağlı: "+newNick;
-      if (auth.currentUser) auth.currentUser.updateProfile({ displayName:newNick });
-      db.ref("users/"+currentUser.uid).update({ nick:newNick });
-      if (presenceRef) presenceRef.update({ nick:newNick });
-      addSystem("Nick: "+newNick);
-    } else if (command==="join" && arg) {
-      const id=slugify(arg.replace(/^#/,""));
-      if (channelsMap[id]) joinChannel(id); else addSystem("Kanal yok: #"+id);
-    } else if (command==="clear") { messagesEl.innerHTML=""; addSystem("Buffer cleared"); }
-    else if (command==="admin") openAdminPass();
-    else if (command==="help") addSystem("Komutlar: /me /nick /join /clear /admin /help");
-    else addSystem("Bilinmeyen: "+command);
+  function sendMessage(){
+    const text=$("message-input").value.trim(); if(!text||!currentUser) return;
+    const low=text.toLowerCase();
+    if(low==="admin"||low==="admin mod123"){
+      $("message-input").value="";
+      if(low==="admin mod123") openAdminPanel(); else openAdminPass();
+      return;
+    }
+    if(isBanned(currentUser.uid,currentUser.nick)){ addSystem("Banlısın."); $("message-input").value=""; return; }
+    if(text.startsWith("/")){
+      const p=text.slice(1).trim().split(/\s+/), cmd=p[0].toLowerCase(), arg=p.slice(1).join(" ");
+      if(cmd==="me"&&arg) db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:arg,time:Date.now(),type:"action"});
+      else if(cmd==="nick"&&arg){ const n=arg.slice(0,20); currentUser.nick=n; $("my-nick").textContent=n; if(auth.currentUser) auth.currentUser.updateProfile({displayName:n}); db.ref("users/"+currentUser.uid).update({nick:n}); if(presenceRef) presenceRef.update({nick:n}); }
+      else if(cmd==="join"&&arg){ const id=slugify(arg.replace(/^#/,"")); if(channelsMap[id]) joinChannel(id); else addSystem("Yok: #"+id); }
+      else if(cmd==="clear"){ $("messages").innerHTML=""; }
+      else if(cmd==="admin") openAdminPass();
+      else if(cmd==="help") addSystem("/me /nick /join /clear /admin");
+      else addSystem("Bilinmeyen: "+cmd);
+    } else {
+      db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:text,time:Date.now(),type:"message"});
+    }
+    $("message-input").value=""; $("message-input").focus();
   }
 
-  sendBtn.addEventListener("click", sendMessage);
-  inputEl.addEventListener("keydown", function(e){ if(e.key==="Enter") sendMessage(); });
-
-  $("btn-logout").addEventListener("click", async function(){
-    try {
-      if (presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{await presenceRef.remove();}catch(e){} }
-      await auth.signOut();
-    } catch(e){ alert("Çıkış hatası: "+e.message); }
-  });
-
-  myNickEl.addEventListener("click", function(){ $("btn-profile").click(); });
-  setInterval(function(){ sbTime.textContent=new Date().toLocaleTimeString("tr-TR"); },1000);
+  $("send-btn").onclick=sendMessage;
+  $("message-input").onkeydown=function(e){ if(e.key==="Enter") sendMessage(); };
+  $("btn-logout").onclick=async function(){
+    try{ if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{await presenceRef.remove();}catch(e){} } await auth.signOut(); }catch(e){ alert(e.message); }
+  };
+  $("my-nick").onclick=function(){ $("btn-profile").click(); };
+  setInterval(function(){ $("sb-time").textContent=new Date().toLocaleTimeString("tr-TR"); },1000);
 })();
 </script>
 </body>
