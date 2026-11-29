@@ -2,179 +2,606 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mIRC Online</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mIRC Online</title>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #10131a;
+    color: #e4e8f0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* GİRİŞ EKRANI */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 50% 20%, #263b59, transparent 45%),
+      #10131a;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: #1b202b;
+    border: 1px solid #303949;
+    border-radius: 16px;
+    box-shadow: 0 20px 70px #0008;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.auth-logo .icon,
+.logo .icon {
+    width: 38px;
+    height: 38px;
+    background: #4388ef;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.auth-logo h1 {
+    font-size: 25px;
+}
+
+.auth-desc {
+    text-align: center;
+    color: #9ba8bb;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 12px;
+    background: #282f3d;
+    color: #aab5c6;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #347fe5;
+    color: white;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 14px;
+    background: #111722;
+    color: white;
+    border: 1px solid #394457;
+    border-radius: 8px;
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: #4388ef;
+}
+
+.auth-form button {
+    padding: 14px;
+    background: #347fe5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-form button:hover {
+    background: #2268c9;
+}
+
+.error {
+    color: #ff6868;
+    font-size: 13px;
+}
+
+.setup-note {
+    margin-top: 20px;
+    text-align: center;
+    color: #758297;
+    font-size: 12px;
+}
+
+/* SOHBET UYGULAMASI */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.menubar {
+    height: 34px;
+    background: #171c26;
+    border-bottom: 1px solid #303949;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 0 16px;
+    color: #aab5c6;
+    font-size: 13px;
+}
+
+.menu-item {
+    cursor: pointer;
+}
+
+.topbar {
+    height: 65px;
+    background: #1c2330;
+    border-bottom: 1px solid #303949;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo .icon {
+    width: 35px;
+    height: 35px;
+}
+
+.status-text {
+    color: #70c99b;
+    font-size: 13px;
+}
+
+.ctrl {
+    padding: 9px 17px;
+    background: #303b4e;
+    color: white;
+    border: 1px solid #46546a;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ctrl:hover {
+    background: #a83d48;
+}
+
+.main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 190px;
+    min-height: 0;
+    height: calc(100vh - 130px);
+}
+
+.sidebar {
+    background: #191f2a;
+    border-right: 1px solid #303949;
+    overflow-y: auto;
+}
+
+.nicks {
+    border-right: none;
+    border-left: 1px solid #303949;
+}
+
+.panel-title {
+    padding: 16px;
+    font-weight: bold;
+    color: #aab9ce;
+    border-bottom: 1px solid #303949;
+}
+
+#channel-list,
+#user-list {
+    list-style: none;
+    padding: 10px;
+}
+
+#channel-list li {
+    padding: 12px;
+    color: #aebbd0;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+
+#channel-list li:hover {
+    background: #29364a;
+}
+
+#channel-list li.active {
+    background: #284b78;
+    color: white;
+}
+
+.panel-bottom {
+    padding: 12px;
+}
+
+#join-btn {
+    width: 100%;
+    padding: 10px;
+    background: #29364a;
+    border: 1px solid #40516b;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#user-list li {
+    padding: 9px;
+    color: #b8c7dc;
+    font-size: 13px;
+}
+
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #111722;
+}
+
+.channel-bar {
+    height: 55px;
+    background: #1a2230;
+    border-bottom: 1px solid #303949;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 15px;
+}
+
+.chan-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #70aaff;
+}
+
+.topic {
+    font-size: 12px;
+    color: #8795a9;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: #1a2230;
+    border-top: 1px solid #303949;
+}
+
+.nick-box {
+    color: #70aaff;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#message-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #111722;
+    color: white;
+    border: 1px solid #39475b;
+    border-radius: 7px;
+    outline: none;
+}
+
+#message-input:focus {
+    border-color: #4388ef;
+}
+
+#send-btn {
+    padding: 12px 20px;
+    background: #347fe5;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#send-btn:disabled,
+#message-input:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.statusbar {
+    height: 31px;
+    background: #1c2330;
+    border-top: 1px solid #303949;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14px;
+    color: #8391a6;
+    font-size: 12px;
+}
+
+/* MOBİL */
+
+@media (max-width: 750px) {
+    .main {
+        grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    .nicks {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .channel-bar {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .topic {
+        display: none;
+    }
+
+    .input-area {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    #send-btn {
+        padding: 12px;
+    }
+
+    .nick-box {
+        display: none;
+    }
+
+    .auth-box {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .main {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    #channel-list li {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- GİRİŞ / KAYIT -->
-  <div id="auth-screen" class="auth-screen">
+<!-- GİRİŞ VE KAYIT -->
+<div id="auth-screen" class="auth-screen">
     <div class="auth-box">
 
-      <div class="auth-logo">
-        <span class="icon">m</span>
-        <h1>mIRC Online</h1>
-      </div>
+        <div class="auth-logo">
+            <span class="icon">m</span>
+            <h1>mIRC Online</h1>
+        </div>
 
-      <p class="auth-desc">Hesap oluştur veya giriş yap</p>
+        <p class="auth-desc">Hesap oluştur veya giriş yap</p>
 
-      <div class="tabs">
-        <button class="tab active" data-tab="login">Giriş Yap</button>
-        <button class="tab" data-tab="register">Hesap Aç</button>
-      </div>
+        <div class="tabs">
+            <button class="tab active" data-tab="login">Giriş Yap</button>
+            <button class="tab" data-tab="register">Hesap Aç</button>
+        </div>
 
-      <form id="login-form" class="auth-form">
-        <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
-        <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
-        <button type="submit">Giriş Yap</button>
-        <p id="login-error" class="error"></p>
-      </form>
+        <form id="login-form" class="auth-form">
+            <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
+            <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
+            <button type="submit">Giriş Yap</button>
+            <p id="login-error" class="error"></p>
+        </form>
 
-      <form id="register-form" class="auth-form hidden">
-        <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
-        <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
-        <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
-        <button type="submit">Hesap Oluştur</button>
-        <p id="reg-error" class="error"></p>
-      </form>
+        <form id="register-form" class="auth-form hidden">
+            <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
+            <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
+            <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
+            <button type="submit">Hesap Oluştur</button>
+            <p id="reg-error" class="error"></p>
+        </form>
 
-      <p class="setup-note" id="setup-note">
-        İlk kurulum için README dosyasına bak.
-      </p>
+        <p class="setup-note" id="setup-note">
+            İlk kurulum için README dosyasına bak.
+        </p>
 
     </div>
-  </div>
+</div>
 
-  <!-- SOHBET -->
-  <div id="chat-screen" class="app hidden">
+<!-- SOHBET -->
+<div id="chat-screen" class="app hidden">
 
     <div class="menubar">
-      <span class="menu-item">File</span>
-      <span class="menu-item">View</span>
-      <span class="menu-item">Tools</span>
-      <span class="menu-item">Help</span>
+        <span class="menu-item">File</span>
+        <span class="menu-item">View</span>
+        <span class="menu-item">Tools</span>
+        <span class="menu-item">Help</span>
     </div>
 
     <header class="topbar">
 
-      <div class="logo">
-        <span class="icon">m</span>
-        mIRC Online
-      </div>
+        <div class="logo">
+            <span class="icon">m</span>
+            mIRC Online
+        </div>
 
-      <div class="status-text">
-        <span id="connection-status">Bağlanıyor...</span>
-      </div>
+        <div class="status-text">
+            <span id="connection-status">Bağlanıyor...</span>
+        </div>
 
-      <div class="window-controls">
-        <button class="ctrl" id="btn-logout">Çıkış</button>
-      </div>
+        <div class="window-controls">
+            <button class="ctrl" id="btn-logout">Çıkış</button>
+        </div>
 
     </header>
 
     <div class="main">
 
-      <!-- KANALLAR -->
-      <aside class="sidebar channels">
+        <aside class="sidebar channels">
 
-        <div class="panel-title">Channels</div>
+            <div class="panel-title">Channels</div>
 
-        <ul id="channel-list">
-          <li class="active" data-channel="turkiye">#türkiye</li>
-          <li data-channel="genel">#genel</li>
-          <li data-channel="sohbet">#sohbet</li>
-          <li data-channel="oyun">#oyun</li>
-          <li data-channel="yardim">#yardim</li>
-        </ul>
+            <ul id="channel-list">
+                <li class="active" data-channel="turkiye">#türkiye</li>
+                <li data-channel="genel">#genel</li>
+                <li data-channel="sohbet">#sohbet</li>
+                <li data-channel="oyun">#oyun</li>
+                <li data-channel="yardim">#yardim</li>
+            </ul>
 
-        <div class="panel-bottom">
-          <button id="join-btn">+ Join</button>
-        </div>
+            <div class="panel-bottom">
+                <button id="join-btn">+ Join</button>
+            </div>
 
-      </aside>
+        </aside>
 
-      <!-- MESAJLAR -->
-      <main class="chat-area">
+        <main class="chat-area">
 
-        <div class="channel-bar">
-          <span class="chan-name" id="current-channel">#türkiye</span>
-          <span class="topic" id="channel-topic">Türkiye sohbet kanalı</span>
-        </div>
+            <div class="channel-bar">
+                <span class="chan-name" id="current-channel">#türkiye</span>
+                <span class="topic" id="channel-topic">Türkiye sohbet kanalı</span>
+            </div>
 
-        <div class="messages" id="messages"></div>
+            <div class="messages" id="messages"></div>
 
-        <div class="input-area">
-          <div class="nick-box" id="my-nick">-</div>
+            <div class="input-area">
 
-          <input
-            type="text"
-            id="message-input"
-            placeholder="Mesaj yazın..."
-            autocomplete="off"
-            disabled
-          >
+                <div class="nick-box" id="my-nick">-</div>
 
-          <button id="send-btn" disabled>Send</button>
-        </div>
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Mesaj yazın..."
+                    autocomplete="off"
+                    disabled
+                >
 
-      </main>
+                <button id="send-btn" disabled>Send</button>
 
-      <!-- KULLANICILAR -->
-      <aside class="sidebar nicks">
+            </div>
 
-        <div class="panel-title">
-          Nick List <span id="user-count">(0)</span>
-        </div>
+        </main>
 
-        <ul id="user-list"></ul>
+        <aside class="sidebar nicks">
 
-      </aside>
+            <div class="panel-title">
+                Nick List <span id="user-count">(0)</span>
+            </div>
+
+            <ul id="user-list"></ul>
+
+        </aside>
 
     </div>
 
     <footer class="statusbar">
-      <div class="sb-left">
-        <span id="sb-info">Hazır</span>
-      </div>
+        <div class="sb-left">
+            <span id="sb-info">Hazır</span>
+        </div>
 
-      <div class="sb-center"></div>
+        <div class="sb-center"></div>
 
-      <div class="sb-right">
-        <span id="sb-time"></span>
-      </div>
+        <div class="sb-right">
+            <span id="sb-time"></span>
+        </div>
     </footer>
 
-  </div>
+</div>
 
-  <!-- AYARLAR VE UYGULAMA -->
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+<!-- FIREBASE AYARLARI VE UYGULAMA -->
+<script src="config.js"></script>
+<script src="app.js"></script>
 
-  <!-- OTOMATİK GİRİŞ KONTROLÜ -->
-  <script>
+<!-- OTURUM KONTROLÜ -->
+<script>
+(function() {
+    if (typeof firebase === "undefined" ||
+        !firebase.apps ||
+        firebase.apps.length === 0) {
+        console.error("Firebase başlatılamadı. config.js dosyasını kontrol edin.");
+        return;
+    }
+
+    const authScreen = document.getElementById("auth-screen");
+    const chatScreen = document.getElementById("chat-screen");
+
     firebase.auth().onAuthStateChanged(function(user) {
-
-      const authScreen = document.getElementById("auth-screen");
-      const chatScreen = document.getElementById("chat-screen");
-
-      if (user) {
-        authScreen.classList.add("hidden");
-        chatScreen.classList.remove("hidden");
-      } else {
-        chatScreen.classList.add("hidden");
-        authScreen.classList.remove("hidden");
-      }
-
+        if (user) {
+            authScreen.classList.add("hidden");
+            chatScreen.classList.remove("hidden");
+        } else {
+            chatScreen.classList.add("hidden");
+            authScreen.classList.remove("hidden");
+        }
     });
-  </script>
+})();
+</script>
 
 </body>
 </html>
