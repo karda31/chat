@@ -40,7 +40,23 @@ button{cursor:pointer;font-family:inherit}
 .chantab{padding:4px 12px 3px;background:#c0c0c0;font-size:11px;border:1px solid;border-color:#fff #808080 #c0c0c0 #fff;border-bottom:none;cursor:pointer;border-radius:3px 3px 0 0;white-space:nowrap}
 .chantab.active{background:#fff;font-weight:bold;border-color:#fff #808080 #fff #fff;margin-bottom:-1px;padding-bottom:4px}
 .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 195px;min-height:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;margin:2px 3px 0}
-.chat-area{--m-bg:#fff;--m-fg:#000;--m-sys:#808080;--m-time:#808080;--m-bar:#ece9d8;--m-barfg:#000080;--m-photo:none;display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative;background:var(--m-bg);transition:background .35s;overflow:hidden}
+
+.chat-area{
+  --m-bg:#ffffff;
+  --m-fg:#000000;
+  --m-sys:#808080;
+  --m-time:#808080;
+  --m-bar:#ece9d8;
+  --m-barfg:#000080;
+  --m-photo:none;
+  --m-bubble-bg:rgba(37,99,235,.12);
+  --m-bubble-fg:inherit;
+  --m-bubble-border:rgba(59,130,246,.28);
+  --m-own-bg:linear-gradient(135deg,#2563eb,#7c3aed);
+  --m-own-fg:#ffffff;
+  --m-msg-filter:none;
+  display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative;background:var(--m-bg);transition:background .35s;overflow:hidden
+}
 .chat-area.has-photo::before{content:"";position:absolute;inset:0;background-image:var(--m-photo);background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;pointer-events:none;transition:transform .5s ease,filter .4s ease}
 .chat-area.has-photo.anim-drift::before{animation:photoDrift 18s ease-in-out infinite alternate}
 .chat-area.has-photo.anim-pulse::before{animation:photoPulse 7s ease-in-out infinite}
@@ -49,34 +65,44 @@ button{cursor:pointer;font-family:inherit}
 
 .anim-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .anim-fx-layer.fx-hearts{background:
-radial-gradient(circle at 18% 22%,rgba(232,121,249,.28),transparent 18%),
-radial-gradient(circle at 78% 18%,rgba(192,132,252,.24),transparent 20%),
-radial-gradient(circle at 35% 65%,rgba(244,114,182,.24),transparent 22%),
-radial-gradient(circle at 82% 72%,rgba(168,85,247,.22),transparent 20%);animation:fxFloat 8s ease-in-out infinite}
+radial-gradient(circle at 18% 22%,rgba(244,63,94,.28),transparent 18%),
+radial-gradient(circle at 78% 18%,rgba(236,72,153,.26),transparent 20%),
+radial-gradient(circle at 35% 65%,rgba(251,113,133,.25),transparent 22%),
+radial-gradient(circle at 82% 72%,rgba(225,29,72,.22),transparent 20%);animation:fxFloat 8s ease-in-out infinite}
 .anim-fx-layer.fx-sparkles{background:
-radial-gradient(2px 2px at 15% 25%,rgba(255,255,255,.85),transparent),
-radial-gradient(3px 3px at 45% 15%,rgba(253,224,71,.8),transparent),
-radial-gradient(2px 2px at 72% 40%,rgba(255,255,255,.9),transparent),
+radial-gradient(2px 2px at 15% 25%,rgba(255,255,255,.9),transparent),
+radial-gradient(3px 3px at 45% 15%,rgba(253,224,71,.85),transparent),
+radial-gradient(2px 2px at 72% 40%,rgba(255,255,255,.92),transparent),
 radial-gradient(3px 3px at 85% 75%,rgba(244,114,182,.85),transparent),
-radial-gradient(2px 2px at 28% 80%,rgba(125,211,252,.85),transparent);animation:fxSparkle 3.5s ease-in-out infinite alternate}
+radial-gradient(2px 2px at 28% 80%,rgba(125,211,252,.9),transparent);animation:fxSparkle 3.5s ease-in-out infinite alternate}
 @keyframes fxFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
 @keyframes fxSparkle{0%{opacity:.45;transform:scale(.98)}100%{opacity:1;transform:scale(1.04)}}
 
 .channel-bar{height:22px;background:var(--m-bar);border-bottom:1px solid #808080;display:flex;align-items:center;padding:0 8px;gap:8px;font-size:11px;flex-shrink:0;transition:background .35s;position:relative;z-index:2}
 .chan-name{font-weight:bold;color:var(--m-barfg)}
-.topic{color:var(--m-fg);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic{color:var(--m-fg);opacity:.78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .messages{flex:1;overflow-y:auto;padding:8px 10px;font-family:"Courier New",monospace;font-size:13px;line-height:1.5;background:transparent;color:var(--m-fg);-webkit-overflow-scrolling:touch;transition:color .35s;position:relative;z-index:2}
-.message{margin-bottom:6px;word-break:break-word;padding:5px 8px;border-radius:10px;position:relative;user-select:text;transition:background .15s}
-.message:hover{background:rgba(127,127,127,.08)}
+
+.message{margin-bottom:7px;word-break:break-word;padding:6px 10px;border-radius:12px;position:relative;user-select:text;transition:background .15s,transform .15s;background:var(--m-bubble-bg);color:var(--m-bubble-fg);border:1px solid var(--m-bubble-border)}
+.message.own{background:var(--m-own-bg);color:var(--m-own-fg);border-color:transparent}
+.message.own .time,.message.own .edited{color:rgba(255,255,255,.8)}
+.message.own .nick{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.message:hover{filter:brightness(1.03)}
 .message .time{color:var(--m-time);margin-right:4px;font-size:11px}
 .message .nick{font-weight:bold;margin-right:4px}
+.message.system{background:transparent;border:none;padding:2px 6px}
 .message.system .text{color:var(--m-sys)}
-.message.announce{background:rgba(255,0,204,.12);border-left:3px solid #ff00cc;font-weight:bold}
+.message.announce{background:rgba(255,0,204,.16);border-left:3px solid #ff00cc;font-weight:bold}
 .message .tag{font-size:10px;padding:0 4px;background:#e8e0c0;color:#333;border-radius:2px;margin-right:3px;font-family:Tahoma,sans-serif}
 .message .prime{color:#f5a300;margin-right:3px}
 .message .edited{color:var(--m-sys);font-size:10px;font-style:italic;margin-left:4px}
-.message-img{max-width:min(280px,90%);max-height:220px;border-radius:10px;margin-top:4px;display:block;cursor:pointer;border:1px solid rgba(127,127,127,.3)}
-.reply-quote{font-size:11px;opacity:.78;border-left:2px solid #a855f7;padding:2px 6px;margin:2px 0 3px;border-radius:3px;background:rgba(127,127,127,.12);font-family:Tahoma,sans-serif}
+.message-img{max-width:min(280px,90%);max-height:220px;border-radius:10px;margin-top:4px;display:block;cursor:pointer;border:1px solid rgba(127,127,127,.3);filter:var(--m-msg-filter)}
+
+.chat-area.style-bordered .message:not(.system){border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.chat-area.style-checker .messages .message:nth-child(even):not(.system){background:rgba(127,127,127,.22);font-style:italic}
+.chat-area.style-vintage .messages{filter:sepia(.28) contrast(.96)}
+
+.reply-quote{font-size:11px;opacity:.82;border-left:2px solid #a855f7;padding:2px 6px;margin:2px 0 3px;border-radius:3px;background:rgba(127,127,127,.14);font-family:Tahoma,sans-serif}
 .reply-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;background:#ece9d8;border-top:1px solid #808080;font-size:11px;color:#111;z-index:3}
 .reply-preview-bar button{background:none;border:none;font-weight:bold;font-size:13px;padding:0 4px}
 
@@ -146,7 +172,7 @@ radial-gradient(2px 2px at 28% 80%,rgba(125,211,252,.85),transparent);animation:
 .modal-overlay{position:fixed;inset:0;background:rgba(5,0,12,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(8px);animation:fadein .2s}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.mod{width:100%;max-width:900px;height:min(650px,92vh);display:flex;flex-direction:column;overflow:hidden;
+.mod{width:100%;max-width:920px;height:min(660px,92vh);display:flex;flex-direction:column;overflow:hidden;
  background:radial-gradient(900px 400px at 100% -10%,rgba(255,0,204,.14),transparent 60%),linear-gradient(165deg,#170025,#09000f);
  border-radius:18px;border:1px solid rgba(255,0,204,.4);box-shadow:0 0 50px rgba(255,0,204,.25),0 20px 60px #000a;
  font-family:'Segoe UI',system-ui,sans-serif;color:#f0e6ff;animation:popin .28s cubic-bezier(.2,.9,.3,1.2)}
@@ -214,19 +240,20 @@ radial-gradient(2px 2px at 28% 80%,rgba(125,211,252,.85),transparent);animation:
 .pass-wrap .mbtn{width:100%}
 .pass-err{color:#ff6b8f;font-size:12px;min-height:16px}
 
-/* ===== FOTO TEMA SEÇİCİ ===== */
-.theme-modal{width:100%;max-width:740px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:18px;box-shadow:0 0 50px rgba(255,0,204,.25);color:#f0e6ff;font-family:'Segoe UI',system-ui,sans-serif;animation:popin .28s;overflow:hidden}
+/* ===== TEMA SEÇİCİ ===== */
+.theme-modal{width:100%;max-width:820px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:18px;box-shadow:0 0 50px rgba(255,0,204,.25);color:#f0e6ff;font-family:'Segoe UI',system-ui,sans-serif;animation:popin .28s;overflow:hidden}
 .theme-head{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,0,204,.22)}
 .theme-head h3{font-size:17px;background:linear-gradient(90deg,#ff66e0,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .theme-head .sub{font-size:11px;color:#b89cc9;margin-left:10px}
-.theme-grid{padding:16px 18px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.theme-grid{padding:14px 18px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
 .tcard{border-radius:14px;border:2px solid rgba(255,255,255,.1);overflow:hidden;cursor:pointer;transition:.2s;background:#0a0014;position:relative}
-.tcard:hover{transform:translateY(-3px);border-color:#a78bfa}
+.tcard:hover{transform:translateY(-2px);border-color:#a78bfa}
 .tcard.sel{border-color:#ff00cc;box-shadow:0 0 18px rgba(255,0,204,.5)}
 .tcard.cur::after{content:"✓ Aktif";position:absolute;top:6px;right:6px;background:#00e676;color:#00311a;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px}
-.tprev{height:92px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:8px;font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
-.tname{padding:8px 10px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:4px;align-items:center}
-.tname small{color:#b89cc9;font-weight:500}
+.tprev{height:76px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:7px 8px;font-size:10px;color:#fff;text-shadow:0 1px 4px #000}
+.tprev-bubble{align-self:flex-end;padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tname{padding:7px 9px;font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.tname small{color:#b89cc9;font-weight:500;font-size:10px}
 .theme-foot{padding:12px 18px;border-top:1px solid rgba(255,0,204,.22);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .theme-foot .info{flex:1;font-size:12px;color:#b89cc9;min-width:140px}
 
@@ -382,7 +409,7 @@ body.is-mobile .channel-bar .topic{display:none}
   <option value="dnd">⛔ Rahatsız Etme</option>
   <option value="offline">⚫ Çevrimdışı</option>
 </select>
-<button type="button" id="btn-theme">🖼️ Foto Temalar</button>
+<button type="button" id="btn-theme">🎨 Temalar & Balonlar</button>
 <button type="button" id="btn-dm">✉️ Mesajlar<span id="dm-badge" class="dm-badge hidden">0</span></button>
 <button type="button" id="btn-call-hub">📞 Arama</button>
 <button type="button" id="btn-people" class="hidden">👥 Kişiler</button>
@@ -480,17 +507,25 @@ body.is-mobile .channel-bar .topic{display:none}
 </div>
 </div>
 
-<!-- Fotoğraf Tema Seçici -->
+<!-- Tema & Balon Seçici -->
 <div id="theme-picker" class="modal-overlay hidden">
 <div class="theme-modal">
-<div class="theme-head"><h3>🖼️ Fotoğraf Temaları</h3><span class="sub">Adminlerin eklediği foto temalar</span>
+<div class="theme-head"><h3>🎨 Temalar & Balon Gradyanları</h3><span class="sub">Instagram temaları, popüler kültür, renkler ve özel foto temalar</span>
 <button type="button" class="mod-x" id="theme-x" style="margin-left:auto">×</button></div>
+<div class="chips" style="padding:10px 18px 0;margin-bottom:4px" id="theme-cats">
+  <button type="button" class="chip active" data-tcat="all">Hepsi</button>
+  <button type="button" class="chip" data-tcat="chat">Sohbet Temaları</button>
+  <button type="button" class="chip" data-tcat="pop">Popüler Kültür & İş Birliği</button>
+  <button type="button" class="chip" data-tcat="colors">Renkler & Gradyanlar</button>
+  <button type="button" class="chip" data-tcat="feed">Akış / Görsel Stil</button>
+  <button type="button" class="chip" data-tcat="custom">Admin Foto Temaları</button>
+</div>
 <div class="theme-grid" id="theme-list"></div>
 <div class="theme-foot">
-<div class="info" id="theme-info">Bir foto tema seç</div>
+<div class="info" id="theme-info">Bir tema veya balon seç</div>
 <button type="button" class="mbtn ghost" id="theme-local">👤 Sadece Ben</button>
 <button type="button" class="mbtn" id="theme-all">🌍 Herkese Uygula</button>
-<button type="button" class="mbtn ghost" id="theme-reset">↩ Klasik / Varsayılan</button>
+<button type="button" class="mbtn ghost" id="theme-reset">↩ Klasik</button>
 </div>
 </div>
 </div>
@@ -577,21 +612,50 @@ const EMOJIS="😀😁😂🤣😃😄😅😆😉😊😋😎😍😘🥰🤔�
 const LIGHT_NICKS=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
 const DARK_NICKS=["#7dd3fc","#86efac","#fca5a5","#fde047","#f0abfc","#5eead4","#a5b4fc","#fdba74"];
 
-/* Hazır temalar kaldırıldı; yalnızca varsayılan klasik ve adminlerin eklediği fotoğraf temalar kullanılır */
-const BASE_THEME={
-  classic:{
-    id:"classic",
-    name:"Klasik",
-    image:"",
-    anim:"none",
-    dark:false,
-    bg:"#ffffff",
-    fg:"#000000",
-    sys:"#808080",
-    time:"#808080",
-    bar:"#ece9d8",
-    barfg:"#000080"
-  }
+/* Tüm Instagram Sohbet Temaları, Popüler Kültür, Renk/Gradyan Balonlar ve Akış Stilleri */
+const PRESET_THEMES={
+  /* Klasik ve Varsayılan */
+  classic:{id:"classic",cat:"colors",name:"Klasik ve Varsayılan",sub:"Mavi-mor geçişli balonlar",image:"",anim:"none",styleClass:"",dark:false,bg:"#ffffff",fg:"#000000",sys:"#808080",time:"#808080",bar:"#ece9d8",barfg:"#000080",bubbleBg:"rgba(37,99,235,.10)",bubbleBorder:"rgba(59,130,246,.25)",ownBg:"linear-gradient(135deg,#2563eb,#7c3aed)"},
+
+  /* Sohbet Temaları */
+  love:{id:"love",cat:"chat",name:"Aşk & Sevgililer Günü",sub:"Kalp animasyonu & pembe-kırmızı",image:"",anim:"hearts",styleClass:"",dark:false,bg:"linear-gradient(160deg,#ffe4e6,#fecdd3,#fbcfe8)",fg:"#4c0519",sys:"#9f1239",time:"#be123c",bar:"rgba(255,228,230,.9)",barfg:"#9d174d",bubbleBg:"rgba(255,255,255,.72)",bubbleBorder:"rgba(244,63,94,.35)",ownBg:"linear-gradient(135deg,#f43f5e,#e11d48)"},
+  lofi:{id:"lofi",cat:"chat",name:"Lo-Fi",sub:"Retro & pastel sakin tonlar",image:"",anim:"drift",styleClass:"",dark:true,bg:"linear-gradient(160deg,#2e1065,#4c1d95,#6d28d9)",fg:"#f5f3ff",sys:"#ddd6fe",time:"#c4b5fd",bar:"rgba(46,16,101,.88)",barfg:"#ede9fe",bubbleBg:"rgba(255,255,255,.12)",bubbleBorder:"rgba(216,180,254,.3)",ownBg:"linear-gradient(135deg,#c084fc,#f472b6)"},
+  astro:{id:"astro",cat:"chat",name:"Astro / Uzay",sub:"Yıldızlar & koyu lacivert uzay",image:"",anim:"sparkles",styleClass:"",dark:true,bg:"radial-gradient(circle at 20% 20%,#1e3a8a,#0f172a 55%,#020617)",fg:"#f8fafc",sys:"#93c5fd",time:"#7dd3fc",bar:"rgba(15,23,42,.9)",barfg:"#bae6fd",bubbleBg:"rgba(30,58,138,.45)",bubbleBorder:"rgba(125,211,252,.35)",ownBg:"linear-gradient(135deg,#3b82f6,#8b5cf6)"},
+  cottagecore:{id:"cottagecore",cat:"chat",name:"Cottagecore",sub:"Doğa, mantar & pastel kır",image:"",anim:"drift",styleClass:"",dark:false,bg:"linear-gradient(160deg,#ecfccb,#fef3c7,#dcfce7)",fg:"#14532d",sys:"#3f6212",time:"#4d7c0f",bar:"rgba(236,252,203,.9)",barfg:"#166534",bubbleBg:"rgba(255,251,235,.78)",bubbleBorder:"rgba(132,204,22,.4)",ownBg:"linear-gradient(135deg,#65a30d,#15803d)"},
+  graph:{id:"graph",cat:"chat",name:"Kareli Kağıt",sub:"Defter sayfası ızgara görünüm",image:"",anim:"none",styleClass:"",dark:false,bg:"#f8fafc",fg:"#0f172a",sys:"#64748b",time:"#64748b",bar:"#e2e8f0",barfg:"#1e3a8a",bubbleBg:"rgba(255,255,255,.85)",bubbleBorder:"rgba(148,163,184,.45)",ownBg:"linear-gradient(135deg,#0284c7,#2563eb)"},
+  gothic:{id:"gothic",cat:"chat",name:"Gotik Tılsımlar",sub:"Koyu tonlar & mistik semboller",image:"",anim:"sparkles",styleClass:"",dark:true,bg:"linear-gradient(160deg,#18091f,#09050c)",fg:"#f3e8ff",sys:"#c084fc",time:"#a855f7",bar:"rgba(24,9,31,.92)",barfg:"#e9d5ff",bubbleBg:"rgba(88,28,135,.32)",bubbleBorder:"rgba(168,85,247,.4)",ownBg:"linear-gradient(135deg,#7e22ce,#be185d)"},
+  halloween:{id:"halloween",cat:"chat",name:"Cadılar Bayramı",sub:"Balkabağı, hayalet, turuncu-siyah",image:"",anim:"pulse",styleClass:"",dark:true,bg:"linear-gradient(160deg,#271104,#140803,#090608)",fg:"#fff7ed",sys:"#fdba74",time:"#fb923c",bar:"rgba(39,17,4,.92)",barfg:"#fed7aa",bubbleBg:"rgba(234,88,12,.22)",bubbleBorder:"rgba(251,146,60,.45)",ownBg:"linear-gradient(135deg,#ea580c,#9a3412)"},
+  monochrome:{id:"monochrome",cat:"chat",name:"Monokrom",sub:"Siyah, beyaz ve gri minimalizm",image:"",anim:"none",styleClass:"",dark:false,bg:"linear-gradient(160deg,#f4f4f5,#e4e4e7)",fg:"#18181b",sys:"#52525b",time:"#71717a",bar:"#e4e4e7",barfg:"#18181b",bubbleBg:"rgba(255,255,255,.78)",bubbleBorder:"rgba(161,161,170,.45)",ownBg:"linear-gradient(135deg,#27272a,#52525b)"},
+  tiedye:{id:"tiedye",cat:"chat",name:"Hippi / Batik",sub:"Canlı gökkuşağı batik geçişleri",image:"",anim:"drift",styleClass:"",dark:true,bg:"linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4,#eab308)",fg:"#ffffff",sys:"#fef08a",time:"#fde047",bar:"rgba(30,27,75,.82)",barfg:"#ffffff",bubbleBg:"rgba(15,23,42,.45)",bubbleBorder:"rgba(255,255,255,.35)",ownBg:"linear-gradient(135deg,#f43f5e,#a855f7,#0ea5e9)"},
+
+  /* Popüler Kültür ve İş Birliği Temaları */
+  dune:{id:"dune",cat:"pop",name:"Dune",sub:"Çöl kumu, altın ve derin akşam",image:"",anim:"drift",styleClass:"",dark:true,bg:"linear-gradient(160deg,#78350f,#b45309,#451a03)",fg:"#fef3c7",sys:"#fcd34d",time:"#fbbf24",bar:"rgba(69,26,3,.9)",barfg:"#fde68a",bubbleBg:"rgba(217,119,6,.24)",bubbleBorder:"rgba(251,191,36,.4)",ownBg:"linear-gradient(135deg,#d97706,#92400e)"},
+  spiderman:{id:"spiderman",cat:"pop",name:"Spider-Man",sub:"Kırmızı ve kobalt mavi ağ teması",image:"",anim:"pulse",styleClass:"",dark:true,bg:"linear-gradient(160deg,#991b1b,#1e3a8a,#0f172a)",fg:"#ffffff",sys:"#fca5a5",time:"#93c5fd",bar:"rgba(153,27,27,.88)",barfg:"#ffffff",bubbleBg:"rgba(30,58,138,.55)",bubbleBorder:"rgba(248,113,113,.45)",ownBg:"linear-gradient(135deg,#dc2626,#1d4ed8)"},
+  simpsons:{id:"simpsons",cat:"pop",name:"The Simpsons",sub:"Springfield sarısı & gök mavisi",image:"",anim:"sparkles",styleClass:"",dark:false,bg:"linear-gradient(160deg,#fef08a,#fde047,#bae6fd)",fg:"#1e293b",sys:"#b45309",time:"#0369a1",bar:"rgba(254,240,138,.92)",barfg:"#0f172a",bubbleBg:"rgba(255,255,255,.82)",bubbleBorder:"rgba(234,179,8,.5)",ownBg:"linear-gradient(135deg,#facc15,#0284c7)"},
+  onepiece:{id:"onepiece",cat:"pop",name:"One Piece",sub:"Okyanus mavisi, hasır şapka & altın",image:"",anim:"drift",styleClass:"",dark:true,bg:"linear-gradient(160deg,#0369a1,#0c4a6e,#7f1d1d)",fg:"#f0f9ff",sys:"#fde047",time:"#7dd3fc",bar:"rgba(12,74,110,.9)",barfg:"#e0f2fe",bubbleBg:"rgba(14,165,233,.25)",bubbleBorder:"rgba(250,204,21,.4)",ownBg:"linear-gradient(135deg,#ef4444,#f59e0b)"},
+  avatar:{id:"avatar",cat:"pop",name:"Avatar: Son Hava Bükücü",sub:"Hava, su, toprak ve ateş elementleri",image:"",anim:"drift",styleClass:"",dark:false,bg:"linear-gradient(160deg,#e0f2fe,#fef3c7,#dcfce7)",fg:"#0f172a",sys:"#0284c7",time:"#c2410c",bar:"rgba(224,242,254,.9)",barfg:"#0369a1",bubbleBg:"rgba(255,255,255,.8)",bubbleBorder:"rgba(56,189,248,.45)",ownBg:"linear-gradient(135deg,#0ea5e9,#ea580c)"},
+  mermaid:{id:"mermaid",cat:"pop",name:"Küçük Deniz Kızı",sub:"Mercan kırmızısı & turkuaz deniz",image:"",anim:"sparkles",styleClass:"",dark:true,bg:"linear-gradient(160deg,#0f766e,#115e59,#881337)",fg:"#fdf2f8",sys:"#5eead4",time:"#fda4af",bar:"rgba(17,94,89,.9)",barfg:"#ccfbf1",bubbleBg:"rgba(20,184,166,.22)",bubbleBorder:"rgba(251,113,133,.4)",ownBg:"linear-gradient(135deg,#e11d48,#0d9488)"},
+  butterbear:{id:"butterbear",cat:"pop",name:"Butterbear",sub:"Sıcak tereyağı sarısı & karamel",image:"",anim:"pulse",styleClass:"",dark:false,bg:"linear-gradient(160deg,#fef9c3,#fde68a,#fed7aa)",fg:"#451a03",sys:"#92400e",time:"#b45309",bar:"rgba(254,249,195,.92)",barfg:"#78350f",bubbleBg:"rgba(255,255,255,.82)",bubbleBorder:"rgba(245,158,11,.45)",ownBg:"linear-gradient(135deg,#f59e0b,#d97706)"},
+
+  /* Renkler ve Gradyanlar (Balon & Gradyan Odaklı) */
+  lollipop:{id:"lollipop",cat:"colors",name:"Lolipop",sub:"Pembe-mor-turkuaz şeker balon",image:"",anim:"sparkles",styleClass:"",dark:false,bg:"#fdf4ff",fg:"#4a044e",sys:"#a21caf",time:"#c026d3",bar:"#fae8ff",barfg:"#701a75",bubbleBg:"linear-gradient(135deg,rgba(244,114,182,.22),rgba(192,132,252,.22))",bubbleBorder:"rgba(232,121,249,.45)",ownBg:"linear-gradient(135deg,#ec4899,#a855f7,#06b6d4)"},
+  candy:{id:"candy",cat:"colors",name:"Şeker (Candy)",sub:"Pastel şekerleme gradyan balon",image:"",anim:"none",styleClass:"",dark:false,bg:"#fff1f2",fg:"#881337",sys:"#e11d48",time:"#f43f5e",bar:"#ffe4e6",barfg:"#9f1239",bubbleBg:"linear-gradient(135deg,rgba(251,113,133,.22),rgba(253,186,116,.22))",bubbleBorder:"rgba(251,113,133,.4)",ownBg:"linear-gradient(135deg,#fb7185,#f472b6)"},
+  unicorn:{id:"unicorn",cat:"colors",name:"Tek Boynuzlu At",sub:"Lila, pembe ve gök mavisi balon",image:"",anim:"sparkles",styleClass:"",dark:false,bg:"#faf5ff",fg:"#3b0764",sys:"#7e22ce",time:"#9333ea",bar:"#f3e8ff",barfg:"#6b21a8",bubbleBg:"linear-gradient(135deg,rgba(192,132,252,.24),rgba(103,232,249,.24))",bubbleBorder:"rgba(168,85,247,.4)",ownBg:"linear-gradient(135deg,#a855f7,#ec4899,#38bdf8)"},
+  citrus:{id:"citrus",cat:"colors",name:"Narenciye",sub:"Limon sarısı ve portakal geçişi",image:"",anim:"none",styleClass:"",dark:false,bg:"#fefce8",fg:"#713f12",sys:"#ca8a04",time:"#ea580c",bar:"#fef9c3",barfg:"#854d0e",bubbleBg:"linear-gradient(135deg,rgba(250,204,21,.24),rgba(251,146,60,.24))",bubbleBorder:"rgba(234,179,8,.45)",ownBg:"linear-gradient(135deg,#eab308,#f97316)"},
+  maple:{id:"maple",cat:"colors",name:"Akçaağaç",sub:"Sonbahar kızılı ve kehribar balon",image:"",anim:"none",styleClass:"",dark:false,bg:"#fff7ed",fg:"#7c2d12",sys:"#c2410c",time:"#ea580c",bar:"#ffedd5",barfg:"#9a3412",bubbleBg:"linear-gradient(135deg,rgba(234,88,12,.2),rgba(220,38,38,.18))",bubbleBorder:"rgba(234,88,12,.4)",ownBg:"linear-gradient(135deg,#dc2626,#ea580c)"},
+  tropics:{id:"tropics",cat:"colors",name:"Tropik",sub:"Zümrüt yeşili ve tropik turkuaz",image:"",anim:"none",styleClass:"",dark:false,bg:"#f0fdfa",fg:"#134e4a",sys:"#0d9488",time:"#059669",bar:"#ccfbf1",barfg:"#115e59",bubbleBg:"linear-gradient(135deg,rgba(20,184,166,.22),rgba(16,185,129,.22))",bubbleBorder:"rgba(20,184,166,.4)",ownBg:"linear-gradient(135deg,#10b981,#06b6d4)"},
+  sushi:{id:"sushi",cat:"colors",name:"Suşi",sub:"Somon turuncusu ve yosun yeşili",image:"",anim:"none",styleClass:"",dark:false,bg:"#fffbeb",fg:"#1f2937",sys:"#ea580c",time:"#16a34a",bar:"#fef3c7",barfg:"#9a3412",bubbleBg:"rgba(251,146,60,.2)",bubbleBorder:"rgba(249,115,22,.38)",ownBg:"linear-gradient(135deg,#f97316,#16a34a)"},
+  shadow:{id:"shadow",cat:"colors",name:"Gölge",sub:"Koyu kömür ve gümüş balonlar",image:"",anim:"none",styleClass:"",dark:true,bg:"#111827",fg:"#f9fafb",sys:"#9ca3af",time:"#6b7280",bar:"#1f2937",barfg:"#e5e7eb",bubbleBg:"rgba(55,65,81,.65)",bubbleBorder:"rgba(156,163,175,.3)",ownBg:"linear-gradient(135deg,#4b5563,#1f2937)"},
+  rose:{id:"rose",cat:"colors",name:"Gül",sub:"Gül kurusu ve bordo gradyan balon",image:"",anim:"none",styleClass:"",dark:false,bg:"#fff1f2",fg:"#4c0519",sys:"#be123c",time:"#e11d48",bar:"#ffe4e6",barfg:"#881337",bubbleBg:"rgba(244,63,94,.16)",bubbleBorder:"rgba(244,63,94,.35)",ownBg:"linear-gradient(135deg,#e11d48,#9f1239)"},
+  ocean:{id:"ocean",cat:"colors",name:"Okyanus",sub:"Derin deniz mavisi ve camgöbeği",image:"",anim:"none",styleClass:"",dark:false,bg:"#f0f9ff",fg:"#0c4a6e",sys:"#0284c7",time:"#0369a1",bar:"#e0f2fe",barfg:"#075985",bubbleBg:"rgba(14,165,233,.18)",bubbleBorder:"rgba(14,165,233,.38)",ownBg:"linear-gradient(135deg,#0284c7,#06b6d4)"},
+
+  /* Akış / Görsel Stil Şablonları */
+  minimalist:{id:"minimalist",cat:"feed",name:"Minimalist",sub:"Saf beyaz alan & sade çizgiler",image:"",anim:"none",styleClass:"",dark:false,bg:"#ffffff",fg:"#111111",sys:"#737373",time:"#737373",bar:"#fafafa",barfg:"#111111",bubbleBg:"transparent",bubbleBorder:"rgba(0,0,0,.12)",ownBg:"linear-gradient(135deg,#18181b,#3f3f46)"},
+  moodydark:{id:"moodydark",cat:"feed",name:"Karanlık ve Kasvetli",sub:"Düşük ışıklı derin gece tonları",image:"",anim:"pulse",styleClass:"",dark:true,bg:"linear-gradient(160deg,#09090b,#18181b)",fg:"#e4e4e7",sys:"#a1a1aa",time:"#71717a",bar:"#18181b",barfg:"#f4f4f5",bubbleBg:"rgba(39,39,42,.7)",bubbleBorder:"rgba(113,113,122,.3)",ownBg:"linear-gradient(135deg,#3f3f46,#18181b)"},
+  monotheme:{id:"monotheme",cat:"feed",name:"Tek Renk (Monotheme)",sub:"Baskın tek pastel ton bütünlüğü",image:"",anim:"none",styleClass:"",dark:false,bg:"#fdf2f8",fg:"#831843",sys:"#db2777",time:"#ec4899",bar:"#fce7f3",barfg:"#9d174d",bubbleBg:"rgba(244,114,182,.18)",bubbleBorder:"rgba(244,114,182,.38)",ownBg:"linear-gradient(135deg,#db2777,#be185d)"},
+  whiteborders:{id:"whiteborders",cat:"feed",name:"Beyaz Çerçeveli",sub:"Eşit beyaz çerçeveli galeri balonları",image:"",anim:"none",styleClass:"style-bordered",dark:false,bg:"#e5e7eb",fg:"#111827",sys:"#4b5563",time:"#6b7280",bar:"#f3f4f6",barfg:"#1f2937",bubbleBg:"rgba(255,255,255,.85)",bubbleBorder:"#ffffff",ownBg:"linear-gradient(135deg,#3b82f6,#6366f1)"},
+  checkerboard:{id:"checkerboard",cat:"feed",name:"Dama Tahtası",sub:"Sıralı dönüşümlü mesaj akışı",image:"",anim:"none",styleClass:"style-checker",dark:false,bg:"#f9fafb",fg:"#111827",sys:"#4b5563",time:"#6b7280",bar:"#f3f4f6",barfg:"#111827",bubbleBg:"rgba(255,255,255,.9)",bubbleBorder:"rgba(107,114,128,.35)",ownBg:"linear-gradient(135deg,#1f2937,#4b5563)"},
+  vintage:{id:"vintage",cat:"feed",name:"Vintage / Retro",sub:"Eski film sıcaklığı & retro doku",image:"",anim:"none",styleClass:"style-vintage",dark:false,bg:"#f5ebe0",fg:"#3d2c1e",sys:"#8c6d46",time:"#9c7a54",bar:"#eddec9",barfg:"#5c4028",bubbleBg:"rgba(255,248,235,.78)",bubbleBorder:"rgba(180,145,105,.4)",ownBg:"linear-gradient(135deg,#b45309,#78350f)"}
 };
 
 const DEFAULT_CHANNELS={
@@ -620,7 +684,7 @@ let currentUser=null,currentChannel="turkiye",myStatusClass="online";
 let messagesRef=null,presenceRef=null,onlineRef=null,usersRosterRef=null;
 let channelUsers={},channelsMap={},customThemesMap={},bansMap={},mutesMap={},primesMap={},tagsMap={},adminsMap={},allUsers={},logsList=[],deletedAccountsMap={};
 let modTab="users",modFilter="all",modQuery="",modSel=null,modListening=false,toastTimer=null,modPre=null;
-let channelThemeKey="classic",pickedTheme=null,uploadedThemeDataUrl="",sessionStart=Date.now();
+let channelThemeKey="classic",pickedTheme=null,themeCatFilter="all",uploadedThemeDataUrl="",sessionStart=Date.now();
 let ctxMsgId=null,replyTarget=null;
 const msgEls={},msgData={};
 const $=function(id){return document.getElementById(id)};
@@ -637,24 +701,35 @@ function safeImageSrc(u){
   if(/^https:\/\//i.test(s)||/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s))return s;
   return "";
 }
+
 function getAllThemes(){
-  const out={classic:BASE_THEME.classic};
+  const out={};
+  Object.keys(PRESET_THEMES).forEach(function(k){
+    out[k]=Object.assign({},PRESET_THEMES[k]);
+  });
   Object.keys(customThemesMap).forEach(function(k){
     const ct=customThemesMap[k];
     if(!ct)return;
-    const isDark=!!ct.dark;
+    const base=PRESET_THEMES[ct.basePreset]||PRESET_THEMES.classic;
+    const isDark=ct.dark!==undefined?!!ct.dark:!!base.dark;
     out[k]={
       id:k,
+      cat:"custom",
       name:ct.name||"Foto Tema",
+      sub:ct.sub||(isDark?"Özel koyu foto tema":"Özel açık foto tema"),
       image:safeImageSrc(ct.image||""),
       anim:ct.anim||"none",
+      styleClass:ct.styleClass||base.styleClass||"",
       dark:isDark,
-      bg:isDark?"#12061c":"#f8fafc",
-      fg:isDark?"#fdf4ff":"#111827",
-      sys:isDark?"#e8b4f8":"#4b5563",
-      time:isDark?"#d896ee":"#6b7280",
-      bar:isDark?"rgba(35,10,55,.85)":"rgba(255,255,255,.82)",
-      barfg:isDark?"#f5d0fe":"#0a246a"
+      bg:ct.bg||(isDark?"#12061c":"#f8fafc"),
+      fg:ct.fg||(isDark?"#fdf4ff":"#111827"),
+      sys:ct.sys||(isDark?"#e8b4f8":"#4b5563"),
+      time:ct.time||(isDark?"#d896ee":"#6b7280"),
+      bar:ct.bar||(isDark?"rgba(35,10,55,.85)":"rgba(255,255,255,.82)"),
+      barfg:ct.barfg||(isDark?"#f5d0fe":"#0a246a"),
+      bubbleBg:ct.bubbleBg||base.bubbleBg,
+      bubbleBorder:ct.bubbleBorder||base.bubbleBorder,
+      ownBg:ct.ownBg||base.ownBg
     };
   });
   return out;
@@ -668,7 +743,7 @@ function effectiveTheme(){
   return "classic";
 }
 function nickPalette(){
-  const t=getAllThemes()[effectiveTheme()]||BASE_THEME.classic;
+  const t=getAllThemes()[effectiveTheme()]||PRESET_THEMES.classic;
   return t.dark?DARK_NICKS:LIGHT_NICKS;
 }
 function getNickColor(n){
@@ -703,7 +778,7 @@ db.ref("moderation/logs").push({by:currentUser.nick,act:act,target:target||"",de
 }
 function nickHtml(nick,uid){
 if(uid&&primesMap[uid])return '<span class="nick rainbow">'+escapeHtml(nick)+'</span>';
-const t=getAllThemes()[effectiveTheme()]||BASE_THEME.classic;
+const t=getAllThemes()[effectiveTheme()]||PRESET_THEMES.classic;
 const c=(uid&&currentUser&&uid===currentUser.uid)?(t.dark?"#86efac":"#008000"):getNickColor(nick||"?");
 return '<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(nick||"?")+'&gt;</span>';
 }
@@ -750,9 +825,9 @@ renderUsers();
 $("status-select").onchange=function(){setMyStatusClass(this.value)};
 $("profile-status-select").onchange=function(){setMyStatusClass(this.value)};
 
-/* ---- FOTO TEMA UYGULAMA & SEÇİCİ ---- */
+/* ---- TEMA & BALON UYGULAMA + SEÇİCİ ---- */
 function applyThemeConfig(t){
-  const cfg=t||BASE_THEME.classic;
+  const cfg=t||PRESET_THEMES.classic;
   const ca=$("chat-area");
   const fx=$("anim-fx-layer");
   ca.style.setProperty("--m-bg",cfg.bg);
@@ -761,6 +836,9 @@ function applyThemeConfig(t){
   ca.style.setProperty("--m-time",cfg.time);
   ca.style.setProperty("--m-bar",cfg.bar);
   ca.style.setProperty("--m-barfg",cfg.barfg);
+  ca.style.setProperty("--m-bubble-bg",cfg.bubbleBg||"rgba(37,99,235,.10)");
+  ca.style.setProperty("--m-bubble-border",cfg.bubbleBorder||"rgba(59,130,246,.25)");
+  ca.style.setProperty("--m-own-bg",cfg.ownBg||"linear-gradient(135deg,#2563eb,#7c3aed)");
 
   const imgSrc=safeImageSrc(cfg.image||"");
   if(imgSrc){
@@ -771,7 +849,9 @@ function applyThemeConfig(t){
     ca.style.setProperty("--m-photo","none");
   }
 
-  ca.classList.remove("anim-drift","anim-pulse");
+  ca.classList.remove("anim-drift","anim-pulse","style-bordered","style-checker","style-vintage");
+  if(cfg.styleClass)ca.classList.add(cfg.styleClass);
+
   fx.className="anim-fx-layer";
   if(cfg.anim==="drift")ca.classList.add("anim-drift");
   else if(cfg.anim==="pulse")ca.classList.add("anim-pulse");
@@ -783,7 +863,7 @@ function applyThemeConfig(t){
 
 function applyTheme(){
   const all=getAllThemes();
-  applyThemeConfig(all[effectiveTheme()]||BASE_THEME.classic);
+  applyThemeConfig(all[effectiveTheme()]||PRESET_THEMES.classic);
 }
 
 function listenTheme(ch){
@@ -803,19 +883,39 @@ function setChannelTheme(key){
   db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" temayı "+all[key].name+" olarak değiştirdi"});
 }
 
+document.querySelectorAll("#theme-cats .chip").forEach(function(ch){
+  ch.onclick=function(){
+    document.querySelectorAll("#theme-cats .chip").forEach(function(x){x.classList.remove("active")});
+    ch.classList.add("active");
+    themeCatFilter=ch.dataset.tcat;
+    renderThemeGrid();
+  };
+});
+
 function renderThemeGrid(){
   const list=$("theme-list");list.innerHTML="";
   const all=getAllThemes();
   const cur=effectiveTheme();
-  Object.keys(all).forEach(function(k){
+  const keys=Object.keys(all).filter(function(k){
+    if(themeCatFilter==="all")return true;
+    return (all[k].cat||"colors")===themeCatFilter;
+  });
+  if(!keys.length){
+    list.innerHTML='<div class="empty" style="grid-column:1/-1">Bu kategoride tema yok.</div>';
+    return;
+  }
+  keys.forEach(function(k){
     const t=all[k];
     const card=document.createElement("div");
     card.className="tcard"+(pickedTheme===k?" sel":"")+(cur===k?" cur":"");
     const bgStyle=t.image
       ?'background-image:url("'+t.image.replace(/"/g,"%22")+'");background-color:#1a0826'
       :'background:'+t.bg;
-    card.innerHTML='<div class="tprev" style="'+bgStyle+'"><span>'+(t.image?"🖼️ Fotoğraf":"🪟 Klasik")+'</span></div>'
-      +'<div class="tname"><span>'+escapeHtml(t.name)+'</span>'+(t.anim&&t.anim!=="none"?'<small>✨ '+escapeHtml(t.anim)+'</small>':'')+'</div>';
+    card.innerHTML='<div class="tprev" style="'+bgStyle+'">'
+      +'<span>'+(t.image?"🖼️ Foto":(t.anim&&t.anim!=="none"?"✨ "+escapeHtml(t.anim):"🎨 Balon"))+'</span>'
+      +'<span class="tprev-bubble" style="background:'+(t.ownBg||"#6366f1")+';color:#fff">Mesaj Balonu</span>'
+      +'</div>'
+      +'<div class="tname"><span>'+escapeHtml(t.name)+'</span><small>'+escapeHtml(t.sub||"")+'</small></div>';
     card.onclick=function(){
       pickedTheme=k;
       applyThemeConfig(t);
@@ -828,7 +928,7 @@ function renderThemeGrid(){
 
 function openThemePicker(){
   pickedTheme=null;
-  $("theme-info").textContent="Bir foto tema seç veya uygula";
+  $("theme-info").textContent="Bir tema veya balon stili seç";
   renderThemeGrid();
   $("theme-picker").classList.remove("hidden");
 }
@@ -852,7 +952,7 @@ $("theme-local").onclick=function(){
 $("theme-reset").onclick=function(){
   try{localStorage.removeItem("agalar_local_theme")}catch(e){}
   if(canModerateMessages())setChannelTheme("classic");
-  else{channelThemeKey="classic";applyTheme();addSystem("Varsayılan temaya dönüldü.")}
+  else{channelThemeKey="classic";applyTheme();addSystem("Klasik temaya dönüldü.")}
   $("theme-picker").classList.add("hidden");
 };
 
@@ -1213,7 +1313,7 @@ const stats=$("mod-stats");
 stats.innerHTML='<div class="stat s1"><b>'+Object.keys(channelUsers).length+'</b><span>Bu kanalda online</span></div>'
 +'<div class="stat s2"><b>'+bannedN+'</b><span>Banlı</span></div>'
 +'<div class="stat s3"><b>'+Object.keys(primesMap).length+'</b><span>Prime</span></div>'
-+'<div class="stat s4"><b>'+Object.keys(customThemesMap).length+'</b><span>Foto Tema</span></div>';
++'<div class="stat s4"><b>'+Object.keys(getAllThemes()).length+'</b><span>Toplam Tema</span></div>';
 $("mod-sub").textContent="Hoş geldin, "+(currentUser?currentUser.nick:"")+" · #"+currentChannel;
 document.querySelectorAll("#mod-nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===modTab)});
 const main=$("mod-main");
@@ -1232,11 +1332,19 @@ if(focusId&&$(focusId)){$(focusId).focus();try{$(focusId).setSelectionRange(care
 document.querySelectorAll("#mod-nav button[data-tab]").forEach(function(b){b.onclick=function(){modTab=b.dataset.tab;modSel=null;modRender()}});
 $("mod-quick-clear").onclick=function(){clearCurrentChannelChat(true)};
 
-/* Ayrı Moderatör Menüsü: Tema Editörü (Fotoğraf + Animasyonlar) */
+/* Ayrı Moderatör Menüsü: Tema Editörü (Hazır Şablon Doldurma + Fotoğraf + Animasyonlar) */
 function renderThemeEditor(main){
-  let h='<div class="panel"><h4>🖼️ Yeni Fotoğraf Tema Oluştur</h4>'
+  const presetOpts=Object.keys(PRESET_THEMES).map(function(k){
+    const p=PRESET_THEMES[k];
+    return '<option value="'+escapeHtml(k)+'">'+escapeHtml(p.name)+'</option>';
+  }).join("");
+
+  let h='<div class="panel"><h4>🎨 Hazır Şablondan Doldur & Fotoğraf / Animasyon Ekle</h4>'
     +'<div class="row" style="margin-bottom:8px">'
-    +'<input type="text" id="te-name" placeholder="Tema adı (ör. Mor Kalpler)" maxlength="32">'
+    +'<select id="te-preset"><option value="">-- Hazır Şablon Seç --</option>'+presetOpts+'</select>'
+    +'<input type="text" id="te-name" placeholder="Tema adı (ör. Özel Uzay)" maxlength="32">'
+    +'</div>'
+    +'<div class="row" style="margin-bottom:8px">'
     +'<select id="te-anim">'
     +'<option value="none">Animasyon: Yok</option>'
     +'<option value="hearts">💜 Yüzen Kalpler</option>'
@@ -1254,7 +1362,7 @@ function renderThemeEditor(main){
     +'<label class="mbtn ghost" style="cursor:pointer;margin:0">📁 Dosya Seç<input type="file" id="te-file" accept="image/*" class="hidden"></label>'
     +'</div>'
     +'<div id="te-file-info" style="font-size:11px;color:#b89cc9;margin-bottom:8px">'
-    +(uploadedThemeDataUrl?'Seçili dosya hazır (<= 1.5MB)':'HTTPS resim linki girebilir veya cihazdan foto seçebilirsin')
+    +(uploadedThemeDataUrl?'Seçili dosya hazır (<= 1.5MB)':'Hazır şablon seçebilir veya HTTPS foto URL / dosya ekleyebilirsin')
     +'</div>'
     +'<div class="row">'
     +'<button type="button" class="mbtn" id="te-save">💾 Temayı Kaydet</button>'
@@ -1262,10 +1370,10 @@ function renderThemeEditor(main){
     +'<button type="button" class="mbtn ghost" id="te-clear-file">Temizle</button>'
     +'</div></div>';
 
-  h+='<div class="panel"><h4>🎨 Kayıtlı Foto Temalar ('+Object.keys(customThemesMap).length+')</h4>';
+  h+='<div class="panel"><h4>🖼️ Kayıtlı Özel Foto Temalar ('+Object.keys(customThemesMap).length+')</h4>';
   const keys=Object.keys(customThemesMap);
   if(!keys.length){
-    h+='<div class="empty">Henüz fotoğraf tema eklenmemiş. Yukarıdan yeni bir tema oluştur.</div>';
+    h+='<div class="empty">Henüz özel foto tema eklenmemiş. Hazır şablonları veya kendi fotoğrafını kaydedebilirsin.</div>';
   }else{
     keys.forEach(function(k){
       const t=customThemesMap[k];
@@ -1283,6 +1391,15 @@ function renderThemeEditor(main){
   }
   h+='</div>';
   main.innerHTML=h;
+
+  $("te-preset").onchange=function(){
+    const p=PRESET_THEMES[this.value];
+    if(!p)return;
+    $("te-name").value=p.name;
+    $("te-anim").value=p.anim||"none";
+    $("te-mode").value=p.dark?"dark":"light";
+    modToast("Şablon alanları dolduruldu");
+  };
 
   $("te-file").onchange=function(){
     const f=this.files&&this.files[0];this.value="";
@@ -1302,26 +1419,48 @@ function renderThemeEditor(main){
     uploadedThemeDataUrl="";
     $("te-url").value="";
     $("te-name").value="";
+    $("te-preset").value="";
     $("te-file-info").textContent="Temizlendi";
   };
 
   function saveTheme(applyNow){
-    const name=($("te-name").value||"").trim()||"Foto Tema";
+    const baseKey=$("te-preset").value;
+    const base=PRESET_THEMES[baseKey]||PRESET_THEMES.classic;
+    const name=($("te-name").value||"").trim()||base.name||"Foto Tema";
     const url=safeImageSrc(($("te-url").value||"").trim());
-    const img=uploadedThemeDataUrl||url;
-    if(!img){modToast("Geçerli bir foto URL veya dosya seç",true);return}
+    const img=uploadedThemeDataUrl||url||safeImageSrc(base.image||"");
     const anim=$("te-anim").value||"none";
     const dark=$("te-mode").value==="dark";
     const id="ft_"+Date.now();
-    const payload={id:id,name:name.slice(0,32),image:img,anim:anim,dark:dark,by:currentUser.nick,at:Date.now()};
+    const payload={
+      id:id,
+      basePreset:baseKey||"classic",
+      name:name.slice(0,32),
+      sub:base.sub||(dark?"Özel koyu tema":"Özel açık tema"),
+      image:img,
+      anim:anim,
+      styleClass:base.styleClass||"",
+      dark:dark,
+      bg:base.bg||(dark?"#12061c":"#f8fafc"),
+      fg:base.fg||(dark?"#fdf4ff":"#111827"),
+      sys:base.sys||(dark?"#e8b4f8":"#4b5563"),
+      time:base.time||(dark?"#d896ee":"#6b7280"),
+      bar:base.bar||(dark?"rgba(35,10,55,.85)":"rgba(255,255,255,.82)"),
+      barfg:base.barfg||(dark?"#f5d0fe":"#0a246a"),
+      bubbleBg:base.bubbleBg,
+      bubbleBorder:base.bubbleBorder,
+      ownBg:base.ownBg,
+      by:currentUser.nick,
+      at:Date.now()
+    };
     db.ref("customThemes/"+id).set(payload).then(function(){
       uploadedThemeDataUrl="";
-      modLog("foto tema ekle",name,anim);
-      modToast("Foto tema kaydedildi 🎨");
+      modLog("tema kaydet",name,anim);
+      modToast("Tema kaydedildi 🎨");
       if(applyNow){
         try{localStorage.removeItem("agalar_local_theme")}catch(e){}
         db.ref("channelThemes/"+currentChannel).set({theme:id,by:currentUser.nick,at:Date.now()});
-        db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" yeni fotoğraf temayı ("+name+") uyguladı"});
+        db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" yeni temayı ("+name+") uyguladı"});
       }
     }).catch(function(err){
       modToast("Kaydetme hatası: "+(err.message||"Hata"),true);
@@ -1341,10 +1480,10 @@ function renderThemeEditor(main){
   main.querySelectorAll("[data-deltheme]").forEach(function(b){
     b.onclick=function(){
       const k=b.dataset.deltheme;
-      if(!confirm("Bu fotoğraf tema silinsin mi?"))return;
+      if(!confirm("Bu özel tema silinsin mi?"))return;
       db.ref("customThemes/"+k).remove();
       if(channelThemeKey===k)db.ref("channelThemes/"+currentChannel).set({theme:"classic",by:currentUser.nick,at:Date.now()});
-      modLog("foto tema sil",k);
+      modLog("tema sil",k);
       modToast("Tema silindi");
     };
   });
@@ -1486,7 +1625,7 @@ function renderTools(main){
 let h='<div class="panel" style="border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.07)"><h4>🧹 Sohbeti Temizle (#'+escapeHtml(currentChannel)+')</h4><p style="font-size:12px;color:#d9c7ee;margin-bottom:10px">Aktif kanaldaki tüm mesajları ve sistem bildirimlerini kalıcı olarak siler.</p><div class="row"><button type="button" class="mbtn warn" id="t-clear">🗑️ Bu Kanalın Sohbetini Temizle</button><button type="button" class="mbtn ghost" id="t-clear-local">👁️ Sadece Kendi Ekranımı Temizle</button></div></div>'
 +'<div class="panel"><h4>📢 Duyuru Yayınla (#'+escapeHtml(currentChannel)+')</h4><div class="row"><input type="text" id="t-ann" placeholder="Duyuru metni..." maxlength="200"><button type="button" class="mbtn" id="t-ann-btn">Yayınla</button></div></div>'
 +'<div class="panel"><h4>📣 Tüm Siteye Kutucuk Duyurusu (/duyuru)</h4><div class="row"><input type="text" id="t-bc" placeholder="Herkesin ekranında küçük kutu çıkar..." maxlength="200"><button type="button" class="mbtn" id="t-bc-btn">Gönder</button></div></div>'
-+'<div class="panel"><h4>🖼️ Foto Tema Yönetimi</h4><div class="row"><button type="button" class="mbtn ghost" id="t-theme">Foto Tema Seçiciyi Aç</button><button type="button" class="mbtn ghost" id="t-theme-reset">Klasik Temaya Dön</button></div></div>'
++'<div class="panel"><h4>🎨 Tema Yönetimi</h4><div class="row"><button type="button" class="mbtn ghost" id="t-theme">Tema Seçiciyi Aç</button><button type="button" class="mbtn ghost" id="t-theme-reset">Klasik Temaya Dön</button></div></div>'
 +'<div class="panel"><h4>♻️ Süresi Dolmuş Kayıtlar</h4><div class="row"><button type="button" class="mbtn ghost" id="t-purge">Biten Ban/Susturmaları Temizle</button></div></div>';
 main.innerHTML=h;
 $("t-ann-btn").onclick=function(){
