@@ -133,6 +133,7 @@ button{cursor:pointer;font-family:inherit}
 .chip.active{background:#ff00cc;color:#1a001f;border-color:#ff00cc}
 .mbtn{padding:10px 16px;border:none;border-radius:12px;background:#ff00cc;color:#1a001f;font-weight:800;font-size:13px;transition:.2s}
 .mbtn:hover{background:#ff66e0;transform:translateY(-1px)}
+.mbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .mbtn.ghost{background:rgba(255,0,204,.1);color:#f0e6ff;border:1px solid rgba(255,0,204,.35)}
 .mbtn.ghost:hover{background:rgba(255,0,204,.25)}
 .mbtn.danger{background:#ff3d71;color:#fff}
@@ -153,6 +154,8 @@ button{cursor:pointer;font-family:inherit}
 .back{background:none;border:none;color:#ff66e0;font-weight:700;font-size:13px;margin-bottom:10px}
 .panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,0,204,.16);border-radius:14px;padding:13px;margin-bottom:12px}
 .panel h4{font-size:12px;color:#ff9be8;margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+.panel.danger-zone{border-color:rgba(255,61,113,.45);background:rgba(255,61,113,.07)}
+.panel.danger-zone h4{color:#ff8fa8}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>input{flex:1}
 .empty{text-align:center;color:#b89cc9;padding:30px 10px;font-size:13px}
@@ -242,7 +245,6 @@ button{cursor:pointer;font-family:inherit}
 .toast.dm .tt{color:#93c5fd}
 .toast.call{border-color:#34d399;background:rgba(6,44,34,.96)}
 .toast.call .tt{color:#6ee7b7}
-/* Çok bildirim varsa Instagram bildirim merkezi gibi kompakt alt alta dizilim */
 #toast-stack.has-many{gap:4px}
 #toast-stack.has-many .toast{padding:8px 11px;border-radius:13px}
 #toast-stack.has-many .toast:nth-child(n+5){opacity:.88;transform:scale(.985)}
@@ -588,7 +590,7 @@ if(isMobile)document.body.classList.add("is-mobile");
 
 let currentUser=null,currentChannel="turkiye";
 let messagesRef=null,presenceRef=null,onlineRef=null;
-let channelUsers={},channelsMap={},bansMap={},mutesMap={},primesMap={},tagsMap={},adminsMap={},allUsers={},logsList=[];
+let channelUsers={},channelsMap={},bansMap={},mutesMap={},primesMap={},tagsMap={},adminsMap={},allUsers={},logsList=[],deletedAccountsMap={};
 let modTab="users",modFilter="all",modQuery="",modSel=null,modListening=false,toastTimer=null,modPre=null;
 let channelThemeKey="default",pickedTheme=null,sessionStart=Date.now();
 let ctxMsgId=null;
@@ -736,6 +738,13 @@ db.ref("moderation/mutes").on("value",function(s){mutesMap=s.val()||{};modRefres
 db.ref("moderation/primes").on("value",function(s){primesMap=s.val()||{};modRefresh();renderUsers();applyTheme()});
 db.ref("moderation/tags").on("value",function(s){tagsMap=s.val()||{};modRefresh();renderUsers()});
 db.ref("moderation/admins").on("value",function(s){adminsMap=s.val()||{};$("btn-mod").classList.toggle("hidden",!isRegisteredAdmin());modRefresh()});
+db.ref("moderation/deletedAccounts").on("value",function(s){
+deletedAccountsMap=s.val()||{};
+if(currentUser&&deletedAccountsMap[currentUser.uid]){
+handleSelfAccountDeleted();
+}
+modRefresh();
+});
 db.ref("moderation/kicks/"+currentUser.uid).on("value",function(s){
 const k=s.val();
 if(k&&k.at>sessionStart){
@@ -791,6 +800,67 @@ if(emoji&&emoji.trim())toggleReaction(id,m,emoji.trim().slice(0,4));
 });
 }
 
+/* ================= HESAP KALICI SİLME ================= */
+async function handleSelfAccountDeleted(){
+try{
+if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{await presenceRef.remove()}catch(e){}}
+const u=auth.currentUser;
+if(u){try{await u.delete()}catch(e){}}
+await auth.signOut();
+}catch(e){}
+alert("Hesabınız moderatör tarafından kalıcı olarak silindi.");
+}
+
+async function deleteUserAccount(u){
+if(!currentUser||!isRegisteredAdmin())return;
+if(!u||!u.uid)return;
+if(u.uid===currentUser.uid){modToast("Kendi hesabını silemezsin",true);return}
+if(!confirm("⚠️ DİKKAT: \""+(u.nick||u.uid)+"\" adlı kullanıcının hesabını KALICI OLARAK silmek istiyor musun?\n\nKullanıcının tüm profil verileri, rozetleri ve oturumu tamamen kaldırılacak!"))return;
+
+const uid=u.uid;
+const nick=u.nick||uid;
+
+try{
+/* 1. Silinen hesaplar listesine ekle (aktif oturumu varsa anında atılır ve tekrar giremez) */
+await db.ref("moderation/deletedAccounts/"+uid).set({
+uid:uid,
+nick:nick,
+email:u.email||"",
+by:currentUser.nick,
+at:Date.now()
+});
+
+/* 2. Kullanıcının tüm veritabanı kayıtlarını temizle */
+const removals=[
+db.ref("users/"+uid).remove(),
+db.ref("moderation/primes/"+uid).remove(),
+db.ref("moderation/tags/"+uid).remove(),
+db.ref("moderation/mutes/"+uid).remove(),
+db.ref("moderation/admins/"+uid).remove(),
+db.ref("moderation/kicks/"+uid).remove(),
+db.ref("dmInbox/"+uid).remove(),
+db.ref("incomingCalls/"+uid).remove()
+];
+Object.keys(channelsMap).forEach(function(chId){
+removals.push(db.ref("channels/"+chId+"/online/"+uid).remove());
+});
+await Promise.all(removals);
+
+/* 3. Aktif kanalda duyur ve logla */
+db.ref("channels/"+currentChannel+"/messages").push({
+type:"system",
+time:Date.now(),
+text:nick+" hesabı moderatör ("+currentUser.nick+") tarafından kalıcı olarak silindi"
+});
+modLog("hesabı kalıcı sil",nick,u.email||uid);
+modSel=null;
+modToast("Hesap kalıcı olarak silindi 🗑️");
+modRender();
+}catch(err){
+modToast("Silme hatası: "+(err.message||"Hata"),true);
+}
+}
+
 /* ================= MODERATÖR PANELİ & SOHBETİ TEMİZLE ================= */
 function clearCurrentChannelChat(fromPanel){
 if(!currentUser||!canModerateMessages())return;
@@ -833,14 +903,27 @@ const v=s.val()||{};logsList=Object.keys(v).map(function(k){return v[k]}).sort(f
 function modToast(t,err){
 const old=$("mod-shell").querySelector(".mod-toast");if(old)old.remove();
 const d=document.createElement("div");d.className="mod-toast"+(err?" err":"");d.textContent=t;$("mod-shell").appendChild(d);
-clearTimeout(toastTimer);toastTimer=setTimeout(function(){d.remove()},2200);
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){d.remove()},2400);
 }
 function modRefresh(){if(!$("admin-panel-modal").classList.contains("hidden"))modRender()}
 function collectUsers(){
 const map={};
-Object.keys(allUsers).forEach(function(uid){map[uid]={uid:uid,nick:allUsers[uid].nick||uid,email:allUsers[uid].email,created:allUsers[uid].createdAt,online:false}});
-Object.values(channelUsers).forEach(function(u){if(!u.uid)return;(map[u.uid]=map[u.uid]||{uid:u.uid,nick:u.nick}).online=true;map[u.uid].nick=u.nick||map[u.uid].nick});
-[bansMap,mutesMap,primesMap,tagsMap,adminsMap].forEach(function(m){Object.keys(m).forEach(function(k){const v=m[k];const uid=v.uid||k;if(!map[uid])map[uid]={uid:uid,nick:v.nick||uid,online:false}})});
+Object.keys(allUsers).forEach(function(uid){
+if(deletedAccountsMap[uid])return;
+map[uid]={uid:uid,nick:allUsers[uid].nick||uid,email:allUsers[uid].email,created:allUsers[uid].createdAt,online:false};
+});
+Object.values(channelUsers).forEach(function(u){
+if(!u.uid||deletedAccountsMap[u.uid])return;
+(map[u.uid]=map[u.uid]||{uid:u.uid,nick:u.nick}).online=true;
+map[u.uid].nick=u.nick||map[u.uid].nick;
+});
+[bansMap,mutesMap,primesMap,tagsMap,adminsMap].forEach(function(m){
+Object.keys(m).forEach(function(k){
+const v=m[k];const uid=v.uid||k;
+if(deletedAccountsMap[uid])return;
+if(!map[uid])map[uid]={uid:uid,nick:v.nick||uid,online:false};
+});
+});
 return Object.values(map);
 }
 function badgesFor(u){
@@ -893,7 +976,7 @@ let h='<div class="mod-toolbar"><input type="text" id="mod-search" placeholder="
 h+='<div class="chips">'+filters.map(function(f){return '<button type="button" class="chip'+(modFilter===f[0]?" active":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div>';
 if(!list.length)h+='<div class="empty">Kullanıcı bulunamadı.</div>';
 list.forEach(function(u){
-h+='<div class="ucard" data-uid="'+escapeHtml(u.uid)+'"><div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(u.online?" on":"")+'"></span></div><div style="min-width:0"><div><span class="uname">'+escapeHtml(u.nick||"?")+'</span>'+badgesFor(u)+'</div><div class="umeta">'+(u.online?"Online":"Offline")+(u.email?" · "+escapeHtml(u.email):"")+'</div></div></div>';
+h+='<div class="ucard" data-uid="'+escapeHtml(u.uid)+'"><div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(u.online?" on":"")+'"></span></div><div style="min-width:0;flex:1"><div><span class="uname">'+escapeHtml(u.nick||"?")+'</span>'+badgesFor(u)+'</div><div class="umeta">'+(u.online?"Online":"Offline")+(u.email?" · "+escapeHtml(u.email):"")+'</div></div></div>';
 });
 main.innerHTML=h;
 $("mod-search").oninput=function(){modQuery=this.value;modRender()};
@@ -929,6 +1012,11 @@ h+='<div class="panel"><h4>⚡ Hızlı İşlemler</h4><div class="row">'
 +'</div></div>';
 
 h+='<div class="panel"><h4>🏷️ Tag</h4><div class="row"><input type="text" id="m-tag" maxlength="12" placeholder="Tag yaz (boş = sil)" value="'+escapeHtml((tagsMap[u.uid]&&tagsMap[u.uid].tag)||"")+'"><button type="button" class="mbtn" id="m-tag-save">Kaydet</button></div></div>';
+
+h+='<div class="panel danger-zone"><h4>🗑️ Hesabı Kalıcı Olarak Sil</h4>'
++'<p style="font-size:12px;color:#ffc2d1;margin-bottom:10px">Bu işlem kullanıcının hesabını, profil bilgilerini, rozetlerini ve aktif oturumunu kalıcı olarak kaldırır. Geri alınamaz.</p>'
++'<button type="button" class="mbtn danger" id="m-delete-account"'+(isMe?' disabled':'')+'>🗑️ Hesabı Direk Sil (Kalıcı)</button></div>';
+
 main.innerHTML=h;
 
 const on=function(id,fn){const el=$(id);if(el)el.onclick=fn};
@@ -972,6 +1060,7 @@ const v=$("m-tag").value.trim();
 if(!v){db.ref("moderation/tags/"+u.uid).remove();modLog("tag sil",u.nick);modToast("Tag silindi");return}
 db.ref("moderation/tags/"+u.uid).set({uid:u.uid,nick:u.nick,tag:v.slice(0,12),at:Date.now()});modLog("tag ver",u.nick,v);modToast("Tag verildi");
 });
+on("m-delete-account",function(){deleteUserAccount(u)});
 }
 
 function renderPages(main){
@@ -1128,12 +1217,10 @@ const bar=$("toast-bar");
 if(bar&&bar.nextSibling)st.insertBefore(d,bar.nextSibling);
 else st.appendChild(d);
 syncToastStack();
-/* Bildirimler varsayılan olarak en fazla 3 dakika (180.000 ms) ekranda kalır ve silinir */
 setTimeout(rm,ms||THREE_MIN_MS);
 return rm;
 }
 
-/* Her 3 dakikada bir ekrandaki bildirim kutularını ve sistem bildirim satırlarını temizler */
 setInterval(function(){
 clearAllToasts();
 document.querySelectorAll("#messages .message.system").forEach(function(el){el.remove()});
@@ -1669,9 +1756,12 @@ let h='<div style="padding:8px 14px;font-weight:bold;background:#ece9d8;color:#0
 +'<button type="button" data-a="dm">💬 Özel Mesaj</button>'
 +'<button type="button" data-a="voice">📞 Sesli Ara</button>'
 +'<button type="button" data-a="video">📹 Görüntülü Ara</button>';
-if(isRegisteredAdmin())h+='<div class="ctx-sep"></div><button type="button" data-a="mod">🛡️ Moderasyon</button>';
+if(isRegisteredAdmin()){
+h+='<div class="ctx-sep"></div><button type="button" data-a="mod">🛡️ Moderasyon</button>'
++'<button type="button" data-a="delacc" class="danger">🗑️ Hesabı Sil</button>';
+}
 m.innerHTML=h;m.classList.remove("hidden");
-const mw=m.offsetWidth||175,mh=m.offsetHeight||160;
+const mw=m.offsetWidth||175,mh=m.offsetHeight||190;
 let left=x,top=y;
 if(left+mw>window.innerWidth-8)left=window.innerWidth-mw-8;
 if(top+mh>window.innerHeight-8)top=window.innerHeight-mh-8;
@@ -1682,6 +1772,8 @@ m.querySelector('[data-a="voice"]').onclick=function(){m.classList.add("hidden")
 m.querySelector('[data-a="video"]').onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");startCall(u.uid,u.nick,true)};
 const mb=m.querySelector('[data-a="mod"]');
 if(mb)mb.onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");modPre=u.uid;openAdminPanel()};
+const dbn=m.querySelector('[data-a="delacc"]');
+if(dbn)dbn.onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");deleteUserAccount(u)};
 }
 document.addEventListener("click",function(e){
 const m=$("nick-menu");
@@ -1703,6 +1795,18 @@ $("reg-pass").onkeydown=function(e){if(e.key==="Enter")$("register-button").clic
 
 auth.onAuthStateChanged(async function(user){
 if(user){
+/* Silinmiş hesap kontrolü */
+try{
+const delSnap=await db.ref("moderation/deletedAccounts/"+user.uid).once("value");
+if(delSnap.exists()){
+try{await user.delete()}catch(e){}
+await auth.signOut();
+$("login-error").textContent="Bu hesap moderatör tarafından kalıcı olarak silinmiş.";
+showAuth();
+return;
+}
+}catch(e){}
+
 let nick=user.displayName;
 if(!nick){try{const s=await db.ref("users/"+user.uid).once("value");nick=(s.val()&&s.val().nick)||user.email.split("@")[0]}catch(e){nick="User"}}
 currentUser={uid:user.uid,email:user.email,nick:nick};
@@ -1714,7 +1818,7 @@ showChat();await ensureDefaults();listenMeta();joinChannel(currentChannel);liste
 if(messagesRef)messagesRef.off();
 if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{presenceRef.remove()}catch(e){}}
 if(onlineRef)onlineRef.off();
-["channelList","moderation/bans","moderation/mutes","moderation/primes","moderation/tags","moderation/admins","users","moderation/logs"].forEach(function(p){try{db.ref(p).off()}catch(e){}});
+["channelList","moderation/bans","moderation/mutes","moderation/primes","moderation/tags","moderation/admins","moderation/deletedAccounts","users","moderation/logs"].forEach(function(p){try{db.ref(p).off()}catch(e){}});
 modListening=false;
 cleanupExtras();currentUser=null;closeAdmin();$("btn-mod").classList.add("hidden");showAuth();
 }
@@ -1769,7 +1873,6 @@ const own=msg.uid===(currentUser&&currentUser.uid);
 div.className="message"+(own?" own":"")+(msg.type==="system"?" system":"")+(msg.type==="announce"?" announce":"");
 if(msg.type==="system"){
 div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
-/* Sistem/tema bildirimleri 3 dakika sonra otomatik temizlenir */
 const age=Date.now()-(msg.time||Date.now());
 const rem=Math.max(5000,THREE_MIN_MS-age);
 setTimeout(function(){if(div.parentNode)div.remove();delete msgEls[id];delete msgData[id]},rem);
