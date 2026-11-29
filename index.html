@@ -92,42 +92,98 @@ button{cursor:pointer;font-family:inherit}
 .pb-online{background:#22c55e;color:#052e16}
 .pb-admin{background:#7c3aed;color:#fff}
 .profile-actions button{width:100%;padding:8px;background:#d4d0c8;font-size:11px;font-weight:bold;border:2px solid;border-color:#fff #808080 #808080 #fff}
-.modal-overlay{position:fixed;inset:0;background:#000a;z-index:200;display:flex;align-items:center;justify-content:center;padding:12px}
-.admin-shell{width:100%;max-width:400px;max-height:90vh;overflow:hidden;background:#1a1525;border-radius:16px;border:1px solid #3d2f55;display:flex;flex-direction:column;font-family:system-ui,sans-serif;color:#e8e0f0}
-.admin-shell-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #2e2440}
-.admin-shell-head h2{font-size:15px;color:#c4b5fd}
-.admin-x{width:32px;height:32px;border-radius:10px;border:none;background:#2a2038;color:#aaa;font-size:18px}
-.admin-shell-body{padding:12px 14px 16px;overflow-y:auto}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.admin-grid button{padding:12px 8px;border:none;border-radius:12px;background:#2a1848;color:#f0e6ff;font-size:13px;font-weight:600}
-.admin-grid button.active{background:#5b2d9e;box-shadow:0 0 0 2px #a78bfa55}
-.admin-section-label{font-size:12px;color:#9b8bb8;margin-bottom:8px}
-.admin-action-bar{display:none;gap:8px;margin-bottom:10px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(5,0,12,.85);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(6px)}
+.admin-shell{
+  width:100%;max-width:420px;max-height:92vh;overflow:hidden;
+  background:linear-gradient(165deg,#160022 0%,#0a0014 100%);
+  border-radius:16px;border:1px solid rgba(255,0,204,.35);
+  box-shadow:0 0 40px rgba(255,0,204,.25);
+  display:flex;flex-direction:column;
+  font-family:'Rajdhani',system-ui,sans-serif;color:#f0e6ff;
+}
+.admin-shell-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-bottom:1px solid rgba(255,0,204,.25);
+  background:linear-gradient(90deg,#12001c,#1a0028,#12001c);
+}
+.admin-shell-head h2{font-size:16px;color:#ff66e0;font-weight:700;letter-spacing:.3px}
+.admin-x{
+  width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,0,204,.35);
+  background:rgba(255,0,204,.08);color:#b89cc9;font-size:18px;
+}
+.admin-x:hover{background:#ff00cc;color:#1a001f}
+.admin-shell-body{padding:14px 16px 18px;overflow-y:auto}
+.admin-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.admin-grid button,.admin-act{
+  width:100%;padding:13px 16px;border-radius:12px;
+  background:rgba(255,0,204,.1);border:1px solid rgba(255,0,204,.35);
+  color:#f0e6ff;font-size:15px;font-weight:600;text-align:left;
+  display:flex;align-items:center;gap:12px;transition:all .22s;
+  font-family:inherit;
+}
+.admin-grid button:hover,.admin-act:hover{
+  background:#ff00cc;color:#1a001f;border-color:#ff00cc;
+}
+.admin-grid button.active,.admin-act.active{
+  background:#ff00cc;color:#1a001f;border-color:#ff00cc;
+  box-shadow:0 0 18px rgba(255,0,204,.4);
+}
+.admin-section-label{font-size:13px;color:#b89cc9;margin-bottom:12px}
+.admin-action-bar{display:none;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .admin-action-bar.show{display:flex}
-.admin-action-bar input{flex:1;padding:10px;border-radius:10px;border:1px solid #3d2f55;background:#120e1c;color:#fff;font-size:13px;outline:none}
-.admin-action-bar button{padding:10px 12px;border:none;border-radius:10px;background:#7c3aed;color:#fff;font-weight:600;font-size:12px;white-space:nowrap}
-.admin-msg{font-size:12px;min-height:16px;margin-bottom:8px;color:#f87171}
-.admin-msg.ok{color:#4ade80}
-.user-pick-list{display:flex;flex-direction:column;gap:6px}
-.user-card{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#221a32;border-radius:12px;border:2px solid transparent;cursor:pointer}
-.user-card.selected{border-color:#a78bfa}
-.user-card .avatar{width:32px;height:32px;border-radius:50%;background:#4c1d95;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.user-card .name{font-weight:700;font-size:13px;color:#fff}
-.user-card .badge{font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:4px}
-.badge-prime{background:#fbbf24;color:#422006}
-.badge-ban{background:#ef4444;color:#fff}
-.badge-tag{background:#6366f1;color:#fff}
-.badge-you{background:#22c55e;color:#052e16}
-.badge-adm{background:#a78bfa;color:#1e1035}
-.user-card .meta{font-size:10px;color:#8b7aa8;margin-top:2px}
-.pass-box input{width:100%;padding:12px;border-radius:12px;border:1px solid #3d2f55;background:#120e1c;color:#fff;margin-bottom:10px;outline:none}
-.pass-box button{width:100%;padding:12px;border:none;border-radius:12px;background:#7c3aed;color:#fff;font-weight:700}
-.pass-hint{font-size:12px;color:#9b8bb8;margin-bottom:10px;text-align:center;line-height:1.4}
+.admin-action-bar input{
+  flex:1;min-width:100px;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;
+  font-size:14px;outline:none;font-family:inherit;
+}
+.admin-action-bar input:focus{border-color:#ff00cc;box-shadow:0 0 0 2px rgba(255,0,204,.25)}
+.admin-action-bar button{
+  padding:12px 16px;border:none;border-radius:12px;
+  background:#ff00cc;color:#1a001f;font-weight:700;font-size:13px;white-space:nowrap;
+}
+.admin-action-bar button:hover{background:#ff66e0}
+.admin-msg{font-size:13px;min-height:16px;margin-bottom:8px;color:#ff3d71}
+.admin-msg.ok{color:#00e676}
+.user-pick-list{display:flex;flex-direction:column;gap:8px}
+.user-card{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:#1f0030;border-radius:14px;border:1px solid rgba(255,0,204,.2);
+  cursor:pointer;transition:border-color .2s,background .2s;
+}
+.user-card:hover{border-color:rgba(255,0,204,.5);background:#260038}
+.user-card.selected{border-color:#ff00cc;box-shadow:0 0 12px rgba(255,0,204,.3)}
+.user-card .avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#4c1d95,#ff00cc);
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.user-card .name{font-weight:700;font-size:14px;color:#f0e6ff}
+.user-card .badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:4px;text-transform:uppercase}
+.badge-prime{background:#ffc107;color:#3a2a00}
+.badge-ban{background:#ff3d71;color:#fff}
+.badge-tag{background:#7c3aed;color:#fff}
+.badge-you{background:#00e676;color:#003d1f}
+.badge-adm{background:#ff00cc;color:#1a001f}
+.user-card .meta{font-size:11px;color:#b89cc9;margin-top:3px}
+.pass-box input{
+  width:100%;padding:13px 14px;border-radius:12px;
+  border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;
+  margin-bottom:10px;outline:none;font-size:14px;font-family:inherit;
+}
+.pass-box input:focus{border-color:#ff00cc}
+.pass-box button{
+  width:100%;padding:13px;border:none;border-radius:12px;
+  background:#ff00cc;color:#1a001f;font-weight:700;font-size:15px;font-family:inherit;
+}
+.pass-box button:hover{background:#ff66e0}
+.pass-hint{font-size:13px;color:#b89cc9;margin-bottom:12px;text-align:center;line-height:1.45}
+
 .lightbox{position:fixed;inset:0;background:#000c;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
 .lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
 .theme-picker{position:fixed;inset:0;background:#000a;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px}
-.theme-box{width:100%;max-width:360px;background:#1a1525;border-radius:16px;border:1px solid #3d2f55;padding:16px;color:#eee;font-family:system-ui,sans-serif}
-.theme-box h3{margin-bottom:12px;color:#c4b5fd;font-size:15px}
+.theme-box{width:100%;max-width:360px;background:linear-gradient(165deg,#160022,#0a0014);border-radius:16px;border:1px solid rgba(255,0,204,.35);box-shadow:0 0 30px rgba(255,0,204,.2);padding:16px;color:#f0e6ff;font-family:system-ui,sans-serif}
+.theme-box h3{margin-bottom:12px;color:#ff66e0;font-size:15px}
 .theme-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:50vh;overflow-y:auto}
 .theme-item{padding:12px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-size:12px;font-weight:600;text-align:center;min-height:56px;display:flex;align-items:center;justify-content:center}
 .theme-item:hover{border-color:#a78bfa}
@@ -240,21 +296,21 @@ body.is-mobile .channel-bar .topic{display:none}
 
 <div id="admin-panel-modal" class="modal-overlay hidden">
 <div class="admin-shell">
-<div class="admin-shell-head"><h2>Moderatör</h2><button type="button" class="admin-x" id="admin-panel-close">×</button></div>
+<div class="admin-shell-head"><h2>🛡️ Moderatör Paneli</h2><button type="button" class="admin-x" id="admin-panel-close">×</button></div>
 <div class="admin-shell-body">
 <div class="admin-grid">
-<button type="button" class="admin-act active" data-act="ban">🚫 Ban</button>
-<button type="button" class="admin-act" data-act="prime">⭐ Prime</button>
-<button type="button" class="admin-act" data-act="tag">🏷️ Tag</button>
-<button type="button" class="admin-act" data-act="page">📄 Sayfa</button>
-<button type="button" class="admin-act" data-act="admins" style="grid-column:1/-1">👑 Admin Yönet</button>
+<button type="button" class="admin-act active" data-act="ban"><span style="font-size:20px">🚫</span> Ban / Ban Kaldır</button>
+<button type="button" class="admin-act" data-act="prime"><span style="font-size:20px">⭐</span> Prime Ver / Al</button>
+<button type="button" class="admin-act" data-act="tag"><span style="font-size:20px">🏷️</span> Tag Ekle / Sil</button>
+<button type="button" class="admin-act" data-act="page"><span style="font-size:20px">📄</span> Sayfa Ekle / Sil</button>
+<button type="button" class="admin-act" data-act="admins"><span style="font-size:20px">👑</span> Admin Yönet</button>
 </div>
 <div id="admin-extra" class="admin-action-bar">
 <input type="text" id="admin-extra-input" placeholder="">
 <button type="button" id="admin-do-btn">Uygula</button>
 </div>
 <p class="admin-msg" id="admin-msg"></p>
-<p class="admin-section-label" id="admin-list-label">Kişi seç:</p>
+<p class="admin-section-label" id="admin-list-label">İşlem yapmak istediğin kişiyi seç:</p>
 <div class="user-pick-list" id="admin-user-list"></div>
 </div>
 </div>
