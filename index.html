@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,19 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mIRC Online</title>
   <link rel="stylesheet" href="style.css">
+
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 </head>
+
 <body>
+
   <!-- GİRİŞ / KAYIT -->
   <div id="auth-screen" class="auth-screen">
     <div class="auth-box">
+
       <div class="auth-logo">
         <span class="icon">m</span>
         <h1>mIRC Online</h1>
       </div>
+
       <p class="auth-desc">Hesap oluştur veya giriş yap</p>
 
       <div class="tabs">
@@ -43,11 +49,13 @@
       <p class="setup-note" id="setup-note">
         İlk kurulum için README dosyasına bak.
       </p>
+
     </div>
   </div>
 
   <!-- SOHBET -->
   <div id="chat-screen" class="app hidden">
+
     <div class="menubar">
       <span class="menu-item">File</span>
       <span class="menu-item">View</span>
@@ -56,21 +64,29 @@
     </div>
 
     <header class="topbar">
+
       <div class="logo">
         <span class="icon">m</span>
         mIRC Online
       </div>
+
       <div class="status-text">
         <span id="connection-status">Bağlanıyor...</span>
       </div>
+
       <div class="window-controls">
         <button class="ctrl" id="btn-logout">Çıkış</button>
       </div>
+
     </header>
 
     <div class="main">
+
+      <!-- KANALLAR -->
       <aside class="sidebar channels">
+
         <div class="panel-title">Channels</div>
+
         <ul id="channel-list">
           <li class="active" data-channel="turkiye">#türkiye</li>
           <li data-channel="genel">#genel</li>
@@ -78,38 +94,87 @@
           <li data-channel="oyun">#oyun</li>
           <li data-channel="yardim">#yardim</li>
         </ul>
+
         <div class="panel-bottom">
           <button id="join-btn">+ Join</button>
         </div>
+
       </aside>
 
+      <!-- MESAJLAR -->
       <main class="chat-area">
+
         <div class="channel-bar">
           <span class="chan-name" id="current-channel">#türkiye</span>
           <span class="topic" id="channel-topic">Türkiye sohbet kanalı</span>
         </div>
+
         <div class="messages" id="messages"></div>
+
         <div class="input-area">
           <div class="nick-box" id="my-nick">-</div>
-          <input type="text" id="message-input" placeholder="Mesaj yazın..." autocomplete="off" disabled>
+
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Mesaj yazın..."
+            autocomplete="off"
+            disabled
+          >
+
           <button id="send-btn" disabled>Send</button>
         </div>
+
       </main>
 
+      <!-- KULLANICILAR -->
       <aside class="sidebar nicks">
-        <div class="panel-title">Nick List <span id="user-count">(0)</span></div>
+
+        <div class="panel-title">
+          Nick List <span id="user-count">(0)</span>
+        </div>
+
         <ul id="user-list"></ul>
+
       </aside>
+
     </div>
 
     <footer class="statusbar">
-      <div class="sb-left"><span id="sb-info">Hazır</span></div>
+      <div class="sb-left">
+        <span id="sb-info">Hazır</span>
+      </div>
+
       <div class="sb-center"></div>
-      <div class="sb-right"><span id="sb-time"></span></div>
+
+      <div class="sb-right">
+        <span id="sb-time"></span>
+      </div>
     </footer>
+
   </div>
 
+  <!-- AYARLAR VE UYGULAMA -->
   <script src="config.js"></script>
   <script src="app.js"></script>
+
+  <!-- OTOMATİK GİRİŞ KONTROLÜ -->
+  <script>
+    firebase.auth().onAuthStateChanged(function(user) {
+
+      const authScreen = document.getElementById("auth-screen");
+      const chatScreen = document.getElementById("chat-screen");
+
+      if (user) {
+        authScreen.classList.add("hidden");
+        chatScreen.classList.remove("hidden");
+      } else {
+        chatScreen.classList.add("hidden");
+        authScreen.classList.remove("hidden");
+      }
+
+    });
+  </script>
+
 </body>
 </html>
