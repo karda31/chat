@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>mIRC Online</title>
+<title>Agalar Sohbet Grubu</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
@@ -299,7 +299,7 @@ body.is-mobile .channel-bar .topic{display:none}
 <body>
 <div id="auth-screen" class="auth-screen">
 <div class="auth-box">
-<div class="auth-titlebar"><span class="icon">m</span> mIRC Online - Giriş</div>
+<div class="auth-titlebar"><span class="icon">A</span> Agalar Sohbet Grubu - Giriş</div>
 <div class="auth-body">
 <p style="text-align:center;margin-bottom:12px">Hesap oluştur veya giriş yap</p>
 <div class="tabs">
@@ -327,7 +327,7 @@ body.is-mobile .channel-bar .topic{display:none}
 
 <div id="chat-screen" class="app hidden">
 <div class="titlebar">
-<div class="titlebar-left"><span class="titlebar-icon">m</span><span id="titlebar-text">mIRC Online</span></div>
+<div class="titlebar-left"><span class="titlebar-icon">A</span><span id="titlebar-text">Agalar Sohbet Grubu</span></div>
 <div class="titlebar-btns">
 <button type="button">_</button><button type="button">□</button>
 <button type="button" class="close-btn" id="btn-logout">×</button>
@@ -821,7 +821,6 @@ const uid=u.uid;
 const nick=u.nick||uid;
 
 try{
-/* 1. Silinen hesaplar listesine ekle (aktif oturumu varsa anında atılır ve tekrar giremez) */
 await db.ref("moderation/deletedAccounts/"+uid).set({
 uid:uid,
 nick:nick,
@@ -830,7 +829,6 @@ by:currentUser.nick,
 at:Date.now()
 });
 
-/* 2. Kullanıcının tüm veritabanı kayıtlarını temizle */
 const removals=[
 db.ref("users/"+uid).remove(),
 db.ref("moderation/primes/"+uid).remove(),
@@ -846,7 +844,6 @@ removals.push(db.ref("channels/"+chId+"/online/"+uid).remove());
 });
 await Promise.all(removals);
 
-/* 3. Aktif kanalda duyur ve logla */
 db.ref("channels/"+currentChannel+"/messages").push({
 type:"system",
 time:Date.now(),
@@ -1795,7 +1792,6 @@ $("reg-pass").onkeydown=function(e){if(e.key==="Enter")$("register-button").clic
 
 auth.onAuthStateChanged(async function(user){
 if(user){
-/* Silinmiş hesap kontrolü */
 try{
 const delSnap=await db.ref("moderation/deletedAccounts/"+user.uid).once("value");
 if(delSnap.exists()){
@@ -1834,7 +1830,7 @@ const prev=currentChannel;
 currentChannel=id;
 const ch=channelsMap[id]||{},dn=ch.name||id;
 $("current-channel").textContent="#"+dn;$("channel-topic").textContent=ch.topic||"";
-$("titlebar-text").textContent="mIRC - [#"+dn+"]";$("sb-channel").textContent="#"+dn;
+$("titlebar-text").textContent="Agalar Sohbet Grubu - [#"+dn+"]";$("sb-channel").textContent="#"+dn;
 renderChannelTabs();$("messages").innerHTML="";addSystem(currentUser.nick+" joined #"+dn);checkSelfBan();
 try{db.ref("channelThemes/"+prev).off()}catch(e){}
 listenTheme(id);
