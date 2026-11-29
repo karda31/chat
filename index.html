@@ -26,38 +26,43 @@ button{cursor:pointer;font-family:inherit}
 .remember-row{display:flex;gap:6px;align-items:center;font-size:11px}
 .error{color:#c00;font-size:11px;min-height:14px}
 .success{color:#060;font-size:11px}
-.app{min-height:100vh;display:flex;flex-direction:column;background:#d4d0c8;position:relative}
+.app{min-height:100vh;height:100vh;display:flex;flex-direction:column;background:#d4d0c8;position:relative}
 .titlebar{height:26px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 6px;flex-shrink:0}
 .titlebar-left{display:flex;align-items:center;gap:6px}
 .titlebar-icon{width:16px;height:16px;background:#fff;color:#0a246a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold}
 .titlebar-btns button{width:22px;height:20px;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;font-size:11px;line-height:1;padding:0}
 .titlebar-btns button.close-btn:hover{background:#c44;color:#fff}
-.toolbar{height:28px;background:#d4d0c8;border-bottom:1px solid #808080;display:flex;align-items:center;gap:4px;padding:0 6px;flex-shrink:0}
+.toolbar{height:30px;background:#d4d0c8;border-bottom:1px solid #808080;display:flex;align-items:center;gap:4px;padding:0 6px;flex-shrink:0}
 .toolbar button{padding:4px 10px;background:#d4d0c8;border:2px solid;border-color:#fff #808080 #808080 #fff;font-size:11px}
+.toolbar button.mod-btn{background:#2a0a3a;color:#ff7be5;border-color:#ff00cc #5a0a6a #5a0a6a #ff00cc;font-weight:bold}
 .toolbar-status{margin-left:auto;color:#003399;font-size:11px}
 .chantabs{height:26px;background:#d4d0c8;border-bottom:1px solid #808080;display:flex;align-items:flex-end;padding:0 4px;gap:2px;overflow-x:auto;flex-shrink:0}
 .chantab{padding:4px 12px 3px;background:#c0c0c0;font-size:11px;border:1px solid;border-color:#fff #808080 #c0c0c0 #fff;border-bottom:none;cursor:pointer;border-radius:3px 3px 0 0;white-space:nowrap}
 .chantab.active{background:#fff;font-weight:bold;border-color:#fff #808080 #fff #fff;margin-bottom:-1px;padding-bottom:4px}
 .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 150px;min-height:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;margin:2px 3px 0}
-.chat-area{display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative}
-.channel-bar{height:22px;background:#ece9d8;border-bottom:1px solid #808080;display:flex;align-items:center;padding:0 8px;gap:8px;font-size:11px;flex-shrink:0}
-.chan-name{font-weight:bold;color:#000080}
-.topic{color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.messages{flex:1;overflow-y:auto;padding:6px 8px;font-family:"Courier New",monospace;font-size:13px;line-height:1.5;background:#fff;-webkit-overflow-scrolling:touch;transition:background .35s ease}
+.chat-area{--m-bg:#fff;--m-fg:#000;--m-sys:#808080;--m-time:#808080;--m-bar:#ece9d8;--m-barfg:#000080;display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative;background:var(--m-bg);transition:background .4s}
+.channel-bar{height:22px;background:var(--m-bar);border-bottom:1px solid #808080;display:flex;align-items:center;padding:0 8px;gap:8px;font-size:11px;flex-shrink:0;transition:background .4s}
+.chan-name{font-weight:bold;color:var(--m-barfg)}
+.topic{color:var(--m-fg);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.messages{flex:1;overflow-y:auto;padding:6px 8px;font-family:"Courier New",monospace;font-size:13px;line-height:1.5;background:var(--m-bg);color:var(--m-fg);-webkit-overflow-scrolling:touch;transition:background .4s,color .4s}
+.chat-area.theme-anim .messages{background-size:300% 300%;animation:themeflow 14s ease infinite}
+@keyframes themeflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .message{margin-bottom:4px;word-break:break-word;padding:4px 6px;border-radius:4px;position:relative;user-select:text}
-.message .time{color:#808080;margin-right:4px;font-size:11px}
+.message .time{color:var(--m-time);margin-right:4px;font-size:11px}
 .message .nick{font-weight:bold;margin-right:4px}
-.message.system .text{color:#808080}
-.message .tag{font-size:10px;padding:0 4px;background:#e8e0c0;border-radius:2px;margin-right:3px;font-family:Tahoma,sans-serif}
-.message .edited{color:#888;font-size:10px;font-style:italic;margin-left:4px}
+.message.system .text{color:var(--m-sys)}
+.message.announce{background:rgba(255,0,204,.12);border-left:3px solid #ff00cc;font-weight:bold}
+.message .tag{font-size:10px;padding:0 4px;background:#e8e0c0;color:#333;border-radius:2px;margin-right:3px;font-family:Tahoma,sans-serif}
+.message .prime{color:#f5a300;margin-right:3px}
+.message .edited{color:var(--m-sys);font-size:10px;font-style:italic;margin-left:4px}
 .message-img{max-width:min(280px,90%);max-height:220px;border-radius:6px;margin-top:4px;display:block;cursor:pointer;border:1px solid #ccc}
 .ctx-menu{position:fixed;z-index:150;background:#fff;border:1px solid #888;border-radius:8px;box-shadow:0 6px 20px #0004;min-width:150px;overflow:hidden;font-family:Tahoma,sans-serif;font-size:13px}
-.ctx-menu button{display:block;width:100%;text-align:left;padding:10px 14px;border:none;background:#fff}
+.ctx-menu button{display:block;width:100%;text-align:left;padding:10px 14px;border:none;background:#fff;color:#000}
 .ctx-menu button:hover{background:#e8f0ff}
 .ctx-menu button.danger{color:#c00}
 .ctx-menu .ctx-sep{height:1px;background:#ddd;margin:2px 0}
 .reactions{margin-top:2px;display:flex;gap:4px;flex-wrap:wrap}
-.react-chip{font-size:12px;background:#f0f0f0;border:1px solid #ccc;border-radius:10px;padding:1px 7px;cursor:pointer;font-family:Tahoma,sans-serif}
+.react-chip{font-size:12px;background:#f0f0f0;color:#000;border:1px solid #ccc;border-radius:10px;padding:1px 7px;cursor:pointer;font-family:Tahoma,sans-serif}
 .react-chip.mine{background:#d0e8ff;border-color:#6af}
 .rainbow{background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8b00ff,#ff0000);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rainbow 3s linear infinite;font-weight:bold}
 @keyframes rainbow{to{background-position:200% center}}
@@ -79,7 +84,7 @@ button{cursor:pointer;font-family:inherit}
 .statusbar{height:22px;background:#d4d0c8;display:flex;align-items:center;padding:0 4px;gap:4px;font-size:11px;margin:2px 3px 3px;flex-shrink:0}
 .sb-panel{padding:1px 8px;border:1px solid;border-color:#808080 #fff #fff #808080;white-space:nowrap}
 .sb-panel.grow{flex:1;overflow:hidden;text-overflow:ellipsis}
-.profile-panel{position:absolute;top:54px;right:8px;width:280px;z-index:100;background:#ece9d8;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 12px #0005}
+.profile-panel{position:absolute;top:56px;right:8px;width:280px;z-index:100;background:#ece9d8;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 12px #0005}
 .profile-panel .ptitle{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:6px 10px;font-size:12px}
 .profile-panel .pbody{padding:12px}
 .profile-avatar{width:64px;height:64px;border-radius:8px;background:#0a246a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin:0 auto 10px;border:2px solid #fff}
@@ -87,107 +92,95 @@ button{cursor:pointer;font-family:inherit}
 .profile-row label{display:block;color:#555;font-size:10px;margin-bottom:2px}
 .profile-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;justify-content:center}
 .profile-badges span{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:bold}
-.pb-prime{background:#fbbf24;color:#422006}
-.pb-tag{background:#6366f1;color:#fff}
-.pb-online{background:#22c55e;color:#052e16}
-.pb-admin{background:#7c3aed;color:#fff}
+.pb-prime{background:#fbbf24;color:#422006}.pb-tag{background:#6366f1;color:#fff}.pb-online{background:#22c55e;color:#052e16}.pb-admin{background:#7c3aed;color:#fff}
 .profile-actions button{width:100%;padding:8px;background:#d4d0c8;font-size:11px;font-weight:bold;border:2px solid;border-color:#fff #808080 #808080 #fff}
 
-.modal-overlay{position:fixed;inset:0;background:rgba(5,0,12,.85);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(6px)}
-.admin-shell{
-  width:100%;max-width:420px;max-height:92vh;overflow:hidden;
-  background:linear-gradient(165deg,#160022 0%,#0a0014 100%);
-  border-radius:16px;border:1px solid rgba(255,0,204,.35);
-  box-shadow:0 0 40px rgba(255,0,204,.25);
-  display:flex;flex-direction:column;
-  font-family:'Rajdhani',system-ui,sans-serif;color:#f0e6ff;
-}
-.admin-shell-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px;border-bottom:1px solid rgba(255,0,204,.25);
-  background:linear-gradient(90deg,#12001c,#1a0028,#12001c);
-}
-.admin-shell-head h2{font-size:16px;color:#ff66e0;font-weight:700;letter-spacing:.3px}
-.admin-x{
-  width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,0,204,.35);
-  background:rgba(255,0,204,.08);color:#b89cc9;font-size:18px;
-}
-.admin-x:hover{background:#ff00cc;color:#1a001f}
-.admin-shell-body{padding:14px 16px 18px;overflow-y:auto}
-.admin-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-.admin-grid button,.admin-act{
-  width:100%;padding:13px 16px;border-radius:12px;
-  background:rgba(255,0,204,.1);border:1px solid rgba(255,0,204,.35);
-  color:#f0e6ff;font-size:15px;font-weight:600;text-align:left;
-  display:flex;align-items:center;gap:12px;transition:all .22s;
-  font-family:inherit;
-}
-.admin-grid button:hover,.admin-act:hover{
-  background:#ff00cc;color:#1a001f;border-color:#ff00cc;
-}
-.admin-grid button.active,.admin-act.active{
-  background:#ff00cc;color:#1a001f;border-color:#ff00cc;
-  box-shadow:0 0 18px rgba(255,0,204,.4);
-}
-.admin-section-label{font-size:13px;color:#b89cc9;margin-bottom:12px}
-.admin-action-bar{display:none;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.admin-action-bar.show{display:flex}
-.admin-action-bar input{
-  flex:1;min-width:100px;padding:12px 14px;border-radius:12px;
-  border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;
-  font-size:14px;outline:none;font-family:inherit;
-}
-.admin-action-bar input:focus{border-color:#ff00cc;box-shadow:0 0 0 2px rgba(255,0,204,.25)}
-.admin-action-bar button{
-  padding:12px 16px;border:none;border-radius:12px;
-  background:#ff00cc;color:#1a001f;font-weight:700;font-size:13px;white-space:nowrap;
-}
-.admin-action-bar button:hover{background:#ff66e0}
-.admin-msg{font-size:13px;min-height:16px;margin-bottom:8px;color:#ff3d71}
-.admin-msg.ok{color:#00e676}
-.user-pick-list{display:flex;flex-direction:column;gap:8px}
-.user-card{
-  display:flex;align-items:center;gap:12px;padding:12px 14px;
-  background:#1f0030;border-radius:14px;border:1px solid rgba(255,0,204,.2);
-  cursor:pointer;transition:border-color .2s,background .2s;
-}
-.user-card:hover{border-color:rgba(255,0,204,.5);background:#260038}
-.user-card.selected{border-color:#ff00cc;box-shadow:0 0 12px rgba(255,0,204,.3)}
-.user-card .avatar{
-  width:38px;height:38px;border-radius:50%;
-  background:linear-gradient(135deg,#4c1d95,#ff00cc);
-  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
-}
-.user-card .name{font-weight:700;font-size:14px;color:#f0e6ff}
-.user-card .badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:4px;text-transform:uppercase}
-.badge-prime{background:#ffc107;color:#3a2a00}
-.badge-ban{background:#ff3d71;color:#fff}
-.badge-tag{background:#7c3aed;color:#fff}
-.badge-you{background:#00e676;color:#003d1f}
-.badge-adm{background:#ff00cc;color:#1a001f}
-.user-card .meta{font-size:11px;color:#b89cc9;margin-top:3px}
-.pass-box input{
-  width:100%;padding:13px 14px;border-radius:12px;
-  border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;
-  margin-bottom:10px;outline:none;font-size:14px;font-family:inherit;
-}
-.pass-box input:focus{border-color:#ff00cc}
-.pass-box button{
-  width:100%;padding:13px;border:none;border-radius:12px;
-  background:#ff00cc;color:#1a001f;font-weight:700;font-size:15px;font-family:inherit;
-}
-.pass-box button:hover{background:#ff66e0}
-.pass-hint{font-size:13px;color:#b89cc9;margin-bottom:12px;text-align:center;line-height:1.45}
+/* ===== MODERATÖR PANELİ ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,0,12,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(8px);animation:fadein .2s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.mod{width:100%;max-width:880px;height:min(640px,92vh);display:flex;flex-direction:column;overflow:hidden;
+ background:radial-gradient(900px 400px at 100% -10%,rgba(255,0,204,.14),transparent 60%),linear-gradient(165deg,#170025,#09000f);
+ border-radius:18px;border:1px solid rgba(255,0,204,.4);box-shadow:0 0 50px rgba(255,0,204,.25),0 20px 60px #000a;
+ font-family:'Segoe UI',system-ui,sans-serif;color:#f0e6ff;animation:popin .28s cubic-bezier(.2,.9,.3,1.2)}
+.mod-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,0,204,.22)}
+.mod-head h2{font-size:17px;font-weight:800;background:linear-gradient(90deg,#ff66e0,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.3px}
+.mod-head .sub{font-size:11px;color:#b89cc9}
+.mod-x{margin-left:auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,0,204,.35);background:rgba(255,0,204,.08);color:#d9b8ee;font-size:18px;transition:.2s}
+.mod-x:hover{background:#ff00cc;color:#1a001f;transform:rotate(90deg)}
+.mod-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 18px 4px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,0,204,.18);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:#fff}
+.stat span{font-size:11px;color:#b89cc9}
+.stat.s1 b{color:#4ade80}.stat.s2 b{color:#ff6b8f}.stat.s3 b{color:#fbbf24}.stat.s4 b{color:#a78bfa}
+.mod-body{flex:1;display:flex;min-height:0}
+.mod-nav{width:180px;padding:12px;border-right:1px solid rgba(255,0,204,.18);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.mod-nav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:#d9c7ee;font-size:13px;font-weight:600;text-align:left;transition:.2s}
+.mod-nav button:hover{background:rgba(255,0,204,.1)}
+.mod-nav button.active{background:linear-gradient(90deg,rgba(255,0,204,.35),rgba(124,58,237,.25));border-color:rgba(255,0,204,.5);color:#fff;box-shadow:0 0 16px rgba(255,0,204,.25)}
+.mod-nav .ni{font-size:17px}
+.mod-main{flex:1;min-width:0;overflow-y:auto;padding:14px 18px 20px}
+.mod-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#00e676;color:#00311a;font-weight:700;font-size:13px;padding:10px 18px;border-radius:12px;box-shadow:0 6px 20px #0008;z-index:5;animation:popin .25s}
+.mod-toast.err{background:#ff3d71;color:#fff}
+.mod-toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mod input[type=text],.mod select,.mod textarea{padding:11px 13px;border-radius:12px;border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;font-size:13px;outline:none;font-family:inherit;min-width:0}
+.mod input:focus,.mod select:focus,.mod textarea:focus{border-color:#ff00cc;box-shadow:0 0 0 2px rgba(255,0,204,.25)}
+.mod-toolbar input{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:6px 12px;border-radius:20px;border:1px solid rgba(255,0,204,.3);background:rgba(255,0,204,.06);color:#d9c7ee;font-size:12px;font-weight:600;transition:.2s}
+.chip.active{background:#ff00cc;color:#1a001f;border-color:#ff00cc}
+.mbtn{padding:10px 16px;border:none;border-radius:12px;background:#ff00cc;color:#1a001f;font-weight:800;font-size:13px;transition:.2s}
+.mbtn:hover{background:#ff66e0;transform:translateY(-1px)}
+.mbtn.ghost{background:rgba(255,0,204,.1);color:#f0e6ff;border:1px solid rgba(255,0,204,.35)}
+.mbtn.ghost:hover{background:rgba(255,0,204,.25)}
+.mbtn.danger{background:#ff3d71;color:#fff}
+.mbtn.danger:hover{background:#ff6b8f}
+.mbtn.good{background:#00e676;color:#00311a}
+.mbtn.warn{background:#fbbf24;color:#3a2a00}
+.ucard{display:flex;align-items:center;gap:12px;padding:11px 13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,0,204,.16);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.ucard:hover{border-color:rgba(255,0,204,.55);background:rgba(255,0,204,.08);transform:translateX(2px)}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4c1d95,#ff00cc);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;position:relative}
+.avatar .dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#4b5563;border:2px solid #170025}
+.avatar .dot.on{background:#22c55e}
+.uname{font-weight:700;font-size:14px;color:#fff}
+.umeta{font-size:11px;color:#b89cc9;margin-top:2px}
+.badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;margin-left:5px;text-transform:uppercase;display:inline-block}
+.b-prime{background:#ffc107;color:#3a2a00}.b-ban{background:#ff3d71;color:#fff}.b-mute{background:#fb923c;color:#3a1a00}.b-tag{background:#7c3aed;color:#fff}.b-you{background:#00e676;color:#003d1f}.b-adm{background:#ff00cc;color:#1a001f}
+.detail-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.detail-head .avatar{width:56px;height:56px;font-size:22px}
+.back{background:none;border:none;color:#ff66e0;font-weight:700;font-size:13px;margin-bottom:10px}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,0,204,.16);border-radius:14px;padding:13px;margin-bottom:12px}
+.panel h4{font-size:12px;color:#ff9be8;margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1}
+.empty{text-align:center;color:#b89cc9;padding:30px 10px;font-size:13px}
+.log{font-size:12px;padding:9px 11px;border-left:3px solid #ff00cc;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:6px;line-height:1.45}
+.log small{color:#b89cc9;display:block}
+.pass-wrap{max-width:340px;padding:20px;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:16px;color:#f0e6ff;width:100%;animation:popin .25s}
+.pass-wrap h2{color:#ff66e0;font-size:16px;margin-bottom:10px}
+.pass-wrap input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;margin:8px 0;outline:none}
+.pass-wrap .mbtn{width:100%}
+.pass-err{color:#ff6b8f;font-size:12px;min-height:16px}
+
+/* ===== TEMA SEÇİCİ ===== */
+.theme-modal{width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:18px;box-shadow:0 0 50px rgba(255,0,204,.25);color:#f0e6ff;font-family:'Segoe UI',system-ui,sans-serif;animation:popin .28s;overflow:hidden}
+.theme-head{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,0,204,.22)}
+.theme-head h3{font-size:17px;background:linear-gradient(90deg,#ff66e0,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.theme-head .sub{font-size:11px;color:#b89cc9;margin-left:10px}
+.theme-grid{padding:16px 18px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tcard{border-radius:14px;border:2px solid rgba(255,255,255,.08);overflow:hidden;cursor:pointer;transition:.2s;background:#0a0014;position:relative}
+.tcard:hover{transform:translateY(-3px);border-color:#a78bfa}
+.tcard.sel{border-color:#ff00cc;box-shadow:0 0 18px rgba(255,0,204,.5)}
+.tcard.cur::after{content:"✓ Aktif";position:absolute;top:6px;right:6px;background:#00e676;color:#00311a;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px}
+.tprev{height:84px;padding:8px 10px;font-family:"Courier New",monospace;font-size:10.5px;line-height:1.5;overflow:hidden}
+.tprev .t{opacity:.8}
+.tname{padding:8px 10px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.tname small{color:#b89cc9;font-weight:500}
+.theme-foot{padding:12px 18px;border-top:1px solid rgba(255,0,204,.22);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.theme-foot .info{flex:1;font-size:12px;color:#b89cc9;min-width:140px}
 
 .lightbox{position:fixed;inset:0;background:#000c;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
 .lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
-.theme-picker{position:fixed;inset:0;background:#000a;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px}
-.theme-box{width:100%;max-width:360px;background:linear-gradient(165deg,#160022,#0a0014);border-radius:16px;border:1px solid rgba(255,0,204,.35);box-shadow:0 0 30px rgba(255,0,204,.2);padding:16px;color:#f0e6ff;font-family:system-ui,sans-serif}
-.theme-box h3{margin-bottom:12px;color:#ff66e0;font-size:15px}
-.theme-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:50vh;overflow-y:auto}
-.theme-item{padding:12px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-size:12px;font-weight:600;text-align:center;min-height:56px;display:flex;align-items:center;justify-content:center}
-.theme-item:hover{border-color:#a78bfa}
-.theme-close{margin-top:12px;width:100%;padding:10px;border:none;border-radius:10px;background:#2a2038;color:#ccc;font-weight:600}
 body.is-mobile .nicks{display:none}
 body.is-mobile .main{grid-template-columns:1fr}
 body.is-mobile .titlebar-btns button:not(.close-btn){display:none}
@@ -195,7 +188,14 @@ body.is-mobile #message-input{font-size:16px;padding:10px}
 body.is-mobile .icon-btn,body.is-mobile #send-btn{min-height:44px;padding:10px 12px}
 body.is-mobile .profile-panel{left:8px;right:8px;width:auto}
 body.is-mobile .channel-bar .topic{display:none}
-@media(max-width:700px){.nicks{display:none}.main{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .nicks{display:none}.main{grid-template-columns:1fr}
+ .mod-body{flex-direction:column}
+ .mod-nav{width:auto;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid rgba(255,0,204,.18);padding:8px}
+ .mod-nav button{white-space:nowrap;padding:9px 11px}
+ .mod-stats{grid-template-columns:repeat(2,1fr)}
+ .mod{height:94vh}
+}
 </style>
 </head>
 <body>
@@ -237,11 +237,13 @@ body.is-mobile .channel-bar .topic{display:none}
 </div>
 <div class="toolbar">
 <button type="button" id="btn-profile">Profil</button>
+<button type="button" id="btn-theme">🎨 Tema</button>
+<button type="button" id="btn-mod" class="mod-btn hidden">🛡️ Mod Paneli</button>
 <span class="toolbar-status" id="connection-status">Bağlanıyor...</span>
 </div>
 <div class="chantabs" id="channel-tabs"></div>
 <div class="main">
-<main class="chat-area">
+<main class="chat-area" id="chat-area">
 <div class="channel-bar">
 <span class="chan-name" id="current-channel">#türkiye</span>
 <span class="topic" id="channel-topic">Türkiye sohbet kanalı</span>
@@ -282,46 +284,50 @@ body.is-mobile .channel-bar .topic{display:none}
 </div>
 </div>
 
+<!-- Admin şifre -->
 <div id="admin-pass-modal" class="modal-overlay hidden">
-<div class="admin-shell" style="max-width:340px">
-<div class="admin-shell-head"><h2>Admin</h2><button type="button" class="admin-x" id="admin-pass-close">×</button></div>
-<div class="admin-shell-body pass-box">
-<p class="pass-hint" id="admin-pass-hint">Sadece kayıtlı adminler.</p>
-<p class="admin-msg" id="admin-pass-error"></p>
+<div class="pass-wrap">
+<h2>🛡️ Moderatör Girişi</h2>
+<p id="admin-pass-hint" style="font-size:13px;color:#b89cc9">Sadece kayıtlı adminler.</p>
 <input type="password" id="admin-pass-input" placeholder="Kurulum şifresi" class="hidden" autocomplete="off">
-<button type="button" id="admin-pass-submit">Devam</button>
-</div>
+<p class="pass-err" id="admin-pass-error"></p>
+<div class="row"><button type="button" class="mbtn" id="admin-pass-submit" style="flex:1">Devam</button><button type="button" class="mbtn ghost" id="admin-pass-close">İptal</button></div>
 </div>
 </div>
 
+<!-- Moderatör paneli -->
 <div id="admin-panel-modal" class="modal-overlay hidden">
-<div class="admin-shell">
-<div class="admin-shell-head"><h2>🛡️ Moderatör Paneli</h2><button type="button" class="admin-x" id="admin-panel-close">×</button></div>
-<div class="admin-shell-body">
-<div class="admin-grid">
-<button type="button" class="admin-act active" data-act="ban"><span style="font-size:20px">🚫</span> Ban / Ban Kaldır</button>
-<button type="button" class="admin-act" data-act="prime"><span style="font-size:20px">⭐</span> Prime Ver / Al</button>
-<button type="button" class="admin-act" data-act="tag"><span style="font-size:20px">🏷️</span> Tag Ekle / Sil</button>
-<button type="button" class="admin-act" data-act="page"><span style="font-size:20px">📄</span> Sayfa Ekle / Sil</button>
-<button type="button" class="admin-act" data-act="admins"><span style="font-size:20px">👑</span> Admin Yönet</button>
+<div class="mod" id="mod-shell" style="position:relative">
+<div class="mod-head">
+<div><h2>🛡️ Moderatör Paneli</h2><div class="sub" id="mod-sub">Yönetim merkezi</div></div>
+<button type="button" class="mod-x" id="admin-panel-close">×</button>
 </div>
-<div id="admin-extra" class="admin-action-bar">
-<input type="text" id="admin-extra-input" placeholder="">
-<button type="button" id="admin-do-btn">Uygula</button>
-</div>
-<p class="admin-msg" id="admin-msg"></p>
-<p class="admin-section-label" id="admin-list-label">İşlem yapmak istediğin kişiyi seç:</p>
-<div class="user-pick-list" id="admin-user-list"></div>
+<div class="mod-stats" id="mod-stats"></div>
+<div class="mod-body">
+<nav class="mod-nav" id="mod-nav">
+<button type="button" data-tab="users" class="active"><span class="ni">👥</span>Kullanıcılar</button>
+<button type="button" data-tab="pages"><span class="ni">📄</span>Sayfalar</button>
+<button type="button" data-tab="tools"><span class="ni">🧰</span>Araçlar</button>
+<button type="button" data-tab="admins"><span class="ni">👑</span>Adminler</button>
+<button type="button" data-tab="logs"><span class="ni">📜</span>Kayıtlar</button>
+</nav>
+<div class="mod-main" id="mod-main"></div>
 </div>
 </div>
 </div>
 
-<div id="theme-picker" class="theme-picker hidden">
-<div class="theme-box">
-<h3>Temalar</h3>
-<p style="font-size:12px;color:#9b8bb8;margin-bottom:10px">Herkes görür. Örn: /tema love</p>
-<div class="theme-list" id="theme-list"></div>
-<button type="button" class="theme-close" id="theme-close">Kapat</button>
+<!-- Tema seçici -->
+<div id="theme-picker" class="modal-overlay hidden">
+<div class="theme-modal">
+<div class="theme-head"><h3>🎨 Temalar</h3><span class="sub">Önizle, sonra uygula</span>
+<button type="button" class="mod-x" id="theme-x" style="margin-left:auto">×</button></div>
+<div class="theme-grid" id="theme-list"></div>
+<div class="theme-foot">
+<div class="info" id="theme-info">Bir tema seç</div>
+<button type="button" class="mbtn ghost" id="theme-local">👤 Sadece Ben</button>
+<button type="button" class="mbtn" id="theme-all">🌍 Herkese Uygula</button>
+<button type="button" class="mbtn ghost" id="theme-reset">↩ Kanal Temasına Dön</button>
+</div>
 </div>
 </div>
 
@@ -332,17 +338,31 @@ body.is-mobile .channel-bar .topic{display:none}
 (function(){
 const BOOTSTRAP_PASSWORD="mod123";
 const EMOJIS="😀😁😂🤣😃😄😅😆😉😊😋😎😍😘🥰🤔😐😮😯😪😴😌😛😜😝😢😭😤😠😡👍👎👏🙌❤️🔥⭐💯".split("");
+const LIGHT_NICKS=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
+const DARK_NICKS=["#7dd3fc","#86efac","#fca5a5","#fde047","#f0abfc","#5eead4","#a5b4fc","#fdba74"];
+
+/* ---- TEMALAR ---- */
 const THEMES={
-default:{name:"Varsayılan",bg:"#ffffff",fg:"#000000"},
-love:{name:"Love",bg:"linear-gradient(160deg,#ffe4ec,#ffc0d4)",fg:"#4a1028"},
-night:{name:"Night",bg:"#0f172a",fg:"#e2e8f0"},
-ocean:{name:"Ocean",bg:"linear-gradient(160deg,#e0f2fe,#bae6fd)",fg:"#0c4a6e"},
-forest:{name:"Forest",bg:"linear-gradient(160deg,#dcfce7,#bbf7d0)",fg:"#14532d"},
-sunset:{name:"Sunset",bg:"linear-gradient(160deg,#ffedd5,#fdba74)",fg:"#7c2d12"},
-lavender:{name:"Lavender",bg:"linear-gradient(160deg,#f3e8ff,#e9d5ff)",fg:"#4c1d95"},
-matrix:{name:"Matrix",bg:"#000000",fg:"#22c55e"},
-cream:{name:"Cream",bg:"#fff7ed",fg:"#431407"},
-sky:{name:"Sky",bg:"linear-gradient(180deg,#dbeafe,#eff6ff)",fg:"#1e3a8a"}
+default:{name:"Klasik",e:"🪟",bg:"#ffffff",fg:"#000000",sys:"#808080",time:"#808080",bar:"#ece9d8",barfg:"#000080"},
+love:{name:"Love",e:"💖",bg:"linear-gradient(160deg,#ffe4ec,#ffc0d4)",fg:"#4a1028",sys:"#a04466",time:"#b8607f",bar:"#ffd1e0",barfg:"#b00050"},
+sakura:{name:"Sakura",e:"🌸",bg:"linear-gradient(160deg,#fff1f5,#fbcfe8 60%,#f9a8d4)",fg:"#500724",sys:"#9d174d",time:"#be185d",bar:"#fbcfe8",barfg:"#9d174d"},
+ocean:{name:"Okyanus",e:"🌊",bg:"linear-gradient(160deg,#e0f2fe,#7dd3fc)",fg:"#0c4a6e",sys:"#0369a1",time:"#0284c7",bar:"#bae6fd",barfg:"#075985"},
+forest:{name:"Orman",e:"🌲",bg:"linear-gradient(160deg,#dcfce7,#86efac)",fg:"#14532d",sys:"#166534",time:"#15803d",bar:"#bbf7d0",barfg:"#14532d"},
+mint:{name:"Nane",e:"🍃",bg:"linear-gradient(160deg,#ecfdf5,#a7f3d0)",fg:"#064e3b",sys:"#047857",time:"#059669",bar:"#a7f3d0",barfg:"#065f46"},
+sunset:{name:"Gün Batımı",e:"🌇",bg:"linear-gradient(160deg,#ffedd5,#fdba74 60%,#fb7185)",fg:"#7c2d12",sys:"#9a3412",time:"#c2410c",bar:"#fed7aa",barfg:"#9a3412"},
+lavender:{name:"Lavanta",e:"💜",bg:"linear-gradient(160deg,#f3e8ff,#d8b4fe)",fg:"#4c1d95",sys:"#6d28d9",time:"#7c3aed",bar:"#e9d5ff",barfg:"#5b21b6"},
+cream:{name:"Krem",e:"🍦",bg:"#fff7ed",fg:"#431407",sys:"#9a6a4f",time:"#b08968",bar:"#fde6c8",barfg:"#7c2d12"},
+sky:{name:"Gökyüzü",e:"☁️",bg:"linear-gradient(180deg,#dbeafe,#eff6ff)",fg:"#1e3a8a",sys:"#3b82f6",time:"#60a5fa",bar:"#bfdbfe",barfg:"#1d4ed8"},
+coffee:{name:"Kahve",e:"☕",bg:"linear-gradient(160deg,#f5e6d3,#d6b48a)",fg:"#3b2314",sys:"#7a5230",time:"#8d6538",bar:"#e3c9a5",barfg:"#5a3a1e"},
+night:{name:"Gece",e:"🌙",dark:1,bg:"#0f172a",fg:"#e2e8f0",sys:"#94a3b8",time:"#64748b",bar:"#1e293b",barfg:"#93c5fd"},
+dracula:{name:"Drakula",e:"🧛",dark:1,bg:"#282a36",fg:"#f8f8f2",sys:"#6272a4",time:"#6272a4",bar:"#44475a",barfg:"#bd93f9"},
+nord:{name:"Nord",e:"❄️",dark:1,bg:"#2e3440",fg:"#eceff4",sys:"#81a1c1",time:"#7b88a1",bar:"#3b4252",barfg:"#88c0d0"},
+matrix:{name:"Matrix",e:"🟩",dark:1,bg:"#000000",fg:"#22c55e",sys:"#15803d",time:"#166534",bar:"#052e16",barfg:"#4ade80",nicks:["#22c55e","#4ade80","#86efac","#16a34a"]},
+retro:{name:"Retro Amber",e:"📟",dark:1,bg:"#120a00",fg:"#ffb000",sys:"#b37700",time:"#8a5c00",bar:"#2a1700",barfg:"#ffcc33",nicks:["#ffb000","#ffd25e","#ff9100","#ffc247"]},
+cyber:{name:"Siberpunk",e:"🤖",dark:1,anim:1,bg:"linear-gradient(135deg,#0b0014,#1a0033,#00132e,#1a0033)",fg:"#f0e6ff",sys:"#b388ff",time:"#8b5cf6",bar:"#1a0033",barfg:"#ff2bd6",nicks:["#ff2bd6","#00f0ff","#fcee09","#7cff6b","#ff7b00","#b388ff"]},
+aurora:{name:"Aurora",e:"🌌",dark:1,anim:1,bg:"linear-gradient(135deg,#021b2b,#064e3b,#1e1b4b,#0f766e)",fg:"#e6fffa",sys:"#5eead4",time:"#2dd4bf",bar:"#06303f",barfg:"#5eead4"},
+galaxy:{name:"Galaksi",e:"🪐",dark:1,anim:1,bg:"linear-gradient(135deg,#0a0020,#2b0a5c,#0b1d4d,#3b0a5c)",fg:"#ece6ff",sys:"#a78bfa",time:"#8b5cf6",bar:"#1a0838",barfg:"#c4b5fd"},
+gold:{name:"Gece Altını",e:"👑",dark:1,bg:"linear-gradient(160deg,#0c0a09,#1c1917)",fg:"#fde68a",sys:"#a8863a",time:"#8a6d2b",bar:"#292524",barfg:"#fbbf24",nicks:["#fbbf24","#fde68a","#f59e0b","#fcd34d","#fb923c"]}
 };
 const DEFAULT_CHANNELS={
 turkiye:{id:"turkiye",name:"türkiye",topic:"Türkiye sohbet kanalı"},
@@ -368,60 +388,105 @@ if(isMobile)document.body.classList.add("is-mobile");
 
 let currentUser=null,currentChannel="turkiye";
 let messagesRef=null,presenceRef=null,onlineRef=null;
-let channelUsers={},channelsMap={},bansMap={},primesMap={},tagsMap={},adminsMap={};
-let adminAct="ban",selectedUid=null,ctxMsgId=null;
+let channelUsers={},channelsMap={},bansMap={},mutesMap={},primesMap={},tagsMap={},adminsMap={},allUsers={},logsList=[];
+let modTab="users",modFilter="all",modQuery="",modSel=null,modListening=false,toastTimer=null;
+let channelThemeKey="default",pickedTheme=null,sessionStart=Date.now();
+let ctxMsgId=null;
 const msgEls={},msgData={};
-const nickColors=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
 const $=function(id){return document.getElementById(id)};
-function getNickColor(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);return nickColors[Math.abs(h)%nickColors.length]}
-function escapeHtml(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function escapeHtml(t){const d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML}
 function formatTime(ts){return new Date(ts||Date.now()).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function formatDate(ts){return new Date(ts).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
 function showChat(){$("auth-screen").classList.add("hidden");$("chat-screen").classList.remove("hidden")}
 function showAuth(){$("chat-screen").classList.add("hidden");$("auth-screen").classList.remove("hidden")}
 function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa"}
-function isBanned(uid,nick){if(uid&&bansMap[uid])return true;if(nick){const low=nick.toLowerCase();return Object.keys(bansMap).some(function(k){return(bansMap[k].nick||"").toLowerCase()===low})}return false}
+function localThemeKey(){try{return localStorage.getItem("mirc_local_theme")||""}catch(e){return ""}}
+function effectiveTheme(){const l=localThemeKey();return(l&&THEMES[l])?l:channelThemeKey}
+function nickPalette(){const t=THEMES[effectiveTheme()]||THEMES.default;return t.nicks||(t.dark?DARK_NICKS:LIGHT_NICKS)}
+function getNickColor(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);const p=nickPalette();return p[Math.abs(h)%p.length]}
+
+/* ---- Moderasyon durumları ---- */
+function active(entry){return !!entry&&(!entry.until||entry.until>Date.now())}
+function banEntry(uid,nick){
+if(uid&&active(bansMap[uid]))return bansMap[uid];
+if(nick){const low=nick.toLowerCase();for(const k in bansMap){if(active(bansMap[k])&&(bansMap[k].nick||"").toLowerCase()===low)return bansMap[k]}}
+return null;
+}
+function isBanned(uid,nick){return !!banEntry(uid,nick)}
+function isMuted(uid){return active(mutesMap[uid])}
 function isRegisteredAdmin(){return !!(currentUser&&adminsMap[currentUser.uid])}
-function hasAdminTag(){const t=currentUser&&tagsMap[currentUser.uid]&&tagsMap[currentUser.uid].tag;return t&&t.toLowerCase()==="admin"}
+function hasAdminTag(){const t=currentUser&&tagsMap[currentUser.uid]&&tagsMap[currentUser.uid].tag;return !!t&&t.toLowerCase()==="admin"}
 function canModerateMessages(){return isRegisteredAdmin()||hasAdminTag()}
-function setMsg(t,ok){const el=$("admin-msg");el.textContent=t||"";el.className="admin-msg"+(ok?" ok":"")}
+function durText(until){return until?("→ "+formatDate(until)):"kalıcı"}
+function modLog(act,target,detail){
+if(!currentUser)return;
+db.ref("moderation/logs").push({by:currentUser.nick,act:act,target:target||"",detail:detail||"",at:Date.now()});
+}
 function nickHtml(nick,uid){
 if(uid&&primesMap[uid])return '<span class="nick rainbow">'+escapeHtml(nick)+'</span>';
-const c=(uid&&currentUser&&uid===currentUser.uid)?"#008000":getNickColor(nick||"?");
+const c=(uid&&currentUser&&uid===currentUser.uid)?(THEMES[effectiveTheme()].dark?"#86efac":"#008000"):getNickColor(nick||"?");
 return '<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(nick||"?")+'&gt;</span>';
 }
 $("sb-device").textContent=isMobile?"📱 Mobil":"💻 PC";
 
-/* themes */
-function applyTheme(key){
-const t=THEMES[key]||THEMES.default;
-const el=$("messages");
-el.style.background=t.bg;
-el.style.color=t.fg||"#000";
+/* ---- TEMA SİSTEMİ ---- */
+function applyTheme(){
+const key=effectiveTheme(),t=THEMES[key]||THEMES.default;
+const ca=$("chat-area");
+ca.style.setProperty("--m-bg",t.bg);ca.style.setProperty("--m-fg",t.fg);
+ca.style.setProperty("--m-sys",t.sys);ca.style.setProperty("--m-time",t.time);
+ca.style.setProperty("--m-bar",t.bar);ca.style.setProperty("--m-barfg",t.barfg);
+ca.classList.toggle("theme-anim",!!t.anim);
+Object.keys(msgData).forEach(function(id){renderMessage(id,msgData[id],true)});
+}
+function listenTheme(ch){
+db.ref("channelThemes/"+currentChannel).off();
+db.ref("channelThemes/"+ch).on("value",function(s){
+const v=s.val();channelThemeKey=(v&&THEMES[v.theme])?v.theme:"default";applyTheme();
+if(!$("theme-picker").classList.contains("hidden"))renderThemeGrid();
+});
 }
 function setChannelTheme(key){
 if(!THEMES[key]){addSystem("Tema yok. /temalar ile listele.");return}
 db.ref("channelThemes/"+currentChannel).set({theme:key,by:currentUser.nick,at:Date.now()});
-db.ref("channels/"+currentChannel+"/messages").push({
-type:"system",time:Date.now(),
-text:currentUser.nick+" temayı "+(THEMES[key].name||key)+" yaptı"
-});
+db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" temayı "+THEMES[key].name+" "+THEMES[key].e+" yaptı"});
 }
-function openThemePicker(){
+function renderThemeGrid(){
 const list=$("theme-list");list.innerHTML="";
+const cur=effectiveTheme();
 Object.keys(THEMES).forEach(function(k){
 const t=THEMES[k];
-const item=document.createElement("div");
-item.className="theme-item";
-item.style.background=t.bg;item.style.color=t.fg||"#000";
-item.textContent=t.name+" ("+k+")";
-item.onclick=function(){setChannelTheme(k);$("theme-picker").classList.add("hidden")};
-list.appendChild(item);
+const card=document.createElement("div");
+card.className="tcard"+(pickedTheme===k?" sel":"")+(cur===k?" cur":"");
+const c1=(t.nicks||(t.dark?DARK_NICKS:LIGHT_NICKS));
+card.innerHTML='<div class="tprev" style="background:'+t.bg+';color:'+t.fg+'"><div><span style="color:'+t.time+'">[12:00]</span> <b style="color:'+c1[0]+'">&lt;Ali&gt;</b> selam!</div><div><span style="color:'+t.time+'">[12:01]</span> <b style="color:'+c1[1]+'">&lt;Ayşe&gt;</b> nasılsın?</div><div style="color:'+t.sys+'">*** Mehmet joined</div></div><div class="tname"><span>'+t.e+' '+escapeHtml(t.name)+'</span>'+(t.anim?'<small>✨ canlı</small>':'')+'</div>';
+card.onclick=function(){pickedTheme=k;localPreview(k);renderThemeGrid();$("theme-info").textContent=t.e+" "+t.name+" seçildi"};
+list.appendChild(card);
 });
-$("theme-picker").classList.remove("hidden");
 }
-$("theme-close").onclick=function(){$("theme-picker").classList.add("hidden")};
-$("theme-picker").onclick=function(e){if(e.target===this)$("theme-picker").classList.add("hidden")};
+function localPreview(k){
+const t=THEMES[k],ca=$("chat-area");
+ca.style.setProperty("--m-bg",t.bg);ca.style.setProperty("--m-fg",t.fg);ca.style.setProperty("--m-sys",t.sys);ca.style.setProperty("--m-time",t.time);ca.style.setProperty("--m-bar",t.bar);ca.style.setProperty("--m-barfg",t.barfg);
+ca.classList.toggle("theme-anim",!!t.anim);
+}
+function openThemePicker(){pickedTheme=null;$("theme-info").textContent="Bir tema seç (anında önizlenir)";renderThemeGrid();$("theme-picker").classList.remove("hidden")}
+function closeThemePicker(){$("theme-picker").classList.add("hidden");applyTheme()}
+$("btn-theme").onclick=openThemePicker;
+$("theme-x").onclick=closeThemePicker;
+$("theme-picker").onclick=function(e){if(e.target===this)closeThemePicker()};
+$("theme-all").onclick=function(){
+if(!pickedTheme){$("theme-info").textContent="Önce bir tema seç";return}
+try{localStorage.removeItem("mirc_local_theme")}catch(e){}
+setChannelTheme(pickedTheme);$("theme-picker").classList.add("hidden");
+};
+$("theme-local").onclick=function(){
+if(!pickedTheme){$("theme-info").textContent="Önce bir tema seç";return}
+try{localStorage.setItem("mirc_local_theme",pickedTheme)}catch(e){}
+$("theme-picker").classList.add("hidden");applyTheme();addSystem("Kişisel tema: "+THEMES[pickedTheme].name);
+};
+$("theme-reset").onclick=function(){try{localStorage.removeItem("mirc_local_theme")}catch(e){}$("theme-picker").classList.add("hidden");applyTheme();addSystem("Kanal temasına dönüldü.")};
 
+/* ---- emoji / foto ---- */
 const ep=$("emoji-panel");
 EMOJIS.forEach(function(e){const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=function(){$("message-input").value+=e;$("message-input").focus()};ep.appendChild(b)});
 $("btn-emoji").onclick=function(e){e.stopPropagation();ep.classList.toggle("hidden")};
@@ -429,12 +494,11 @@ document.addEventListener("click",function(e){
 if(!ep.classList.contains("hidden")&&!ep.contains(e.target)&&e.target.id!=="btn-emoji")ep.classList.add("hidden");
 if(!$("ctx-menu").classList.contains("hidden")&&!$("ctx-menu").contains(e.target))hideCtx();
 });
-
 $("btn-photo").onclick=function(){$("photo-input").click()};
 $("photo-input").onchange=function(){
 const file=this.files&&this.files[0];this.value="";
 if(!file||!currentUser)return;
-if(isBanned(currentUser.uid,currentUser.nick)){addSystem("Banlısın.");return}
+if(blockedCheck())return;
 if(file.size>2*1024*1024){alert("Max 2MB");return}
 const reader=new FileReader();
 reader.onload=function(){resizeImage(reader.result,800,function(dataUrl){
@@ -444,26 +508,36 @@ reader.readAsDataURL(file);
 };
 function resizeImage(dataUrl,maxW,cb){const img=new Image();img.onload=function(){let w=img.width,h=img.height;if(w>maxW){h=Math.round(h*maxW/w);w=maxW}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.72))};img.src=dataUrl}
 $("lightbox").onclick=function(){this.classList.add("hidden")};
+function blockedCheck(){
+const b=banEntry(currentUser.uid,currentUser.nick);
+if(b){addSystem("Banlısın"+(b.reason?" ("+b.reason+")":"")+" — "+durText(b.until));return true}
+if(isMuted(currentUser.uid)){addSystem("Susturuldun — "+durText(mutesMap[currentUser.uid].until));return true}
+return false;
+}
 
+/* ---- meta dinleyiciler ---- */
 function ensureDefaults(){return db.ref("channelList").once("value").then(function(s){if(!s.exists())return db.ref("channelList").set(DEFAULT_CHANNELS)})}
 function listenMeta(){
-db.ref("channelList").on("value",function(s){channelsMap=s.val()||{};renderChannelTabs();refreshAdminList();if(!channelsMap[currentChannel]){const ids=Object.keys(channelsMap);if(ids.length)joinChannel(ids[0])}});
-db.ref("moderation/bans").on("value",function(s){bansMap=s.val()||{};refreshAdminList();checkSelfBan();renderUsers()});
-db.ref("moderation/primes").on("value",function(s){primesMap=s.val()||{};refreshAdminList();renderUsers()});
-db.ref("moderation/tags").on("value",function(s){tagsMap=s.val()||{};refreshAdminList();renderUsers()});
-db.ref("moderation/admins").on("value",function(s){adminsMap=s.val()||{};refreshAdminList()});
+db.ref("channelList").on("value",function(s){channelsMap=s.val()||{};renderChannelTabs();modRefresh();if(!channelsMap[currentChannel]){const ids=Object.keys(channelsMap);if(ids.length)joinChannel(ids[0])}});
+db.ref("moderation/bans").on("value",function(s){bansMap=s.val()||{};modRefresh();checkSelfBan();renderUsers()});
+db.ref("moderation/mutes").on("value",function(s){mutesMap=s.val()||{};modRefresh();checkSelfBan()});
+db.ref("moderation/primes").on("value",function(s){primesMap=s.val()||{};modRefresh();renderUsers();applyTheme()});
+db.ref("moderation/tags").on("value",function(s){tagsMap=s.val()||{};modRefresh();renderUsers()});
+db.ref("moderation/admins").on("value",function(s){adminsMap=s.val()||{};$("btn-mod").classList.toggle("hidden",!isRegisteredAdmin());modRefresh()});
+db.ref("moderation/kicks/"+currentUser.uid).on("value",function(s){
+const k=s.val();
+if(k&&k.at>sessionStart){
+db.ref("moderation/kicks/"+currentUser.uid).remove();
+addSystem("Kanaldan atıldın"+(k.by?" ("+k.by+")":"")+".");
+const ids=Object.keys(channelsMap).filter(function(i){return i!==currentChannel});
+if(ids.length)joinChannel(ids[0]);
 }
-function listenTheme(ch){
-db.ref("channelThemes/"+ch).off();
-db.ref("channelThemes/"+ch).on("value",function(s){
-const v=s.val();
-applyTheme(v&&v.theme?v.theme:"default");
 });
 }
-function checkSelfBan(){if(!currentUser)return;const b=isBanned(currentUser.uid,currentUser.nick);$("message-input").disabled=b;$("send-btn").disabled=b}
-function renderChannelTabs(){const el=$("channel-tabs");el.innerHTML="";Object.keys(channelsMap).forEach(function(id){const ch=channelsMap[id];const tab=document.createElement("div");tab.className="chantab"+(id===currentChannel?" active":"");tab.textContent="#"+ (ch.name||id);tab.onclick=function(){joinChannel(id)};el.appendChild(tab)})}
+function checkSelfBan(){if(!currentUser)return;const b=isBanned(currentUser.uid,currentUser.nick)||isMuted(currentUser.uid);$("message-input").disabled=b;$("send-btn").disabled=b;$("message-input").placeholder=b?"Mesaj gönderemezsin":""}
+function renderChannelTabs(){const el=$("channel-tabs");el.innerHTML="";Object.keys(channelsMap).forEach(function(id){const ch=channelsMap[id];const tab=document.createElement("div");tab.className="chantab"+(id===currentChannel?" active":"");tab.textContent="#"+(ch.name||id);tab.onclick=function(){joinChannel(id)};el.appendChild(tab)})}
 
-/* context menu: PC right-click, mobile double-tap */
+/* ---- mesaj bağlam menüsü ---- */
 function hideCtx(){$("ctx-menu").classList.add("hidden");ctxMsgId=null}
 function showCtx(id,x,y){
 const msg=msgData[id];if(!msg||msg.type==="system")return;
@@ -475,8 +549,7 @@ const menu=$("ctx-menu");
 let html='<button type="button" data-act="react">😊 Tepki</button>';
 if(canEdit)html+='<button type="button" data-act="edit">✏️ Düzenle</button>';
 if(canDel)html+='<div class="ctx-sep"></div><button type="button" data-act="del" class="danger">🗑️ Sil</button>';
-menu.innerHTML=html;
-menu.classList.remove("hidden");
+menu.innerHTML=html;menu.classList.remove("hidden");
 const mw=menu.offsetWidth||160,mh=menu.offsetHeight||120;
 let left=x,top=y;
 if(left+mw>window.innerWidth-8)left=window.innerWidth-mw-8;
@@ -492,12 +565,13 @@ const wasOwn=m.uid===currentUser.uid;
 db.ref("channels/"+currentChannel+"/messages/"+id).remove().then(function(){
 if(!wasOwn&&canModerateMessages()){
 db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:"Admin tarafından bir mesaj kaldırıldı ("+(m.nick||"?")+")"});
+modLog("mesaj sil",m.nick,"#"+currentChannel);
 }
 });
-} else if(act==="edit"){
+}else if(act==="edit"){
 const nt=prompt("Düzenle:",m.text||"");
 if(nt!==null&&nt.trim())db.ref("channels/"+currentChannel+"/messages/"+id).update({text:nt.trim(),edited:true,editedAt:Date.now()});
-} else if(act==="react"){
+}else if(act==="react"){
 const emoji=prompt("Emoji:","👍");
 if(emoji&&emoji.trim())toggleReaction(id,m,emoji.trim().slice(0,4));
 }
@@ -505,13 +579,12 @@ if(emoji&&emoji.trim())toggleReaction(id,m,emoji.trim().slice(0,4));
 });
 }
 
-/* admin */
+/* ================= MODERATÖR PANELİ ================= */
 function openAdminFlow(){
 $("admin-pass-error").textContent="";$("admin-pass-input").value="";
-const hasAny=Object.keys(adminsMap).length>0;
 if(isRegisteredAdmin()){openAdminPanel();return}
-if(!hasAny){
-$("admin-pass-hint").innerHTML="İlk admin için kurulum şifresi:";
+if(Object.keys(adminsMap).length===0){
+$("admin-pass-hint").textContent="Henüz admin yok. İlk admin için kurulum şifresi:";
 $("admin-pass-input").classList.remove("hidden");
 $("admin-pass-modal").classList.remove("hidden");
 setTimeout(function(){$("admin-pass-input").focus()},40);return;
@@ -521,71 +594,248 @@ $("admin-pass-input").classList.add("hidden");
 $("admin-pass-modal").classList.remove("hidden");
 }
 function openAdminPanel(){
-$("admin-pass-modal").classList.add("hidden");$("admin-panel-modal").classList.remove("hidden");
-adminAct="ban";selectedUid=null;
-document.querySelectorAll(".admin-act").forEach(function(b){b.classList.toggle("active",b.dataset.act==="ban")});
-updateAdminChrome();refreshAdminList();
+$("admin-pass-modal").classList.add("hidden");
+$("admin-panel-modal").classList.remove("hidden");
+modTab="users";modSel=null;modQuery="";modFilter="all";
+listenModExtras();modRender();
 }
 function closeAdmin(){$("admin-pass-modal").classList.add("hidden");$("admin-panel-modal").classList.add("hidden")}
-function updateAdminChrome(){
-const extra=$("admin-extra"),input=$("admin-extra-input"),label=$("admin-list-label");
-setMsg("");
-if(adminAct==="tag"){extra.classList.add("show");input.placeholder="Tag yaz";label.textContent="Kişi seç → tag yaz → Uygula";}
-else if(adminAct==="page"){extra.classList.add("show");input.placeholder="Sayfa adı";label.textContent="Sayfalar (tıkla = sil)";}
-else if(adminAct==="admins"){extra.classList.remove("show");label.textContent="Admin ekle / çıkar";}
-else{extra.classList.remove("show");label.textContent="Kişiye tıkla";}
+function listenModExtras(){
+if(modListening)return;modListening=true;
+db.ref("users").on("value",function(s){allUsers=s.val()||{};modRefresh()},function(){allUsers={}});
+db.ref("moderation/logs").limitToLast(60).on("value",function(s){
+const v=s.val()||{};logsList=Object.keys(v).map(function(k){return v[k]}).sort(function(a,b){return b.at-a.at});modRefresh();
+},function(){});
 }
-function refreshAdminList(){
-const list=$("admin-user-list");if(!list)return;list.innerHTML="";
-if(adminAct==="page"){
-Object.keys(channelsMap).forEach(function(id){const ch=channelsMap[id];const card=document.createElement("div");card.className="user-card";
-card.innerHTML='<div class="avatar">📄</div><div class="info"><span class="name">#'+escapeHtml(ch.name||id)+'</span>'+(DEFAULT_CHANNELS[id]?' <span class="badge badge-you">sabit</span>':'')+'</div>';
-if(!DEFAULT_CHANNELS[id])card.onclick=function(){if(confirm("Sil?")){db.ref("channelList/"+id).remove();db.ref("channels/"+id).remove()}};
-list.appendChild(card)});return;
+function modToast(t,err){
+const old=$("mod-shell").querySelector(".mod-toast");if(old)old.remove();
+const d=document.createElement("div");d.className="mod-toast"+(err?" err":"");d.textContent=t;$("mod-shell").appendChild(d);
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){d.remove()},2200);
 }
-if(adminAct==="admins"){
-const seen={};const entries=[];
-Object.keys(adminsMap).forEach(function(k){entries.push({uid:k,nick:adminsMap[k].nick||k,isAdm:true});seen[k]=true});
-Object.values(channelUsers).forEach(function(u){if(u.uid&&!seen[u.uid]){entries.push({uid:u.uid,nick:u.nick,isAdm:false});seen[u.uid]=true}});
-entries.forEach(function(u){
-const card=document.createElement("div");card.className="user-card";
-let badges=u.isAdm?'<span class="badge badge-adm">ADMIN</span>':'';
-if(u.uid===currentUser.uid)badges+='<span class="badge badge-you">Sen</span>';
-card.innerHTML='<div class="avatar">👑</div><div class="info"><div><span class="name">'+escapeHtml(u.nick||"?")+'</span>'+badges+'</div></div>';
-card.onclick=function(){
-if(u.isAdm){if(u.uid===currentUser.uid&&Object.keys(adminsMap).length===1){setMsg("Son admin çıkarılamaz.");return}db.ref("moderation/admins/"+u.uid).remove();setMsg("Çıkarıldı.",true)}
-else{db.ref("moderation/admins/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now(),by:currentUser.nick});setMsg("Admin eklendi.",true)}
-};
-list.appendChild(card)});return;
+function modRefresh(){if(!$("admin-panel-modal").classList.contains("hidden"))modRender()}
+function collectUsers(){
+const map={};
+Object.keys(allUsers).forEach(function(uid){map[uid]={uid:uid,nick:allUsers[uid].nick||uid,email:allUsers[uid].email,created:allUsers[uid].createdAt,online:false}});
+Object.values(channelUsers).forEach(function(u){if(!u.uid)return;(map[u.uid]=map[u.uid]||{uid:u.uid,nick:u.nick}).online=true;map[u.uid].nick=u.nick||map[u.uid].nick});
+[bansMap,mutesMap,primesMap,tagsMap,adminsMap].forEach(function(m){Object.keys(m).forEach(function(k){const v=m[k];const uid=v.uid||k;if(!map[uid])map[uid]={uid:uid,nick:v.nick||uid,online:false}})});
+return Object.values(map);
 }
-const seen={},entries=[];
-Object.values(channelUsers).forEach(function(u){if(u.uid){seen[u.uid]=true;entries.push({uid:u.uid,nick:u.nick,online:true})}});
-[bansMap,primesMap,tagsMap,adminsMap].forEach(function(map){Object.keys(map).forEach(function(k){const v=map[k];const uid=v.uid||k;if(!seen[uid]){entries.push({uid:uid,nick:v.nick||uid,online:false});seen[uid]=true}})});
-entries.sort(function(a,b){return(a.nick||"").localeCompare(b.nick||"")});
-entries.forEach(function(u){
-const card=document.createElement("div");card.className="user-card"+(selectedUid===u.uid?" selected":"");
-let badges="";if(u.uid===currentUser.uid)badges+='<span class="badge badge-you">Sen</span>';
-if(adminsMap[u.uid])badges+='<span class="badge badge-adm">ADMIN</span>';
-if(primesMap[u.uid])badges+='<span class="badge badge-prime">PRIME</span>';
-if(isBanned(u.uid,u.nick))badges+='<span class="badge badge-ban">BAN</span>';
-if(tagsMap[u.uid]&&tagsMap[u.uid].tag)badges+='<span class="badge badge-tag">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
-card.innerHTML='<div class="avatar">👤</div><div class="info"><div><span class="name">'+escapeHtml(u.nick||"?")+'</span>'+badges+'</div><div class="meta">'+(u.online?"Online":"Offline")+'</div></div>';
-card.onclick=function(){selectedUid=u.uid;applyAdminOnUser(u);refreshAdminList()};
-list.appendChild(card);
+function badgesFor(u){
+let b="";
+if(currentUser&&u.uid===currentUser.uid)b+='<span class="badge b-you">Sen</span>';
+if(adminsMap[u.uid])b+='<span class="badge b-adm">Admin</span>';
+if(primesMap[u.uid])b+='<span class="badge b-prime">★ Prime</span>';
+if(isBanned(u.uid,u.nick))b+='<span class="badge b-ban">Ban</span>';
+if(isMuted(u.uid))b+='<span class="badge b-mute">Susturuldu</span>';
+if(tagsMap[u.uid]&&tagsMap[u.uid].tag)b+='<span class="badge b-tag">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+return b;
+}
+function modRender(){
+const users=collectUsers();
+const bannedN=users.filter(function(u){return isBanned(u.uid,u.nick)}).length;
+const stats=$("mod-stats");
+stats.innerHTML='<div class="stat s1"><b>'+Object.keys(channelUsers).length+'</b><span>Bu kanalda online</span></div>'
++'<div class="stat s2"><b>'+bannedN+'</b><span>Banlı</span></div>'
++'<div class="stat s3"><b>'+Object.keys(primesMap).length+'</b><span>Prime</span></div>'
++'<div class="stat s4"><b>'+Object.keys(channelsMap).length+'</b><span>Sayfa</span></div>';
+$("mod-sub").textContent="Hoş geldin, "+(currentUser?currentUser.nick:"")+" · #"+currentChannel;
+document.querySelectorAll("#mod-nav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===modTab)});
+const main=$("mod-main");
+const keepScroll=main.scrollTop;
+const focusId=document.activeElement&&document.activeElement.id;
+const caret=document.activeElement&&document.activeElement.selectionStart;
+if(modTab==="users")modSel?renderUserDetail(main,users):renderUserList(main,users);
+else if(modTab==="pages")renderPages(main);
+else if(modTab==="tools")renderTools(main);
+else if(modTab==="admins")renderAdmins(main,users);
+else renderLogs(main);
+main.scrollTop=keepScroll;
+if(focusId&&$(focusId)){$(focusId).focus();try{$(focusId).setSelectionRange(caret,caret)}catch(e){}}
+}
+document.querySelectorAll("#mod-nav button").forEach(function(b){b.onclick=function(){modTab=b.dataset.tab;modSel=null;modRender()}});
+
+function renderUserList(main,users){
+const filters=[["all","Hepsi"],["online","🟢 Online"],["banned","🚫 Banlı"],["muted","🔇 Susturulmuş"],["prime","⭐ Prime"],["tagged","🏷️ Tagli"]];
+let list=users.filter(function(u){
+if(modQuery&&(u.nick||"").toLowerCase().indexOf(modQuery.toLowerCase())<0)return false;
+if(modFilter==="online")return u.online;
+if(modFilter==="banned")return isBanned(u.uid,u.nick);
+if(modFilter==="muted")return isMuted(u.uid);
+if(modFilter==="prime")return !!primesMap[u.uid];
+if(modFilter==="tagged")return !!(tagsMap[u.uid]&&tagsMap[u.uid].tag);
+return true;
+}).sort(function(a,b){return (b.online-a.online)||(a.nick||"").localeCompare(b.nick||"")});
+let h='<div class="mod-toolbar"><input type="text" id="mod-search" placeholder="🔍 Kullanıcı ara..." value="'+escapeHtml(modQuery)+'"></div>';
+h+='<div class="chips">'+filters.map(function(f){return '<button type="button" class="chip'+(modFilter===f[0]?" active":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div>';
+if(!list.length)h+='<div class="empty">Kullanıcı bulunamadı.</div>';
+list.forEach(function(u){
+h+='<div class="ucard" data-uid="'+escapeHtml(u.uid)+'"><div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(u.online?" on":"")+'"></span></div><div style="min-width:0"><div><span class="uname">'+escapeHtml(u.nick||"?")+'</span>'+badgesFor(u)+'</div><div class="umeta">'+(u.online?"Online":"Offline")+(u.email?" · "+escapeHtml(u.email):"")+'</div></div></div>';
+});
+main.innerHTML=h;
+$("mod-search").oninput=function(){modQuery=this.value;modRender()};
+main.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){modFilter=c.dataset.f;modRender()}});
+main.querySelectorAll(".ucard").forEach(function(c){c.onclick=function(){modSel=c.dataset.uid;modRender()}});
+}
+
+function durOptions(){return '<select class="dur"><option value="600000">10 dakika</option><option value="3600000">1 saat</option><option value="86400000">1 gün</option><option value="604800000">7 gün</option><option value="0">Kalıcı</option></select>'}
+function untilFrom(sel){const v=parseInt(sel.value,10);return v?Date.now()+v:null}
+function renderUserDetail(main,users){
+const u=users.filter(function(x){return x.uid===modSel})[0];
+if(!u){modSel=null;modRender();return}
+const isMe=currentUser&&u.uid===currentUser.uid;
+const ban=banEntry(u.uid,u.nick),mute=active(mutesMap[u.uid])?mutesMap[u.uid]:null;
+let h='<button type="button" class="back" id="m-back">← Listeye dön</button>';
+h+='<div class="detail-head"><div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(u.online?" on":"")+'"></span></div><div><div class="uname" style="font-size:18px">'+escapeHtml(u.nick||"?")+'</div><div style="margin-top:4px">'+badgesFor(u)+'</div><div class="umeta">'+(u.email?escapeHtml(u.email)+" · ":"")+(u.created?"Kayıt: "+formatDate(u.created):"")+'</div></div></div>';
+
+h+='<div class="panel"><h4>🚫 Ban</h4>';
+if(ban)h+='<p style="font-size:12px;margin-bottom:10px;color:#ffb3c6">Banlı '+durText(ban.until)+(ban.reason?' · Sebep: '+escapeHtml(ban.reason):'')+(ban.by?' · '+escapeHtml(ban.by):'')+'</p><button type="button" class="mbtn good" id="m-unban">Banı Kaldır</button>';
+else h+='<div class="row">'+durOptions()+'<input type="text" id="m-reason" placeholder="Sebep (isteğe bağlı)" maxlength="60"><button type="button" class="mbtn danger" id="m-ban"'+(isMe?' disabled':'')+'>Banla</button></div>';
+h+='</div>';
+
+h+='<div class="panel"><h4>🔇 Susturma</h4>';
+if(mute)h+='<p style="font-size:12px;margin-bottom:10px;color:#fdba74">Susturuldu '+durText(mute.until)+'</p><button type="button" class="mbtn good" id="m-unmute">Susturmayı Kaldır</button>';
+else h+='<div class="row">'+durOptions()+'<button type="button" class="mbtn warn" id="m-mute"'+(isMe?' disabled':'')+'>Sustur</button></div>';
+h+='</div>';
+
+h+='<div class="panel"><h4>⚡ Hızlı İşlemler</h4><div class="row">'
++'<button type="button" class="mbtn '+(primesMap[u.uid]?'ghost':'')+'" id="m-prime">'+(primesMap[u.uid]?'⭐ Primeyi Al':'⭐ Prime Ver')+'</button>'
++'<button type="button" class="mbtn ghost" id="m-kick"'+(isMe||!u.online?' disabled':'')+'>👢 Kanaldan At</button>'
++(adminsMap[u.uid]?'<button type="button" class="mbtn ghost" id="m-adm">👑 Adminliği Al</button>':'<button type="button" class="mbtn ghost" id="m-adm">👑 Admin Yap</button>')
++'</div></div>';
+
+h+='<div class="panel"><h4>🏷️ Tag</h4><div class="row"><input type="text" id="m-tag" maxlength="12" placeholder="Tag yaz (boş = sil)" value="'+escapeHtml((tagsMap[u.uid]&&tagsMap[u.uid].tag)||"")+'"><button type="button" class="mbtn" id="m-tag-save">Kaydet</button></div></div>';
+main.innerHTML=h;
+
+const on=function(id,fn){const el=$(id);if(el)el.onclick=fn};
+on("m-back",function(){modSel=null;modRender()});
+on("m-ban",function(){
+const sel=main.querySelectorAll(".dur")[0];const until=untilFrom(sel);const reason=$("m-reason").value.trim();
+db.ref("moderation/bans/"+u.uid).set({uid:u.uid,nick:u.nick,by:currentUser.nick,at:Date.now(),until:until,reason:reason});
+db.ref("channels/"+currentChannel+"/online/"+u.uid).remove();
+db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:u.nick+" banlandı"+(reason?" ("+reason+")":"")});
+modLog("ban",u.nick,durText(until)+(reason?" · "+reason:""));modToast("Banlandı");
+});
+on("m-unban",function(){
+const e=banEntry(u.uid,u.nick);
+Object.keys(bansMap).forEach(function(k){if(bansMap[k]===e||k===u.uid)db.ref("moderation/bans/"+k).remove()});
+modLog("ban kaldır",u.nick);modToast("Ban kaldırıldı");
+});
+on("m-mute",function(){
+const until=untilFrom(main.querySelectorAll(".dur")[0]);
+db.ref("moderation/mutes/"+u.uid).set({uid:u.uid,nick:u.nick,by:currentUser.nick,at:Date.now(),until:until});
+modLog("sustur",u.nick,durText(until));modToast("Susturuldu");
+});
+on("m-unmute",function(){db.ref("moderation/mutes/"+u.uid).remove();modLog("susturma kaldır",u.nick);modToast("Susturma kalktı")});
+on("m-prime",function(){
+if(primesMap[u.uid]){db.ref("moderation/primes/"+u.uid).remove();modLog("prime al",u.nick);modToast("Prime alındı")}
+else{db.ref("moderation/primes/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now()});modLog("prime ver",u.nick);modToast("Prime verildi ⭐")}
+});
+on("m-kick",function(){
+db.ref("moderation/kicks/"+u.uid).set({at:Date.now(),by:currentUser.nick,channel:currentChannel});
+db.ref("channels/"+currentChannel+"/online/"+u.uid).remove();
+modLog("kick",u.nick,"#"+currentChannel);modToast("Kanaldan atıldı");
+});
+on("m-adm",function(){
+if(adminsMap[u.uid]){
+if(Object.keys(adminsMap).length<=1){modToast("Son admin çıkarılamaz",true);return}
+db.ref("moderation/admins/"+u.uid).remove();modLog("admin al",u.nick);modToast("Adminlik alındı");
+}else{db.ref("moderation/admins/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now(),by:currentUser.nick});modLog("admin ver",u.nick);modToast("Admin yapıldı 👑")}
+});
+on("m-tag-save",function(){
+const v=$("m-tag").value.trim();
+if(!v){db.ref("moderation/tags/"+u.uid).remove();modLog("tag sil",u.nick);modToast("Tag silindi");return}
+db.ref("moderation/tags/"+u.uid).set({uid:u.uid,nick:u.nick,tag:v.slice(0,12),at:Date.now()});modLog("tag ver",u.nick,v);modToast("Tag verildi");
 });
 }
-function applyAdminOnUser(u){
-if(adminAct==="ban"){if(isBanned(u.uid,u.nick)){db.ref("moderation/bans/"+u.uid).remove();setMsg("Ban kalktı.",true)}else{db.ref("moderation/bans/"+u.uid).set({uid:u.uid,nick:u.nick,by:currentUser.nick,at:Date.now()});db.ref("channels/"+currentChannel+"/online/"+u.uid).remove();setMsg("Banlandı.",true)}}
-else if(adminAct==="prime"){if(primesMap[u.uid]){db.ref("moderation/primes/"+u.uid).remove();setMsg("Prime alındı.",true)}else{db.ref("moderation/primes/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now()});setMsg("Prime verildi.",true)}}
-else if(adminAct==="tag"){selectedUid=u.uid;setMsg(u.nick+" seçildi.",true)}
-}
-$("admin-do-btn").onclick=function(){
-const val=($("admin-extra-input").value||"").trim();
-if(adminAct==="tag"){if(!selectedUid){setMsg("Kişi seç.");return}if(!val){db.ref("moderation/tags/"+selectedUid).remove();setMsg("Tag silindi.",true);return}const nick=(channelUsers[selectedUid]&&channelUsers[selectedUid].nick)||selectedUid;db.ref("moderation/tags/"+selectedUid).set({uid:selectedUid,nick:nick,tag:val.slice(0,12),at:Date.now()});$("admin-extra-input").value="";setMsg("Tag verildi.",true)}
-else if(adminAct==="page"){if(!val){setMsg("İsim gir.");return}const id=slugify(val.replace(/^#/,""));if(channelsMap[id]){setMsg("Var.");return}db.ref("channelList/"+id).set({id:id,name:val.toLowerCase().replace(/^#/,""),topic:val+" sayfası",createdAt:Date.now(),byAdmin:true});$("admin-extra-input").value="";setMsg("Eklendi.",true)}
+
+function renderPages(main){
+let h='<div class="panel"><h4>➕ Yeni Sayfa</h4><div class="row"><input type="text" id="pg-name" placeholder="Sayfa adı" maxlength="30"><input type="text" id="pg-topic" placeholder="Konu (isteğe bağlı)" maxlength="60"><button type="button" class="mbtn" id="pg-add">Ekle</button></div></div>';
+Object.keys(channelsMap).forEach(function(id){
+const ch=channelsMap[id],fixed=!!DEFAULT_CHANNELS[id];
+h+='<div class="ucard" style="cursor:default"><div class="avatar" style="border-radius:12px">#</div><div style="flex:1;min-width:0"><div class="uname">#'+escapeHtml(ch.name||id)+(fixed?'<span class="badge b-you">sabit</span>':'')+'</div><div class="umeta">'+escapeHtml(ch.topic||"")+'</div></div>'
++'<button type="button" class="mbtn ghost" data-topic="'+escapeHtml(id)+'">✏️ Konu</button>'
++(fixed?'':'<button type="button" class="mbtn danger" data-del="'+escapeHtml(id)+'">Sil</button>')+'</div>';
+});
+main.innerHTML=h;
+$("pg-add").onclick=function(){
+const val=$("pg-name").value.trim();if(!val){modToast("İsim gir",true);return}
+const id=slugify(val.replace(/^#/,""));if(channelsMap[id]){modToast("Bu sayfa var",true);return}
+const topic=$("pg-topic").value.trim()||(val+" sayfası");
+db.ref("channelList/"+id).set({id:id,name:val.toLowerCase().replace(/^#/,""),topic:topic,createdAt:Date.now(),byAdmin:true});
+modLog("sayfa ekle","#"+id);modToast("Sayfa eklendi");
 };
-document.querySelectorAll(".admin-act").forEach(function(btn){btn.onclick=function(){document.querySelectorAll(".admin-act").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");adminAct=btn.dataset.act;selectedUid=null;updateAdminChrome();refreshAdminList()}});
+main.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+const id=b.dataset.del;if(!confirm("#"+id+" ve tüm mesajları silinsin mi?"))return;
+db.ref("channelList/"+id).remove();db.ref("channels/"+id).remove();db.ref("channelThemes/"+id).remove();modLog("sayfa sil","#"+id);modToast("Silindi");
+}});
+main.querySelectorAll("[data-topic]").forEach(function(b){b.onclick=function(){
+const id=b.dataset.topic;const nt=prompt("Yeni konu:",(channelsMap[id]&&channelsMap[id].topic)||"");
+if(nt!==null){db.ref("channelList/"+id+"/topic").set(nt.trim());modLog("konu değiştir","#"+id,nt.trim());modToast("Konu güncellendi")}
+}});
+}
+
+function renderTools(main){
+let h='<div class="panel"><h4>📢 Duyuru Yayınla (#'+escapeHtml(currentChannel)+')</h4><div class="row"><input type="text" id="t-ann" placeholder="Duyuru metni..." maxlength="200"><button type="button" class="mbtn" id="t-ann-btn">Yayınla</button></div></div>'
++'<div class="panel"><h4>🎨 Kanal Teması</h4><div class="row"><button type="button" class="mbtn ghost" id="t-theme">Tema Seçiciyi Aç</button><button type="button" class="mbtn ghost" id="t-theme-reset">Varsayılana Sıfırla</button></div></div>'
++'<div class="panel"><h4>🧹 Temizlik</h4><div class="row"><button type="button" class="mbtn warn" id="t-clear">Bu Kanalın Mesajlarını Sil</button></div></div>'
++'<div class="panel"><h4>♻️ Süresi Dolmuş Kayıtlar</h4><div class="row"><button type="button" class="mbtn ghost" id="t-purge">Biten Ban/Susturmaları Temizle</button></div></div>';
+main.innerHTML=h;
+$("t-ann-btn").onclick=function(){
+const v=$("t-ann").value.trim();if(!v){modToast("Metin gir",true);return}
+db.ref("channels/"+currentChannel+"/messages").push({type:"announce",time:Date.now(),nick:currentUser.nick,text:v});
+modLog("duyuru","#"+currentChannel,v);$("t-ann").value="";modToast("Duyuru yayınlandı 📢");
+};
+$("t-theme").onclick=function(){closeAdmin();openThemePicker()};
+$("t-theme-reset").onclick=function(){db.ref("channelThemes/"+currentChannel).remove();modLog("tema sıfırla","#"+currentChannel);modToast("Tema sıfırlandı")};
+$("t-clear").onclick=function(){
+if(!confirm("#"+currentChannel+" kanalındaki tüm mesajlar silinsin mi?"))return;
+db.ref("channels/"+currentChannel+"/messages").remove().then(function(){
+db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" kanalı temizledi"});
+modLog("kanal temizle","#"+currentChannel);modToast("Kanal temizlendi");
+});
+};
+$("t-purge").onclick=function(){
+let n=0;
+Object.keys(bansMap).forEach(function(k){if(bansMap[k].until&&bansMap[k].until<=Date.now()){db.ref("moderation/bans/"+k).remove();n++}});
+Object.keys(mutesMap).forEach(function(k){if(mutesMap[k].until&&mutesMap[k].until<=Date.now()){db.ref("moderation/mutes/"+k).remove();n++}});
+modToast(n+" kayıt temizlendi");
+};
+}
+
+function renderAdmins(main,users){
+const adms=Object.keys(adminsMap).map(function(k){return {uid:k,nick:adminsMap[k].nick||k}});
+let h='<div class="panel"><h4>👑 Mevcut Adminler ('+adms.length+')</h4>';
+adms.forEach(function(a){
+h+='<div class="ucard" style="cursor:default"><div class="avatar">👑</div><div style="flex:1"><div class="uname">'+escapeHtml(a.nick)+(a.uid===currentUser.uid?'<span class="badge b-you">Sen</span>':'')+'</div></div><button type="button" class="mbtn danger" data-rm="'+escapeHtml(a.uid)+'">Çıkar</button></div>';
+});
+h+='</div><div class="panel"><h4>➕ Admin Ekle</h4>';
+const cand=users.filter(function(u){return !adminsMap[u.uid]}).sort(function(a,b){return (b.online-a.online)||(a.nick||"").localeCompare(b.nick||"")}).slice(0,30);
+if(!cand.length)h+='<div class="empty">Eklenecek kullanıcı yok.</div>';
+cand.forEach(function(u){
+h+='<div class="ucard" style="cursor:default"><div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(u.online?" on":"")+'"></span></div><div style="flex:1"><div class="uname">'+escapeHtml(u.nick||"?")+'</div></div><button type="button" class="mbtn" data-add="'+escapeHtml(u.uid)+'">Admin Yap</button></div>';
+});
+h+='</div>';main.innerHTML=h;
+main.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){
+if(adms.length<=1){modToast("Son admin çıkarılamaz",true);return}
+const a=adminsMap[b.dataset.rm];db.ref("moderation/admins/"+b.dataset.rm).remove();modLog("admin al",a&&a.nick);modToast("Çıkarıldı");
+}});
+main.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){
+const u=users.filter(function(x){return x.uid===b.dataset.add})[0];if(!u)return;
+db.ref("moderation/admins/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now(),by:currentUser.nick});modLog("admin ver",u.nick);modToast("Admin eklendi");
+}});
+}
+
+function renderLogs(main){
+let h='<div class="panel"><h4>📜 Son İşlemler</h4>';
+if(!logsList.length)h+='<div class="empty">Henüz kayıt yok.</div>';
+logsList.forEach(function(l){
+h+='<div class="log"><b>'+escapeHtml(l.by)+'</b> → <b>'+escapeHtml(l.act)+'</b>'+(l.target?' · '+escapeHtml(l.target):'')+(l.detail?' <span style="color:#d9b8ee">('+escapeHtml(l.detail)+')</span>':'')+'<small>'+formatDate(l.at)+'</small></div>';
+});
+main.innerHTML=h+'</div>';
+}
+
 $("admin-pass-close").onclick=closeAdmin;$("admin-panel-close").onclick=closeAdmin;
+$("btn-mod").onclick=function(){openAdminFlow()};
 $("admin-pass-submit").onclick=function(){
 if(isRegisteredAdmin()){openAdminPanel();return}
 if(Object.keys(adminsMap).length===0){
@@ -599,7 +849,7 @@ $("admin-pass-input").onkeydown=function(e){if(e.key==="Enter")$("admin-pass-sub
 $("admin-pass-modal").onclick=function(e){if(e.target===this)closeAdmin()};
 $("admin-panel-modal").onclick=function(e){if(e.target===this)closeAdmin()};
 
-/* profile - no nick edit */
+/* ---- profil ---- */
 function openProfile(){
 if(!currentUser)return;
 $("profile-avatar").textContent=(currentUser.nick||"?").charAt(0).toUpperCase();
@@ -617,6 +867,7 @@ $("btn-profile").onclick=function(e){e.stopPropagation();openProfile()};
 $("profile-close").onclick=function(){$("profile-panel").classList.add("hidden")};
 document.addEventListener("click",function(e){const p=$("profile-panel");if(!p.classList.contains("hidden")&&!p.contains(e.target)&&e.target.id!=="btn-profile")p.classList.add("hidden")});
 
+/* ---- giriş / kayıt ---- */
 document.querySelectorAll(".tab").forEach(function(tab){tab.onclick=function(){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});tab.classList.add("active");const login=tab.dataset.tab==="login";$("login-form").classList.toggle("hidden",!login);$("register-form").classList.toggle("hidden",login)}});
 $("login-button").onclick=async function(){$("login-error").textContent="";this.disabled=true;try{const email=$("login-email").value.trim(),pass=$("login-pass").value;await auth.setPersistence($("remember-me").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);await auth.signInWithEmailAndPassword(email,pass)}catch(e){$("login-error").textContent="Giriş başarısız."}finally{this.disabled=false}};
 $("register-button").onclick=async function(){$("reg-error").textContent="";this.disabled=true;try{const nick=$("reg-nick").value.trim(),email=$("reg-email").value.trim(),pass=$("reg-pass").value;if(nick.length<3)throw new Error("Nick kısa");await auth.setPersistence($("remember-me-reg").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);const r=await auth.createUserWithEmailAndPassword(email,pass);await r.user.updateProfile({displayName:nick});await db.ref("users/"+r.user.uid).set({nick:nick,email:email,createdAt:Date.now()});$("reg-error").className="success";$("reg-error").textContent="Oluşturuldu!"}catch(e){$("reg-error").className="error";$("reg-error").textContent=e.message||"Hata"}finally{this.disabled=false}};
@@ -628,6 +879,7 @@ if(user){
 let nick=user.displayName;
 if(!nick){try{const s=await db.ref("users/"+user.uid).once("value");nick=(s.val()&&s.val().nick)||user.email.split("@")[0]}catch(e){nick="User"}}
 currentUser={uid:user.uid,email:user.email,nick:nick};
+sessionStart=Date.now();
 $("my-nick").textContent=nick;$("connection-status").textContent="Bağlı: "+nick;$("sb-info").textContent="Online";
 $("message-input").disabled=false;$("send-btn").disabled=false;
 showChat();await ensureDefaults();listenMeta();joinChannel(currentChannel);
@@ -635,7 +887,9 @@ showChat();await ensureDefaults();listenMeta();joinChannel(currentChannel);
 if(messagesRef)messagesRef.off();
 if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{presenceRef.remove()}catch(e){}}
 if(onlineRef)onlineRef.off();
-currentUser=null;closeAdmin();showAuth();
+["channelList","moderation/bans","moderation/mutes","moderation/primes","moderation/tags","moderation/admins","users","moderation/logs"].forEach(function(p){try{db.ref(p).off()}catch(e){}});
+modListening=false;
+currentUser=null;closeAdmin();$("btn-mod").classList.add("hidden");showAuth();
 }
 });
 
@@ -644,13 +898,14 @@ if(!currentUser)return;
 if(messagesRef){messagesRef.off();messagesRef=null}
 if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{presenceRef.remove()}catch(e){}}
 if(onlineRef)onlineRef.off();
-try{db.ref("channelThemes/"+currentChannel).off()}catch(e){}
 Object.keys(msgEls).forEach(function(k){delete msgEls[k];delete msgData[k]});
+const prev=currentChannel;
 currentChannel=id;
 const ch=channelsMap[id]||{},dn=ch.name||id;
 $("current-channel").textContent="#"+dn;$("channel-topic").textContent=ch.topic||"";
 $("titlebar-text").textContent="mIRC - [#"+dn+"]";$("sb-channel").textContent="#"+dn;
 renderChannelTabs();$("messages").innerHTML="";addSystem(currentUser.nick+" joined #"+dn);checkSelfBan();
+try{db.ref("channelThemes/"+prev).off()}catch(e){}
 listenTheme(id);
 messagesRef=db.ref("channels/"+id+"/messages").limitToLast(100);
 messagesRef.on("child_added",function(s){renderMessage(s.key,s.val(),false)});
@@ -662,15 +917,16 @@ presenceRef.set({nick:currentUser.nick,uid:currentUser.uid,lastSeen:Date.now(),d
 presenceRef.onDisconnect().remove();
 }else presenceRef=null;
 onlineRef=db.ref("channels/"+id+"/online");
-onlineRef.on("value",function(s){channelUsers=s.val()||{};renderUsers();refreshAdminList()});
+onlineRef.on("value",function(s){channelUsers=s.val()||{};renderUsers();modRefresh()});
 }
 
 function renderUsers(){
+if(!currentUser)return;
 const list=Object.values(channelUsers);const ul=$("user-list");ul.innerHTML="";$("user-count").textContent="("+list.length+")";
 list.sort(function(a,b){return(a.nick||"").localeCompare(b.nick||"")}).forEach(function(u){
 const li=document.createElement("li");if(u.uid===currentUser.uid)li.classList.add("me");
 let h=primesMap[u.uid]?'<span class="rainbow">'+escapeHtml(u.nick||"?")+'</span>':escapeHtml(u.nick||"?");
-if(tagsMap[u.uid]&&tagsMap[u.uid].tag)h+=' <span style="font-size:9px;background:#ddd;padding:0 3px;border-radius:2px">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+if(tagsMap[u.uid]&&tagsMap[u.uid].tag)h+=' <span style="font-size:9px;background:#ddd;color:#333;padding:0 3px;border-radius:2px">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
 if(u.device==="mobile")h+=" 📱";
 li.innerHTML=h;ul.appendChild(li);
 });
@@ -682,9 +938,9 @@ msgData[id]=msg;
 let div=msgEls[id];
 if(!div){div=document.createElement("div");div.dataset.id=id;msgEls[id]=div;$("messages").appendChild(div)}
 const own=msg.uid===(currentUser&&currentUser.uid);
-div.className="message"+(own?" own":"")+(msg.type==="system"?" system":"");
-
+div.className="message"+(own?" own":"")+(msg.type==="system"?" system":"")+(msg.type==="announce"?" announce":"");
 if(msg.type==="system"){div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';return}
+if(msg.type==="announce"){div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>📢 <span class="text">DUYURU ('+escapeHtml(msg.nick)+'): '+escapeHtml(msg.text)+'</span>';return}
 if(msg.type==="action"){div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* '+escapeHtml(msg.nick)+' '+escapeHtml(msg.text)+'</span>';return}
 
 let badges="";
@@ -695,15 +951,13 @@ if(msg.image)body+='<img class="message-img" src="'+msg.image+'" alt="foto">';
 if(msg.text)body+='<span class="text">'+escapeHtml(msg.text)+'</span>';
 if(msg.edited)body+='<span class="edited">(düzenlendi)</span>';
 let reacts='<div class="reactions">';
-if(msg.reactions){Object.keys(msg.reactions).forEach(function(emoji){const users=msg.reactions[emoji]||{};const count=Object.keys(users).length;if(!count)return;const mine=currentUser&&users[currentUser.uid];reacts+='<span class="react-chip'+(mine?" mine":"")+'" data-emoji="'+escapeHtml(emoji)+'">'+emoji+' '+count+'</span>'})}
+if(msg.reactions){Object.keys(msg.reactions).forEach(function(emoji){const users=msg.reactions[emoji]||{};const count=Object.keys(users).length;if(!count)return;const mine=currentUser&&users[currentUser.uid];reacts+='<span class="react-chip'+(mine?" mine":"")+'" data-emoji="'+escapeHtml(emoji)+'">'+escapeHtml(emoji)+' '+count+'</span>'})}
 reacts+='</div>';
 div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>'+badges+nickHtml(msg.nick,msg.uid)+' '+body+reacts;
 
 const img=div.querySelector(".message-img");
 if(img)img.onclick=function(e){e.stopPropagation();$("lightbox-img").src=img.src;$("lightbox").classList.remove("hidden")};
 div.querySelectorAll(".react-chip").forEach(function(chip){chip.onclick=function(e){e.stopPropagation();toggleReaction(id,msgData[id],chip.dataset.emoji)}});
-
-/* PC: right click | Mobile: double tap */
 div.oncontextmenu=function(e){e.preventDefault();showCtx(id,e.clientX,e.clientY)};
 let lastTap=0;
 div.ontouchend=function(e){
@@ -711,7 +965,6 @@ const now=Date.now();
 if(now-lastTap<300){e.preventDefault();const t=e.changedTouches[0];showCtx(id,t.clientX,t.clientY)}
 lastTap=now;
 };
-
 if(!update)$("messages").scrollTop=$("messages").scrollHeight;
 }
 
@@ -728,24 +981,21 @@ const text=$("message-input").value.trim();
 if(!text||!currentUser)return;
 const low=text.toLowerCase();
 
-if(low==="admin"||low==="/admin"||low==="admin mod123"||low==="/admin mod123"){
-db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:text,time:Date.now(),type:"message"});
-$("message-input").value="";openAdminFlow();return;
-}
-if(isBanned(currentUser.uid,currentUser.nick)){addSystem("Banlısın.");$("message-input").value="";return}
+/* admin komutu artık kanala mesaj olarak GİTMEZ */
+if(low==="admin"||low==="/admin"){$("message-input").value="";openAdminFlow();return}
+if(blockedCheck()){$("message-input").value="";return}
 
 if(text.startsWith("/")){
 const p=text.slice(1).trim().split(/\s+/),cmd=p[0].toLowerCase(),arg=p.slice(1).join(" ").trim().toLowerCase();
-if(cmd==="temalar"||cmd==="themes"){openThemePicker()}
+if(cmd==="temalar"||cmd==="themes")openThemePicker();
 else if(cmd==="tema"||cmd==="theme"){
-if(!arg){openThemePicker();addSystem("Kullanım: /tema love  |  /temalar")}
+if(!arg){openThemePicker()}
 else if(THEMES[arg])setChannelTheme(arg);
 else addSystem("Bilinmeyen tema. /temalar ile bak.");
 }
 else if(cmd==="me"&&arg)db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:p.slice(1).join(" "),time:Date.now(),type:"action"});
 else if(cmd==="join"&&arg){const id=slugify(arg.replace(/^#/,""));if(channelsMap[id])joinChannel(id)}
 else if(cmd==="clear")$("messages").innerHTML="";
-else if(cmd==="admin")openAdminFlow();
 else if(cmd==="help")addSystem("/tema /temalar /me /join /clear /admin");
 else addSystem("Bilinmeyen: "+cmd+" — /help");
 }else{
