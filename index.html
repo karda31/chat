@@ -40,48 +40,55 @@ button{cursor:pointer;font-family:inherit}
 .chantab{padding:4px 12px 3px;background:#c0c0c0;font-size:11px;border:1px solid;border-color:#fff #808080 #c0c0c0 #fff;border-bottom:none;cursor:pointer;border-radius:3px 3px 0 0;white-space:nowrap}
 .chantab.active{background:#fff;font-weight:bold;border-color:#fff #808080 #fff #fff;margin-bottom:-1px;padding-bottom:4px}
 .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 195px;min-height:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;margin:2px 3px 0}
-.chat-area{--m-bg:#fff;--m-fg:#000;--m-sys:#808080;--m-time:#808080;--m-bar:#ece9d8;--m-barfg:#000080;--m-bubble:rgba(127,127,127,.12);display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative;background:var(--m-bg);transition:background .4s;overflow:hidden}
-.hearts-overlay{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;background:
-radial-gradient(circle at 18% 22%,rgba(216,110,255,.26),transparent 18%),
-radial-gradient(circle at 78% 18%,rgba(168,85,247,.22),transparent 20%),
-radial-gradient(circle at 35% 65%,rgba(192,132,252,.22),transparent 22%),
-radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
-.chat-area.has-hearts .hearts-overlay{opacity:1;animation:heartFloat 9s ease-in-out infinite}
-@keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
+
+/* Dinamik Tema Katmanları */
+.chat-area{--m-bg:#ffffff;--m-bg-img:none;--m-fg:#000000;--m-sys:#808080;--m-time:#808080;--m-bar:#ece9d8;--m-barfg:#000080;display:flex;flex-direction:column;min-width:0;border-right:1px solid #808080;min-height:0;position:relative;background:var(--m-bg);transition:background .35s,color .35s;overflow:hidden}
+.theme-bg-layer{position:absolute;inset:0;pointer-events:none;z-index:0;background-color:var(--m-bg);background-image:var(--m-bg-img);background-size:cover;background-position:center;background-repeat:no-repeat;transition:all .4s ease}
+.theme-bg-layer.anim-pan{background-size:135% 135%;animation:bgPan 18s ease-in-out infinite alternate}
+@keyframes bgPan{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.theme-bg-layer.anim-pulse{animation:bgPulse 4.5s ease-in-out infinite}
+@keyframes bgPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.12)}}
+.theme-bg-layer.anim-wave{background-size:200% 200%;animation:bgWave 10s linear infinite}
+@keyframes bgWave{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.hearts-overlay{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;background:
+radial-gradient(circle at 18% 22%,rgba(216,110,255,.32),transparent 18%),
+radial-gradient(circle at 78% 18%,rgba(168,85,247,.28),transparent 20%),
+radial-gradient(circle at 35% 65%,rgba(192,132,252,.26),transparent 22%),
+radial-gradient(circle at 82% 72%,rgba(236,72,153,.24),transparent 20%)}
+.chat-area.anim-hearts .hearts-overlay{opacity:1;animation:heartFloat 8s ease-in-out infinite}
+@keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+
 .channel-bar{height:22px;background:var(--m-bar);border-bottom:1px solid #808080;display:flex;align-items:center;padding:0 8px;gap:8px;font-size:11px;flex-shrink:0;transition:background .4s;position:relative;z-index:2}
 .chan-name{font-weight:bold;color:var(--m-barfg)}
 .topic{color:var(--m-fg);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .messages{flex:1;overflow-y:auto;padding:8px 10px;font-family:"Courier New",monospace;font-size:13px;line-height:1.5;background:transparent;color:var(--m-fg);-webkit-overflow-scrolling:touch;transition:color .4s;position:relative;z-index:2}
-.chat-area.theme-anim{background-size:300% 300%;animation:themeflow 14s ease infinite}
-@keyframes themeflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .message{margin-bottom:6px;word-break:break-word;padding:5px 8px;border-radius:10px;position:relative;user-select:text;transition:background .15s}
-.message:hover{background:rgba(127,127,127,.07)}
+.message:hover{background:rgba(127,127,127,.12)}
 .message .time{color:var(--m-time);margin-right:4px;font-size:11px}
 .message .nick{font-weight:bold;margin-right:4px}
 .message.system .text{color:var(--m-sys)}
-.message.announce{background:rgba(255,0,204,.12);border-left:3px solid #ff00cc;font-weight:bold}
+.message.announce{background:rgba(255,0,204,.16);border-left:3px solid #ff00cc;font-weight:bold}
 .message .tag{font-size:10px;padding:0 4px;background:#e8e0c0;color:#333;border-radius:2px;margin-right:3px;font-family:Tahoma,sans-serif}
 .message .prime{color:#f5a300;margin-right:3px}
 .message .edited{color:var(--m-sys);font-size:10px;font-style:italic;margin-left:4px}
 .message-img{max-width:min(280px,90%);max-height:220px;border-radius:10px;margin-top:4px;display:block;cursor:pointer;border:1px solid rgba(127,127,127,.3)}
-.reply-quote{font-size:11px;opacity:.78;border-left:2px solid #a855f7;padding:2px 6px;margin:2px 0 3px;border-radius:3px;background:rgba(127,127,127,.1);font-family:Tahoma,sans-serif}
+.reply-quote{font-size:11px;opacity:.82;border-left:2px solid #a855f7;padding:2px 6px;margin:2px 0 3px;border-radius:3px;background:rgba(127,127,127,.14);font-family:Tahoma,sans-serif}
 .reply-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;background:#ece9d8;border-top:1px solid #808080;font-size:11px;color:#111;z-index:3}
 .reply-preview-bar button{background:none;border:none;font-weight:bold;font-size:13px;padding:0 4px}
 
-/* Instagram tarzı arama baloncukları (image_e41188.png benzeri) */
 .call-event-bubble{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:18px;background:rgba(235,235,238,.92);color:#111;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:3px 0;cursor:pointer;border:1px solid rgba(0,0,0,.06)}
-.call-event-bubble.dark-mode{background:rgba(48,48,54,.92);color:#f3f4f6;border-color:rgba(255,255,255,.1)}
+.call-event-bubble.dark-mode{background:rgba(36,36,44,.92);color:#f3f4f6;border-color:rgba(255,255,255,.12)}
 .call-event-ico{width:34px;height:34px;border-radius:50%;background:#6b6d72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .call-event-meta{display:flex;flex-direction:column;line-height:1.25}
 .call-event-title{font-weight:700;font-size:13px}
-.call-event-sub{font-size:11px;opacity:.68;margin-top:1px}
+.call-event-sub{font-size:11px;opacity:.7;margin-top:1px}
 
-/* Sesli mesaj balonu */
-.voice-card{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:7px 10px;border-radius:16px;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.35);max-width:270px;font-family:Tahoma,sans-serif}
+.voice-card{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:7px 10px;border-radius:16px;background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.4);max-width:270px;font-family:Tahoma,sans-serif}
 .voice-btn{width:30px;height:30px;border-radius:50%;border:none;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:12px;flex-shrink:0}
 .voice-wave{flex:1;height:6px;border-radius:4px;background:rgba(127,127,127,.28);overflow:hidden;min-width:90px}
 .voice-wave i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .2s linear}
-.voice-dur{font-size:10px;opacity:.8;white-space:nowrap}
+.voice-dur{font-size:10px;opacity:.85;white-space:nowrap}
 
 .ctx-menu{position:fixed;z-index:150;background:#fff;border:1px solid #888;border-radius:8px;box-shadow:0 6px 20px #0004;min-width:165px;overflow:hidden;font-family:Tahoma,sans-serif;font-size:13px}
 .ctx-menu button{display:block;width:100%;text-align:left;padding:10px 14px;border:none;background:#fff;color:#000}
@@ -104,7 +111,6 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .emoji-panel{position:absolute;bottom:100%;left:0;right:0;max-height:160px;overflow-y:auto;background:#fff;border:1px solid #808080;padding:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;z-index:50}
 .emoji-panel button{border:none;background:transparent;font-size:20px;padding:4px;border-radius:4px}
 
-/* Sağ panel: Tüm kayıtlı üyeler ve durum sınıfları */
 .nicks{background:#fff;overflow-y:auto;display:flex;flex-direction:column}
 .nicks-title{padding:5px 7px;background:#ece9d8;border-bottom:1px solid #808080;font-weight:bold;font-size:11px;display:flex;justify-content:space-between;align-items:center}
 .roster-group-hdr{padding:4px 7px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;border-top:1px solid #e5e7eb;font-size:10px;font-weight:bold;color:#374151;letter-spacing:.3px;display:flex;justify-content:space-between}
@@ -133,11 +139,11 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .pb-prime{background:#fbbf24;color:#422006}.pb-tag{background:#6366f1;color:#fff}.pb-online{background:#22c55e;color:#052e16}.pb-dnd{background:#ef4444;color:#fff}.pb-offline{background:#6b7280;color:#fff}.pb-admin{background:#7c3aed;color:#fff}
 .profile-actions button{width:100%;padding:8px;background:#d4d0c8;font-size:11px;font-weight:bold;border:2px solid;border-color:#fff #808080 #808080 #fff}
 
-/* ===== MODERATÖR PANELİ ===== */
+/* ===== MODERATÖR PANELİ & TEMA EDİTÖRÜ ===== */
 .modal-overlay{position:fixed;inset:0;background:rgba(5,0,12,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(8px);animation:fadein .2s}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes popin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.mod{width:100%;max-width:880px;height:min(640px,92vh);display:flex;flex-direction:column;overflow:hidden;
+.mod{width:100%;max-width:920px;height:min(660px,92vh);display:flex;flex-direction:column;overflow:hidden;
  background:radial-gradient(900px 400px at 100% -10%,rgba(255,0,204,.14),transparent 60%),linear-gradient(165deg,#170025,#09000f);
  border-radius:18px;border:1px solid rgba(255,0,204,.4);box-shadow:0 0 50px rgba(255,0,204,.25),0 20px 60px #000a;
  font-family:'Segoe UI',system-ui,sans-serif;color:#f0e6ff;animation:popin .28s cubic-bezier(.2,.9,.3,1.2)}
@@ -152,7 +158,7 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .stat span{font-size:11px;color:#b89cc9}
 .stat.s1 b{color:#4ade80}.stat.s2 b{color:#ff6b8f}.stat.s3 b{color:#fbbf24}.stat.s4 b{color:#a78bfa}
 .mod-body{flex:1;display:flex;min-height:0}
-.mod-nav{width:185px;padding:12px;border-right:1px solid rgba(255,0,204,.18);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.mod-nav{width:195px;padding:12px;border-right:1px solid rgba(255,0,204,.18);display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 .mod-nav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:#d9c7ee;font-size:13px;font-weight:600;text-align:left;transition:.2s}
 .mod-nav button:hover{background:rgba(255,0,204,.1)}
 .mod-nav button.active{background:linear-gradient(90deg,rgba(255,0,204,.35),rgba(124,58,237,.25));border-color:rgba(255,0,204,.5);color:#fff;box-shadow:0 0 16px rgba(255,0,204,.25)}
@@ -163,7 +169,8 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .mod-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#00e676;color:#00311a;font-weight:700;font-size:13px;padding:10px 18px;border-radius:12px;box-shadow:0 6px 20px #0008;z-index:5;animation:popin .25s}
 .mod-toast.err{background:#ff3d71;color:#fff}
 .mod-toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.mod input[type=text],.mod select,.mod textarea{padding:11px 13px;border-radius:12px;border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;font-size:13px;outline:none;font-family:inherit;min-width:0}
+.mod input[type=text],.mod input[type=color],.mod select,.mod textarea{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;font-size:13px;outline:none;font-family:inherit;min-width:0}
+.mod input[type=color]{padding:4px 6px;height:40px;width:54px;cursor:pointer}
 .mod input:focus,.mod select:focus,.mod textarea:focus{border-color:#ff00cc;box-shadow:0 0 0 2px rgba(255,0,204,.25)}
 .mod-toolbar input{flex:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -199,29 +206,19 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .empty{text-align:center;color:#b89cc9;padding:30px 10px;font-size:13px}
 .log{font-size:12px;padding:9px 11px;border-left:3px solid #ff00cc;background:rgba(255,255,255,.04);border-radius:8px;margin-bottom:6px;line-height:1.45}
 .log small{color:#b89cc9;display:block}
-.pass-wrap{max-width:360px;padding:20px;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:16px;color:#f0e6ff;width:100%;animation:popin .25s}
+.pass-wrap{max-width:380px;padding:20px;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:16px;color:#f0e6ff;width:100%;animation:popin .25s}
 .pass-wrap h2{color:#ff66e0;font-size:16px;margin-bottom:10px}
 .pass-wrap input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,0,204,.35);background:#0a0014;color:#f0e6ff;margin:8px 0;outline:none}
 .pass-wrap .mbtn{width:100%}
 .pass-err{color:#ff6b8f;font-size:12px;min-height:16px}
 
-/* ===== TEMA SEÇİCİ ===== */
-.theme-modal{width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#170025,#09000f);border:1px solid rgba(255,0,204,.4);border-radius:18px;box-shadow:0 0 50px rgba(255,0,204,.25);color:#f0e6ff;font-family:'Segoe UI',system-ui,sans-serif;animation:popin .28s;overflow:hidden}
-.theme-head{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,0,204,.22)}
-.theme-head h3{font-size:17px;background:linear-gradient(90deg,#ff66e0,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.theme-head .sub{font-size:11px;color:#b89cc9;margin-left:10px}
-.theme-grid{padding:16px 18px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tcard{border-radius:14px;border:2px solid rgba(255,255,255,.08);overflow:hidden;cursor:pointer;transition:.2s;background:#0a0014;position:relative}
-.tcard:hover{transform:translateY(-3px);border-color:#a78bfa}
-.tcard.sel{border-color:#ff00cc;box-shadow:0 0 18px rgba(255,0,204,.5)}
-.tcard.cur::after{content:"✓ Aktif";position:absolute;top:6px;right:6px;background:#00e676;color:#00311a;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px}
-.tprev{height:84px;padding:8px 10px;font-family:"Courier New",monospace;font-size:10.5px;line-height:1.5;overflow:hidden}
-.tname{padding:8px 10px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:4px;align-items:center}
-.tname small{color:#b89cc9;font-weight:500}
-.theme-foot{padding:12px 18px;border-top:1px solid rgba(255,0,204,.22);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.theme-foot .info{flex:1;font-size:12px;color:#b89cc9;min-width:140px}
+.custom-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.ct-card{border:1px solid rgba(255,0,204,.3);border-radius:12px;overflow:hidden;background:#090012}
+.ct-prev{height:76px;background-size:cover;background-position:center;padding:8px;font-family:"Courier New",monospace;font-size:11px;position:relative}
+.ct-foot{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.ct-title{font-weight:700;font-size:13px;color:#fff}
+.ct-actions{display:flex;gap:6px;flex-wrap:wrap}
 
-.theme-group{grid-column:1/-1;font-size:12px;font-weight:800;color:#ff9be8;letter-spacing:.6px;margin-top:6px;padding-bottom:4px;border-bottom:1px solid rgba(255,0,204,.2)}
 .toolbar{overflow-x:auto}
 .toolbar button,.toolbar select{white-space:nowrap;flex-shrink:0}
 #user-list li{cursor:pointer}
@@ -259,7 +256,7 @@ radial-gradient(circle at 82% 72%,rgba(236,72,153,.20),transparent 20%)}
 .mp-row .music-card,.mp-row .music-embed{flex:1;max-width:none;color:#f0e6ff}
 .mp-row .mbtn{flex-shrink:0}
 
-/* ===== INSTAGRAM TARZI BİLDİRİM YIĞINI ===== */
+/* ===== BİLDİRİM YIĞINI ===== */
 #toast-stack{position:fixed;top:12px;right:12px;z-index:400;display:flex;flex-direction:column;gap:6px;width:min(320px,calc(100vw - 24px));max-height:76vh;overflow-y:auto;pointer-events:none;padding:2px}
 #toast-stack::-webkit-scrollbar{width:4px}
 #toast-stack::-webkit-scrollbar-thumb{background:rgba(255,0,204,.4);border-radius:4px}
@@ -376,7 +373,6 @@ body.is-mobile .channel-bar .topic{display:none}
   <option value="dnd">⛔ Rahatsız Etme</option>
   <option value="offline">⚫ Çevrimdışı</option>
 </select>
-<button type="button" id="btn-theme">🎨 Tema</button>
 <button type="button" id="btn-dm">✉️ Mesajlar<span id="dm-badge" class="dm-badge hidden">0</span></button>
 <button type="button" id="btn-call-hub">📞 Arama</button>
 <button type="button" id="btn-people" class="hidden">👥 Kişiler</button>
@@ -386,6 +382,7 @@ body.is-mobile .channel-bar .topic{display:none}
 <div class="chantabs" id="channel-tabs"></div>
 <div class="main">
 <main class="chat-area" id="chat-area">
+<div class="theme-bg-layer" id="theme-bg-layer"></div>
 <div class="hearts-overlay" id="hearts-overlay"></div>
 <div class="channel-bar">
 <span class="chan-name" id="current-channel">#türkiye</span>
@@ -462,6 +459,7 @@ body.is-mobile .channel-bar .topic{display:none}
 <div class="mod-body">
 <nav class="mod-nav" id="mod-nav">
 <button type="button" data-tab="users" class="active"><span class="ni">👥</span>Kullanıcılar</button>
+<button type="button" data-tab="theme_editor"><span class="ni">🎨</span>Tema Editörü</button>
 <button type="button" data-tab="pages"><span class="ni">📄</span>Sayfalar</button>
 <button type="button" data-tab="tools"><span class="ni">🧰</span>Araçlar</button>
 <button type="button" data-tab="admins"><span class="ni">👑</span>Adminler</button>
@@ -469,21 +467,6 @@ body.is-mobile .channel-bar .topic{display:none}
 <button type="button" id="mod-quick-clear" class="nav-clear-btn"><span class="ni">🧹</span>Sohbeti Temizle</button>
 </nav>
 <div class="mod-main" id="mod-main"></div>
-</div>
-</div>
-</div>
-
-<!-- Tema seçici -->
-<div id="theme-picker" class="modal-overlay hidden">
-<div class="theme-modal">
-<div class="theme-head"><h3>🎨 Temalar</h3><span class="sub">Önizle, sonra uygula</span>
-<button type="button" class="mod-x" id="theme-x" style="margin-left:auto">×</button></div>
-<div class="theme-grid" id="theme-list"></div>
-<div class="theme-foot">
-<div class="info" id="theme-info">Bir tema seç</div>
-<button type="button" class="mbtn ghost" id="theme-local">👤 Sadece Ben</button>
-<button type="button" class="mbtn" id="theme-all">🌍 Herkese Uygula</button>
-<button type="button" class="mbtn ghost" id="theme-reset">↩ Kanal Temasına Dön</button>
 </div>
 </div>
 </div>
@@ -570,63 +553,9 @@ const EMOJIS="😀😁😂🤣😃😄😅😆😉😊😋😎😍😘🥰🤔�
 const LIGHT_NICKS=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
 const DARK_NICKS=["#7dd3fc","#86efac","#fca5a5","#fde047","#f0abfc","#5eead4","#a5b4fc","#fdba74"];
 
-/* ---- TEMALAR (Instagram kalpli mor temalar dahil) ---- */
-const THEMES={
-default:{name:"Klasik",e:"🪟",bg:"#ffffff",fg:"#000000",sys:"#808080",time:"#808080",bar:"#ece9d8",barfg:"#000080"},
-love:{name:"Love",e:"💖",bg:"linear-gradient(160deg,#ffe4ec,#ffc0d4)",fg:"#4a1028",sys:"#a04466",time:"#b8607f",bar:"#ffd1e0",barfg:"#b00050"},
-sakura:{name:"Sakura",e:"🌸",bg:"linear-gradient(160deg,#fff1f5,#fbcfe8 60%,#f9a8d4)",fg:"#500724",sys:"#9d174d",time:"#be185d",bar:"#fbcfe8",barfg:"#9d174d"},
-ocean:{name:"Okyanus",e:"🌊",bg:"linear-gradient(160deg,#e0f2fe,#7dd3fc)",fg:"#0c4a6e",sys:"#0369a1",time:"#0284c7",bar:"#bae6fd",barfg:"#075985"},
-forest:{name:"Orman",e:"🌲",bg:"linear-gradient(160deg,#dcfce7,#86efac)",fg:"#14532d",sys:"#166534",time:"#15803d",bar:"#bbf7d0",barfg:"#14532d"},
-mint:{name:"Nane",e:"🍃",bg:"linear-gradient(160deg,#ecfdf5,#a7f3d0)",fg:"#064e3b",sys:"#047857",time:"#059669",bar:"#a7f3d0",barfg:"#065f46"},
-sunset:{name:"Gün Batımı",e:"🌇",bg:"linear-gradient(160deg,#ffedd5,#fdba74 60%,#fb7185)",fg:"#7c2d12",sys:"#9a3412",time:"#c2410c",bar:"#fed7aa",barfg:"#9a3412"},
-lavender:{name:"Lavanta",e:"💜",bg:"linear-gradient(160deg,#f3e8ff,#d8b4fe)",fg:"#4c1d95",sys:"#6d28d9",time:"#7c3aed",bar:"#e9d5ff",barfg:"#5b21b6"},
-cream:{name:"Krem",e:"🍦",bg:"#fff7ed",fg:"#431407",sys:"#9a6a4f",time:"#b08968",bar:"#fde6c8",barfg:"#7c2d12"},
-sky:{name:"Gökyüzü",e:"☁️",bg:"linear-gradient(180deg,#dbeafe,#eff6ff)",fg:"#1e3a8a",sys:"#3b82f6",time:"#60a5fa",bar:"#bfdbfe",barfg:"#1d4ed8"},
-coffee:{name:"Kahve",e:"☕",bg:"linear-gradient(160deg,#f5e6d3,#d6b48a)",fg:"#3b2314",sys:"#7a5230",time:"#8d6538",bar:"#e3c9a5",barfg:"#5a3a1e"},
-night:{name:"Gece",e:"🌙",dark:1,bg:"#0f172a",fg:"#e2e8f0",sys:"#94a3b8",time:"#64748b",bar:"#1e293b",barfg:"#93c5fd"},
-dracula:{name:"Drakula",e:"🧛",dark:1,bg:"#282a36",fg:"#f8f8f2",sys:"#6272a4",time:"#6272a4",bar:"#44475a",barfg:"#bd93f9"},
-nord:{name:"Nord",e:"❄️",dark:1,bg:"#2e3440",fg:"#eceff4",sys:"#81a1c1",time:"#7b88a1",bar:"#3b4252",barfg:"#88c0d0"},
-matrix:{name:"Matrix",e:"🟩",dark:1,bg:"#000000",fg:"#22c55e",sys:"#15803d",time:"#166534",bar:"#052e16",barfg:"#4ade80",nicks:["#22c55e","#4ade80","#86efac","#16a34a"]},
-retro:{name:"Retro Amber",e:"📟",dark:1,bg:"#120a00",fg:"#ffb000",sys:"#b37700",time:"#8a5c00",bar:"#2a1700",barfg:"#ffcc33",nicks:["#ffb000","#ffd25e","#ff9100","#ffc247"]},
-cyber:{name:"Siberpunk",e:"🤖",dark:1,anim:1,bg:"linear-gradient(135deg,#0b0014,#1a0033,#00132e,#1a0033)",fg:"#f0e6ff",sys:"#b388ff",time:"#8b5cf6",bar:"#1a0033",barfg:"#ff2bd6",nicks:["#ff2bd6","#00f0ff","#fcee09","#7cff6b","#ff7b00","#b388ff"]},
-aurora:{name:"Aurora",e:"🌌",dark:1,anim:1,bg:"linear-gradient(135deg,#021b2b,#064e3b,#1e1b4b,#0f766e)",fg:"#e6fffa",sys:"#5eead4",time:"#2dd4bf",bar:"#06303f",barfg:"#5eead4"},
-galaxy:{name:"Galaksi",e:"🪐",dark:1,anim:1,bg:"linear-gradient(135deg,#0a0020,#2b0a5c,#0b1d4d,#3b0a5c)",fg:"#ece6ff",sys:"#a78bfa",time:"#8b5cf6",bar:"#1a0838",barfg:"#c4b5fd"},
-gold:{name:"Gece Altını",e:"👑",dark:1,bg:"linear-gradient(160deg,#0c0a09,#1c1917)",fg:"#fde68a",sys:"#a8863a",time:"#8a6d2b",bar:"#292524",barfg:"#fbbf24",nicks:["#fbbf24","#fde68a","#f59e0b","#fcd34d","#fb923c"]},
-/* --- Instagram temaları --- */
-ig_purple_hearts:{name:"Mor Kalpler",e:"💜",g:"ig",dark:1,hearts:1,bg:"linear-gradient(180deg,#5b085b 0%,#360442 48%,#190226 100%)",fg:"#fdf4ff",sys:"#e8b4f8",time:"#d896ee",bar:"#3b0747",barfg:"#f5d0fe",nicks:["#f0abfc","#e879f9","#c084fc","#f472b6","#ddd6fe","#fbcfe8"]},
-ig_brand:{name:"Instagram",e:"📸",g:"ig",dark:1,anim:1,bg:"linear-gradient(135deg,#515bd4,#8134af,#dd2a7b,#feda77,#f58529)",fg:"#ffffff",sys:"#ffe9f3",time:"#ffd0e6",bar:"#8134af",barfg:"#ffffff"},
-ig_light:{name:"Açık Mod",e:"☀️",g:"ig",bg:"#ffffff",fg:"#262626",sys:"#8e8e8e",time:"#a8a8a8",bar:"#fafafa",barfg:"#0095f6"},
-ig_dark:{name:"Koyu Mod",e:"🌑",g:"ig",dark:1,bg:"#000000",fg:"#fafafa",sys:"#a8a8a8",time:"#737373",bar:"#121212",barfg:"#0095f6"},
-ig_love:{name:"Love",e:"❤️",g:"ig",dark:1,hearts:1,bg:"linear-gradient(160deg,#4a0520,#b0124f 55%,#ff5c8a)",fg:"#fff0f5",sys:"#ffc2d6",time:"#ff9ec0",bar:"#6d0a31",barfg:"#ffd0e0"},
-ig_lollipop:{name:"Lolipop",e:"🍭",g:"ig",bg:"linear-gradient(160deg,#ffd1f0,#d0bbff 50%,#a5f3fc)",fg:"#4a1d6b",sys:"#7c3aad",time:"#9a63c9",bar:"#f3c8ff",barfg:"#7c1fa8"},
-ig_tiedye:{name:"Tie-Dye",e:"🌀",g:"ig",anim:1,bg:"linear-gradient(135deg,#ff9a9e,#fad0c4,#a1c4fd,#c2ffd8,#fbc2eb)",fg:"#3b1d4a",sys:"#6b3a7d",time:"#8a5a9a",bar:"#f5d0ff",barfg:"#7e22ce"},
-ig_celebration:{name:"Kutlama",e:"🎉",g:"ig",bg:"linear-gradient(160deg,#fff3b0,#ffc2e2 55%,#b9e6ff)",fg:"#5a2a00",sys:"#a0522d",time:"#b8733f",bar:"#ffe69a",barfg:"#c2410c"},
-ig_sunset:{name:"Gün Batımı",e:"🌅",g:"ig",dark:1,bg:"linear-gradient(180deg,#3a0ca3,#c2185b 45%,#ff8a00)",fg:"#fff5e6",sys:"#ffd6a5",time:"#ffb86b",bar:"#5b1a8a",barfg:"#ffd29a"},
-ig_citrus:{name:"Narenciye",e:"🍋",g:"ig",bg:"linear-gradient(160deg,#fff9c4,#fdd835 55%,#9ccc65)",fg:"#33400a",sys:"#5c7a14",time:"#6f8f1f",bar:"#f6e77a",barfg:"#3f6212"},
-ig_mango:{name:"Mango",e:"🥭",g:"ig",bg:"linear-gradient(160deg,#fff0b3,#ffb347 60%,#ff7e5f)",fg:"#5a2000",sys:"#9a3d12",time:"#b4531f",bar:"#ffd88a",barfg:"#c2410c"},
-ig_peach:{name:"Şeftali",e:"🍑",g:"ig",bg:"linear-gradient(160deg,#ffe5d9,#ffb4a2)",fg:"#5c2a1e",sys:"#a0523c",time:"#b8694f",bar:"#ffd0c0",barfg:"#b4432a"},
-ig_berry:{name:"Yaban Mersini",e:"🫐",g:"ig",dark:1,bg:"linear-gradient(160deg,#2a0a3d,#6a1b6f 55%,#a4133c)",fg:"#ffe5ec",sys:"#e0a8c4",time:"#c88aae",bar:"#3d0f55",barfg:"#ffb3d1"},
-ig_halloween:{name:"Cadılar Bayramı",e:"🎃",g:"ig",dark:1,bg:"linear-gradient(160deg,#120016,#3b0a45 60%,#ff6a00)",fg:"#ffd9a8",sys:"#ffa94d",time:"#e08a2e",bar:"#2a0634",barfg:"#ff9a3c"},
-ig_pride:{name:"Onur",e:"🏳️‍🌈",g:"ig",anim:1,bg:"linear-gradient(135deg,#ffb3b3,#ffd9a0,#fff3a0,#b8f0b8,#a8d0ff,#d3b3ff)",fg:"#2d2d2d",sys:"#5a5a5a",time:"#6f6f6f",bar:"#ffe6a8",barfg:"#7c3aed"},
-ig_autumn:{name:"Sonbahar",e:"🍂",g:"ig",bg:"linear-gradient(160deg,#fff1e0,#e6a15a 55%,#a4532a)",fg:"#3d1d0a",sys:"#7a3d14",time:"#8f5226",bar:"#f3c58f",barfg:"#7c2d12"},
-ig_ocean:{name:"Okyanus",e:"🐬",g:"ig",dark:1,bg:"linear-gradient(180deg,#0a4d80,#0e86c8 55%,#7fd6ff)",fg:"#eaf8ff",sys:"#bfe8ff",time:"#9ad6f5",bar:"#0a3d66",barfg:"#bfe8ff"},
-ig_cosmos:{name:"Astroloji",e:"🔮",g:"ig",dark:1,anim:1,hearts:1,bg:"linear-gradient(135deg,#0b0624,#2a1458,#6b3fa0,#1a0b3d)",fg:"#efe6ff",sys:"#c4b5fd",time:"#a78bfa",bar:"#1a0838",barfg:"#e9d5ff"},
-ig_candyhearts:{name:"Şeker Kalpler",e:"💗",g:"ig",hearts:1,bg:"linear-gradient(160deg,#fff0f6,#ffc2e0 50%,#ffe0ec)",fg:"#6b1240",sys:"#b4457f",time:"#c9649a",bar:"#ffd0e8",barfg:"#be185d"},
-ig_sweethearts:{name:"Tatlı Kalpler",e:"💝",g:"ig",hearts:1,bg:"linear-gradient(160deg,#ffdde8,#ff9ebd 60%,#ffd1dc)",fg:"#5a0f2a",sys:"#a83a60",time:"#c05a7c",bar:"#ffc0d4",barfg:"#be123c"},
-ig_rose:{name:"Gül",e:"🌹",g:"ig",bg:"linear-gradient(160deg,#ffe1e7,#f06a89)",fg:"#4a0d1f",sys:"#8f2547",time:"#a8405f",bar:"#ffc2cf",barfg:"#9f1239"},
-ig_tropical:{name:"Tropikal",e:"🌴",g:"ig",bg:"linear-gradient(160deg,#c8ffd4,#00c9a7 50%,#ffe66d)",fg:"#04403a",sys:"#0b6b60",time:"#12806f",bar:"#9ff0d8",barfg:"#047857"},
-ig_cotton:{name:"Pamuk Şeker",e:"🍬",g:"ig",bg:"linear-gradient(160deg,#ffd6f6,#c6d8ff)",fg:"#4b3b6b",sys:"#7a66a8",time:"#8f7cc0",bar:"#e6d0ff",barfg:"#6d28d9"},
-ig_sapphire:{name:"Safir",e:"💎",g:"ig",dark:1,bg:"linear-gradient(160deg,#050b3a,#0b2a8a 55%,#2563eb)",fg:"#e6eeff",sys:"#a9c1ff",time:"#8aa8f5",bar:"#0a1a63",barfg:"#bcd0ff"}
-};
-[["c_blue","Mavi","🔵","#3797f0","#d6e9ff"],["c_purple","Mor","🟣","#8a3ffc","#e6d9ff"],["c_pink","Pembe","🩷","#ff4f9a","#ffd9ea"],["c_orange","Turuncu","🟠","#ff8a00","#ffe6c2"],["c_red","Kırmızı","🔴","#ed4956","#ffd9dc"],["c_green","Yeşil","🟢","#2fbf71","#d3f5e1"],["c_teal","Turkuaz","🩵","#00a896","#cdf5ee"],["c_yellow","Sarı","🟡","#e0a800","#fff1bf"]].forEach(function(c){
-THEMES[c[0]]={name:c[1],e:c[2],g:"col",bg:"linear-gradient(160deg,#ffffff,"+c[4]+")",fg:"#1f1f1f",sys:"#6b6b6b",time:"#8a8a8a",bar:c[4],barfg:c[3]};
-});
-[["c_g_sunrise","Gün Doğumu","🌄","linear-gradient(160deg,#ffecd2,#fcb69f)","#c2410c"],["c_g_ice","Buz","🧊","linear-gradient(160deg,#e0f7ff,#a1c4fd)","#1d4ed8"],["c_g_grape","Üzüm","🍇","linear-gradient(160deg,#e0c3fc,#8ec5fc)","#6d28d9"],["c_g_bubble","Balonlu Sakız","🫧","linear-gradient(160deg,#fbc2eb,#a6c1ee)","#9d174d"],["c_g_lime","Misket","🥝","linear-gradient(160deg,#f6f9a0,#a8e6a3)","#166534"]].forEach(function(c){
-THEMES[c[0]]={name:c[1],e:c[2],g:"col",bg:c[3],fg:"#1f1f1f",sys:"#5f5f5f",time:"#7a7a7a",bar:"rgba(255,255,255,.55)",barfg:c[4]};
-});
-[["c_g_midnight","Gece Yarısı","🌃","linear-gradient(160deg,#141e30,#243b55)","#eef2f7","#9fb3c8","#7dd3fc"],["c_g_ember","Kor","🔥","linear-gradient(160deg,#2b0a0a,#7a1f1f 60%,#ff6a3d)","#fff1ea","#ffc2a8","#ffb38a"]].forEach(function(c){
-THEMES[c[0]]={name:c[1],e:c[2],g:"col",dark:1,bg:c[3],fg:c[4],sys:c[5],time:c[5],bar:"rgba(0,0,0,.35)",barfg:c[6]};
-});
+/* Varsayılan klasik tema (hazır koleksiyon kaldırıldı; adminler Tema Editörü'nden foto/animasyon tema ekler) */
+const BASE_THEME={name:"Klasik",emoji:"🪟",dark:false,bgColor:"#ffffff",fgColor:"#000000",bgImage:"",anim:"none"};
+let customThemes={};
 
 const DEFAULT_CHANNELS={
 turkiye:{id:"turkiye",name:"türkiye",topic:"Türkiye sohbet kanalı"},
@@ -654,8 +583,8 @@ let currentUser=null,currentChannel="turkiye",myStatusClass="online";
 let messagesRef=null,presenceRef=null,onlineRef=null,usersRosterRef=null;
 let channelUsers={},channelsMap={},bansMap={},mutesMap={},primesMap={},tagsMap={},adminsMap={},allUsers={},logsList=[],deletedAccountsMap={};
 let modTab="users",modFilter="all",modQuery="",modSel=null,modListening=false,toastTimer=null,modPre=null;
-let channelThemeKey="default",pickedTheme=null,sessionStart=Date.now();
-let ctxMsgId=null,replyTarget=null;
+let activeThemeKey="default",sessionStart=Date.now();
+let ctxMsgId=null,replyTarget=null,draftThemePhotoData="";
 const msgEls={},msgData={};
 const $=function(id){return document.getElementById(id)};
 function escapeHtml(t){const d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML}
@@ -665,12 +594,19 @@ function formatDate(ts){return new Date(ts).toLocaleString("tr-TR",{day:"2-digit
 function showChat(){$("auth-screen").classList.add("hidden");$("chat-screen").classList.remove("hidden")}
 function showAuth(){$("chat-screen").classList.add("hidden");$("auth-screen").classList.remove("hidden")}
 function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa"}
-function localThemeKey(){try{return localStorage.getItem("mirc_local_theme")||""}catch(e){return ""}}
-function effectiveTheme(){const l=localThemeKey();return(l&&THEMES[l])?l:channelThemeKey}
-function nickPalette(){const t=THEMES[effectiveTheme()]||THEMES.default;return t.nicks||(t.dark?DARK_NICKS:LIGHT_NICKS)}
-function getNickColor(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);const p=nickPalette();return p[Math.abs(h)%p.length]}
 
-/* ---- Moderasyon durumları ---- */
+function getActiveThemeObj(){
+if(activeThemeKey&&activeThemeKey!=="default"&&customThemes[activeThemeKey]){
+return customThemes[activeThemeKey];
+}
+return BASE_THEME;
+}
+function getNickColor(n){
+let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);
+const p=getActiveThemeObj().dark?DARK_NICKS:LIGHT_NICKS;
+return p[Math.abs(h)%p.length];
+}
+
 function active(entry){return !!entry&&(!entry.until||entry.until>Date.now())}
 function banEntry(uid,nick){
 if(uid&&active(bansMap[uid]))return bansMap[uid];
@@ -695,7 +631,7 @@ db.ref("moderation/logs").push({by:currentUser.nick,act:act,target:target||"",de
 }
 function nickHtml(nick,uid){
 if(uid&&primesMap[uid])return '<span class="nick rainbow">'+escapeHtml(nick)+'</span>';
-const c=(uid&&currentUser&&uid===currentUser.uid)?(THEMES[effectiveTheme()].dark?"#86efac":"#008000"):getNickColor(nick||"?");
+const c=(uid&&currentUser&&uid===currentUser.uid)?(getActiveThemeObj().dark?"#86efac":"#008000"):getNickColor(nick||"?");
 return '<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(nick||"?")+'&gt;</span>';
 }
 $("sb-device").textContent=isMobile?"📱 Mobil":"💻 PC";
@@ -741,72 +677,65 @@ renderUsers();
 $("status-select").onchange=function(){setMyStatusClass(this.value)};
 $("profile-status-select").onchange=function(){setMyStatusClass(this.value)};
 
-/* ---- TEMA SİSTEMİ ---- */
+/* ================= DİNAMİK TEMA SİSTEMİ (FOTOĞRAF & ANİMASYON) ================= */
 function applyTheme(){
-const key=effectiveTheme(),t=THEMES[key]||THEMES.default;
+const t=getActiveThemeObj();
 const ca=$("chat-area");
-ca.style.setProperty("--m-bg",t.bg);ca.style.setProperty("--m-fg",t.fg);
-ca.style.setProperty("--m-sys",t.sys);ca.style.setProperty("--m-time",t.time);
-ca.style.setProperty("--m-bar",t.bar);ca.style.setProperty("--m-barfg",t.barfg);
-ca.classList.toggle("theme-anim",!!t.anim);
-ca.classList.toggle("has-hearts",!!t.hearts);
+const bgLayer=$("theme-bg-layer");
+const bgColor=t.bgColor||"#ffffff";
+const fgColor=t.fgColor||(t.dark?"#f8fafc":"#000000");
+const sysColor=t.dark?"#cbd5e1":"#808080";
+const timeColor=t.dark?"#94a3b8":"#808080";
+const barColor=t.dark?"#1e1b4b":"#ece9d8";
+const barFg=t.dark?"#f5d0fe":"#000080";
+
+ca.style.setProperty("--m-bg",bgColor);
+ca.style.setProperty("--m-fg",fgColor);
+ca.style.setProperty("--m-sys",sysColor);
+ca.style.setProperty("--m-time",timeColor);
+ca.style.setProperty("--m-bar",barColor);
+ca.style.setProperty("--m-barfg",barFg);
+
+bgLayer.style.backgroundColor=bgColor;
+if(t.bgImage&&/^https?:\/\/|^data:image\//i.test(t.bgImage)){
+bgLayer.style.backgroundImage='linear-gradient(rgba(0,0,0,'+(t.dark?'0.35':'0.14')+'),rgba(0,0,0,'+(t.dark?'0.45':'0.18')+')),url("'+t.bgImage.replace(/"/g,"%22")+'")';
+}else{
+bgLayer.style.backgroundImage="none";
+}
+
+bgLayer.classList.remove("anim-pan","anim-pulse","anim-wave");
+ca.classList.remove("anim-hearts");
+if(t.anim==="pan")bgLayer.classList.add("anim-pan");
+else if(t.anim==="pulse")bgLayer.classList.add("anim-pulse");
+else if(t.anim==="wave")bgLayer.classList.add("anim-wave");
+else if(t.anim==="hearts")ca.classList.add("anim-hearts");
+
 Object.keys(msgData).forEach(function(id){renderMessage(id,msgData[id],true)});
+}
+
+function listenCustomThemes(){
+db.ref("customThemes").on("value",function(s){
+customThemes=s.val()||{};
+applyTheme();
+modRefresh();
+});
 }
 function listenTheme(ch){
 db.ref("channelThemes/"+currentChannel).off();
 db.ref("channelThemes/"+ch).on("value",function(s){
-const v=s.val();channelThemeKey=(v&&THEMES[v.theme])?v.theme:"default";applyTheme();
-if(!$("theme-picker").classList.contains("hidden"))renderThemeGrid();
+const v=s.val();
+activeThemeKey=(v&&v.theme)?v.theme:"default";
+applyTheme();
 });
 }
 function setChannelTheme(key){
-if(!THEMES[key]){addSystem("Tema yok. /temalar ile listele.");return}
+const t=(key==="default")?BASE_THEME:customThemes[key];
+if(!t){modToast("Tema bulunamadı",true);return}
 db.ref("channelThemes/"+currentChannel).set({theme:key,by:currentUser.nick,at:Date.now()});
-db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" temayı "+THEMES[key].name+" "+THEMES[key].e+" yaptı"});
+db.ref("channels/"+currentChannel+"/messages").push({type:"system",time:Date.now(),text:currentUser.nick+" temayı "+(t.emoji||"🎨")+" "+t.name+" yaptı"});
 }
-function renderThemeGrid(){
-const list=$("theme-list");list.innerHTML="";
-const cur=effectiveTheme();
-let lastG=null;
-const GN={"":"🎨 Klasik & Özel",ig:"📸 Instagram Temaları",col:"🌈 Renkler & Gradyanlar"};
-const order=["","ig","col"];
-const keys=Object.keys(THEMES).sort(function(a,b){return order.indexOf(THEMES[a].g||"")-order.indexOf(THEMES[b].g||"")});
-keys.forEach(function(k){
-const t=THEMES[k];
-const g=t.g||"";
-if(g!==lastG){lastG=g;const hd=document.createElement("div");hd.className="theme-group";hd.textContent=GN[g];list.appendChild(hd)}
-const card=document.createElement("div");
-card.className="tcard"+(pickedTheme===k?" sel":"")+(cur===k?" cur":"");
-const c1=(t.nicks||(t.dark?DARK_NICKS:LIGHT_NICKS));
-card.innerHTML='<div class="tprev" style="background:'+t.bg+';color:'+t.fg+'"><div><span style="color:'+t.time+'">[12:00]</span> <b style="color:'+c1[0]+'">&lt;Ali&gt;</b> selam!</div><div><span style="color:'+t.time+'">[12:01]</span> <b style="color:'+c1[1]+'">&lt;Ayşe&gt;</b> nasılsın?</div><div style="color:'+t.sys+'">*** Mehmet joined</div></div><div class="tname"><span>'+t.e+' '+escapeHtml(t.name)+'</span>'+(t.anim?'<small>✨ canlı</small>':(t.hearts?'<small>💜</small>':''))+'</div>';
-card.onclick=function(){pickedTheme=k;localPreview(k);renderThemeGrid();$("theme-info").textContent=t.e+" "+t.name+" seçildi"};
-list.appendChild(card);
-});
-}
-function localPreview(k){
-const t=THEMES[k],ca=$("chat-area");
-ca.style.setProperty("--m-bg",t.bg);ca.style.setProperty("--m-fg",t.fg);ca.style.setProperty("--m-sys",t.sys);ca.style.setProperty("--m-time",t.time);ca.style.setProperty("--m-bar",t.bar);ca.style.setProperty("--m-barfg",t.barfg);
-ca.classList.toggle("theme-anim",!!t.anim);
-ca.classList.toggle("has-hearts",!!t.hearts);
-}
-function openThemePicker(){pickedTheme=null;$("theme-info").textContent="Bir tema seç (anında önizlenir)";renderThemeGrid();$("theme-picker").classList.remove("hidden")}
-function closeThemePicker(){$("theme-picker").classList.add("hidden");applyTheme()}
-$("btn-theme").onclick=openThemePicker;
-$("theme-x").onclick=closeThemePicker;
-$("theme-picker").onclick=function(e){if(e.target===this)closeThemePicker()};
-$("theme-all").onclick=function(){
-if(!pickedTheme){$("theme-info").textContent="Önce bir tema seç";return}
-try{localStorage.removeItem("mirc_local_theme")}catch(e){}
-setChannelTheme(pickedTheme);$("theme-picker").classList.add("hidden");
-};
-$("theme-local").onclick=function(){
-if(!pickedTheme){$("theme-info").textContent="Önce bir tema seç";return}
-try{localStorage.setItem("mirc_local_theme",pickedTheme)}catch(e){}
-$("theme-picker").classList.add("hidden");applyTheme();addSystem("Kişisel tema: "+THEMES[pickedTheme].name);
-};
-$("theme-reset").onclick=function(){try{localStorage.removeItem("mirc_local_theme")}catch(e){}$("theme-picker").classList.add("hidden");applyTheme();addSystem("Kanal temasına dönüldü.")};
 
-/* ---- emoji / foto ---- */
+/* ---- emoji / foto / sesli mesaj ---- */
 const ep=$("emoji-panel");
 EMOJIS.forEach(function(e){const b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=function(){$("message-input").value+=e;$("message-input").focus()};ep.appendChild(b)});
 $("btn-emoji").onclick=function(e){e.stopPropagation();ep.classList.toggle("hidden")};
@@ -828,7 +757,17 @@ db.ref("channels/"+currentChannel+"/messages").push(payload);
 })};
 reader.readAsDataURL(file);
 };
-function resizeImage(dataUrl,maxW,cb){const img=new Image();img.onload=function(){let w=img.width,h=img.height;if(w>maxW){h=Math.round(h*maxW/w);w=maxW}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);cb(c.toDataURL("image/jpeg",0.72))};img.src=dataUrl}
+function resizeImage(dataUrl,maxW,cb,quality){
+const img=new Image();
+img.onload=function(){
+let w=img.width,h=img.height;
+if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
+const c=document.createElement("canvas");c.width=w;c.height=h;
+c.getContext("2d").drawImage(img,0,0,w,h);
+cb(c.toDataURL("image/jpeg",quality||0.72));
+};
+img.src=dataUrl;
+}
 $("lightbox").onclick=function(){this.classList.add("hidden")};
 function blockedCheck(){
 const b=banEntry(currentUser.uid,currentUser.nick);
@@ -1070,7 +1009,7 @@ modToast("Silme hatası: "+(err.message||"Hata"),true);
 }
 }
 
-/* ================= MODERATÖR PANELİ & SOHBETİ TEMİZLE ================= */
+/* ================= MODERATÖR PANELİ, TEMA EDİTÖRÜ & SOHBETİ TEMİZLE ================= */
 function clearCurrentChannelChat(fromPanel){
 if(!currentUser||!canModerateMessages())return;
 if(!confirm("#"+currentChannel+" kanalındaki TÜM sohbet geçmişi kalıcı olarak silinsin mi?"))return;
@@ -1157,7 +1096,7 @@ const bannedN=users.filter(function(u){return isBanned(u.uid,u.nick)}).length;
 const stats=$("mod-stats");
 stats.innerHTML='<div class="stat s1"><b>'+Object.keys(channelUsers).length+'</b><span>Bu kanalda online</span></div>'
 +'<div class="stat s2"><b>'+bannedN+'</b><span>Banlı</span></div>'
-+'<div class="stat s3"><b>'+Object.keys(primesMap).length+'</b><span>Prime</span></div>'
++'<div class="stat s3"><b>'+Object.keys(customThemes).length+'</b><span>Özel Tema</span></div>'
 +'<div class="stat s4"><b>'+Object.keys(channelsMap).length+'</b><span>Sayfa</span></div>';
 $("mod-sub").textContent="Hoş geldin, "+(currentUser?currentUser.nick:"")+" · #"+currentChannel;
 document.querySelectorAll("#mod-nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===modTab)});
@@ -1166,15 +1105,139 @@ const keepScroll=main.scrollTop;
 const focusId=document.activeElement&&document.activeElement.id;
 const caret=document.activeElement&&document.activeElement.selectionStart;
 if(modTab==="users")modSel?renderUserDetail(main,users):renderUserList(main,users);
+else if(modTab==="theme_editor")renderThemeEditor(main);
 else if(modTab==="pages")renderPages(main);
 else if(modTab==="tools")renderTools(main);
 else if(modTab==="admins")renderAdmins(main,users);
 else renderLogs(main);
 main.scrollTop=keepScroll;
-if(focusId&&$(focusId)){$(focusId).focus();try{$(focusId).setSelectionRange(caret,caret)}catch(e){}}
+if(focusId&&$(focusId)&&focusId!=="te-file"){$(focusId).focus();try{$(focusId).setSelectionRange(caret,caret)}catch(e){}}
 }
 document.querySelectorAll("#mod-nav button[data-tab]").forEach(function(b){b.onclick=function(){modTab=b.dataset.tab;modSel=null;modRender()}});
 $("mod-quick-clear").onclick=function(){clearCurrentChannelChat(true)};
+
+/* ================= TEMA EDİTÖRÜ SEKME İÇERİĞİ ================= */
+function renderThemeEditor(main){
+const animLabels={none:"Efekt Yok",pan:"Yavaş Kaydırma (Pan)",pulse:"Nefes / Parlama (Pulse)",wave:"Dalga Hareketi (Wave)",hearts:"Yüzen Kalpler / Işık (Hearts)"};
+let h='<div class="panel"><h4>🎨 Yeni Fotoğraf & Animasyon Teması Oluştur</h4>'
++'<div class="row" style="margin-bottom:8px">'
++'<input type="text" id="te-name" placeholder="Tema adı (ör. Mor Gece)" maxlength="24">'
++'<input type="text" id="te-emoji" placeholder="Emoji" maxlength="4" style="max-width:74px" value="💜">'
++'<select id="te-anim">'
++'<option value="none">Efekt: Yok</option>'
++'<option value="pan">Efekt: Yavaş Kaydırma (Pan)</option>'
++'<option value="pulse">Efekt: Nefes / Parlama (Pulse)</option>'
++'<option value="wave">Efekt: Dalga Hareketi (Wave)</option>'
++'<option value="hearts">Efekt: Yüzen Kalpler / Işık</option>'
++'</select>'
++'<select id="te-dark"><option value="1">Koyu Mod (Açık Yazı)</option><option value="0">Açık Mod (Koyu Yazı)</option></select>'
++'</div>'
++'<div class="row" style="margin-bottom:8px">'
++'<label style="font-size:12px;display:flex;align-items:center;gap:6px">Zemin Rengi <input type="color" id="te-bg" value="#2a0845"></label>'
++'<label style="font-size:12px;display:flex;align-items:center;gap:6px">Yazı Rengi <input type="color" id="te-fg" value="#fdf4ff"></label>'
++'<input type="text" id="te-img-url" placeholder="Fotoğraf URL (https://...) veya aşağıdan dosya seç" value="'+(draftThemePhotoData&&draftThemePhotoData.startsWith("http")?escapeHtml(draftThemePhotoData):"")+'">'
++'<input type="file" id="te-file" accept="image/*" style="max-width:190px;font-size:11px">'
++'</div>'
++(draftThemePhotoData?'<div style="font-size:11px;color:#4ade80;margin-bottom:8px">✓ Fotoğraf hazır ('+(draftThemePhotoData.startsWith("data:")?"Dosyadan yüklendi":"URL")+') <button type="button" class="mbtn ghost" id="te-clear-img" style="padding:3px 8px;font-size:11px">Fotoğrafı Kaldır</button></div>':'')
++'<div class="row"><button type="button" class="mbtn" id="te-save">💾 Temayı Kaydet</button><button type="button" class="mbtn ghost" id="te-default-btn">↩ Klasik Temaya Dön</button></div>'
++'</div>';
+
+h+='<div class="panel"><h4>🖼️ Kayıtlı Özel Temalar ('+Object.keys(customThemes).length+')</h4>';
+const keys=Object.keys(customThemes);
+if(!keys.length){
+h+='<div class="empty">Henüz özel tema eklenmemiş. Yukarıdan fotoğraf veya animasyon teması oluşturabilirsin.</div>';
+}else{
+h+='<div class="custom-theme-grid">';
+keys.forEach(function(k){
+const t=customThemes[k];
+const isCur=(activeThemeKey===k);
+const bgStyle="background-color:"+(t.bgColor||"#1a002e")+";"+(t.bgImage?'background-image:url("'+escapeHtml(t.bgImage)+'");background-size:cover;background-position:center;':'');
+h+='<div class="ct-card" style="'+(isCur?'border-color:#00e676':'')+'">'
++'<div class="ct-prev" style="'+bgStyle+'color:'+(t.fgColor||"#fff")+'">'
++'<div style="background:rgba(0,0,0,.45);padding:3px 6px;border-radius:6px;display:inline-block">'+(t.emoji||"🎨")+' '+escapeHtml(t.name)+'</div>'
++'</div>'
++'<div class="ct-foot">'
++'<div class="ct-title">'+(isCur?'✓ ':'')+escapeHtml(t.name)+'</div>'
++'<div class="umeta">'+escapeHtml(animLabels[t.anim||"none"])+' · '+(t.dark?"Koyu":"Açık")+'</div>'
++'<div class="ct-actions">'
++'<button type="button" class="mbtn '+(isCur?'good':'ghost')+'" data-apply="'+escapeHtml(k)+'" style="padding:6px 10px;font-size:11px">'+(isCur?'Aktif':'Uygula')+'</button>'
++'<button type="button" class="mbtn danger" data-deltheme="'+escapeHtml(k)+'" style="padding:6px 10px;font-size:11px">Sil</button>'
++'</div></div></div>';
+});
+h+='</div>';
+}
+h+='</div>';
+main.innerHTML=h;
+
+const fileInp=$("te-file");
+if(fileInp){
+fileInp.onchange=function(){
+const f=this.files&&this.files[0];this.value="";
+if(!f)return;
+if(f.size>2.5*1024*1024){modToast("Dosya çok büyük (max 2.5MB)",true);return}
+const r=new FileReader();
+r.onload=function(){
+resizeImage(r.result,1024,function(dataUrl){
+draftThemePhotoData=dataUrl;
+modToast("Fotoğraf tema için hazırlandı 🖼️");
+modRender();
+},0.72);
+};
+r.readAsDataURL(f);
+};
+}
+const clrImg=$("te-clear-img");
+if(clrImg)clrImg.onclick=function(){draftThemePhotoData="";modRender()};
+
+$("te-save").onclick=function(){
+const name=$("te-name").value.trim();
+if(!name){modToast("Tema adı gir",true);return}
+const urlVal=$("te-img-url").value.trim();
+const bgImg=urlVal||draftThemePhotoData||"";
+const id="theme_"+Date.now();
+const newTheme={
+name:name.slice(0,24),
+emoji:($("te-emoji").value.trim()||"🎨").slice(0,4),
+anim:$("te-anim").value||"none",
+dark:$("te-dark").value==="1",
+bgColor:$("te-bg").value||"#1a002e",
+fgColor:$("te-fg").value||"#ffffff",
+bgImage:bgImg,
+by:currentUser.nick,
+at:Date.now()
+};
+db.ref("customThemes/"+id).set(newTheme).then(function(){
+draftThemePhotoData="";
+modLog("özel tema ekle",newTheme.name,newTheme.anim);
+modToast("Tema kaydedildi 🎨");
+});
+};
+
+$("te-default-btn").onclick=function(){
+setChannelTheme("default");
+modLog("klasik temaya dön","#"+currentChannel);
+modToast("Klasik temaya dönüldü");
+};
+
+main.querySelectorAll("[data-apply]").forEach(function(btn){
+btn.onclick=function(){
+const k=btn.dataset.apply;
+setChannelTheme(k);
+modLog("tema uygula",customThemes[k]&&customThemes[k].name,"#"+currentChannel);
+modToast("Tema kanala uygulandı ✨");
+};
+});
+main.querySelectorAll("[data-deltheme]").forEach(function(btn){
+btn.onclick=function(){
+const k=btn.dataset.deltheme;
+if(!confirm("Bu özel temayı silmek istiyor musun?"))return;
+if(activeThemeKey===k)setChannelTheme("default");
+db.ref("customThemes/"+k).remove();
+modLog("özel tema sil",customThemes[k]&&customThemes[k].name);
+modToast("Tema silindi");
+};
+});
+}
 
 function renderUserList(main,users){
 const filters=[["all","Hepsi"],["online","🟢 Çevrimiçi"],["dnd","⛔ Rahatsız Etme"],["offline","⚫ Çevrimdışı"],["banned","🚫 Banlı"],["prime","⭐ Prime"]];
@@ -1312,7 +1375,7 @@ function renderTools(main){
 let h='<div class="panel" style="border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.07)"><h4>🧹 Sohbeti Temizle (#'+escapeHtml(currentChannel)+')</h4><p style="font-size:12px;color:#d9c7ee;margin-bottom:10px">Aktif kanaldaki tüm mesajları ve sistem bildirimlerini kalıcı olarak siler.</p><div class="row"><button type="button" class="mbtn warn" id="t-clear">🗑️ Bu Kanalın Sohbetini Temizle</button><button type="button" class="mbtn ghost" id="t-clear-local">👁️ Sadece Kendi Ekranımı Temizle</button></div></div>'
 +'<div class="panel"><h4>📢 Duyuru Yayınla (#'+escapeHtml(currentChannel)+')</h4><div class="row"><input type="text" id="t-ann" placeholder="Duyuru metni..." maxlength="200"><button type="button" class="mbtn" id="t-ann-btn">Yayınla</button></div></div>'
 +'<div class="panel"><h4>📣 Tüm Siteye Kutucuk Duyurusu (/duyuru)</h4><div class="row"><input type="text" id="t-bc" placeholder="Herkesin ekranında küçük kutu çıkar..." maxlength="200"><button type="button" class="mbtn" id="t-bc-btn">Gönder</button></div></div>'
-+'<div class="panel"><h4>🎨 Kanal Teması</h4><div class="row"><button type="button" class="mbtn ghost" id="t-theme">Tema Seçiciyi Aç</button><button type="button" class="mbtn ghost" id="t-theme-reset">Varsayılana Sıfırla</button></div></div>'
++'<div class="panel"><h4>🎨 Tema Editörü Kısayolu</h4><div class="row"><button type="button" class="mbtn ghost" id="t-theme-tab">Tema Editörüne Git</button><button type="button" class="mbtn ghost" id="t-theme-reset">Klasik Temaya Sıfırla</button></div></div>'
 +'<div class="panel"><h4>♻️ Süresi Dolmuş Kayıtlar</h4><div class="row"><button type="button" class="mbtn ghost" id="t-purge">Biten Ban/Susturmaları Temizle</button></div></div>';
 main.innerHTML=h;
 $("t-ann-btn").onclick=function(){
@@ -1324,8 +1387,8 @@ $("t-bc-btn").onclick=function(){
 const v=$("t-bc").value.trim();if(!v){modToast("Metin gir",true);return}
 sendBroadcast(v);$("t-bc").value="";modToast("Herkese gönderildi 📣");
 };
-$("t-theme").onclick=function(){closeAdmin();openThemePicker()};
-$("t-theme-reset").onclick=function(){db.ref("channelThemes/"+currentChannel).remove();modLog("tema sıfırla","#"+currentChannel);modToast("Tema sıfırlandı")};
+$("t-theme-tab").onclick=function(){modTab="theme_editor";modRender()};
+$("t-theme-reset").onclick=function(){setChannelTheme("default");modLog("tema sıfırla","#"+currentChannel);modToast("Klasik temaya sıfırlandı")};
 $("t-clear").onclick=function(){clearCurrentChannelChat(true)};
 $("t-clear-local").onclick=function(){$("messages").innerHTML="";modToast("Ekranınız temizlendi")};
 $("t-purge").onclick=function(){
@@ -1353,981 +1416,4 @@ main.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){
 if(adms.length<=1){modToast("Son admin çıkarılamaz",true);return}
 const a=adminsMap[b.dataset.rm];db.ref("moderation/admins/"+b.dataset.rm).remove();modLog("admin al",a&&a.nick);modToast("Çıkarıldı");
 }});
-main.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){
-const u=users.filter(function(x){return x.uid===b.dataset.add})[0];if(!u)return;
-db.ref("moderation/admins/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now(),by:currentUser.nick});modLog("admin ver",u.nick);modToast("Admin eklendi");
-}});
-}
-
-function renderLogs(main){
-let h='<div class="panel"><h4>📜 Son İşlemler</h4>';
-if(!logsList.length)h+='<div class="empty">Henüz kayıt yok.</div>';
-logsList.forEach(function(l){
-h+='<div class="log"><b>'+escapeHtml(l.by)+'</b> → <b>'+escapeHtml(l.act)+'</b>'+(l.target?' · '+escapeHtml(l.target):'')+(l.detail?' <span style="color:#d9b8ee">('+escapeHtml(l.detail)+')</span>':'')+'<small>'+formatDate(l.at)+'</small></div>';
-});
-main.innerHTML=h+'</div>';
-}
-
-$("admin-pass-close").onclick=closeAdmin;$("admin-panel-close").onclick=closeAdmin;
-$("btn-mod").onclick=function(){openAdminFlow()};
-$("admin-pass-submit").onclick=function(){
-if(isRegisteredAdmin()){openAdminPanel();return}
-if(Object.keys(adminsMap).length===0){
-if($("admin-pass-input").value===BOOTSTRAP_PASSWORD){db.ref("moderation/admins/"+currentUser.uid).set({uid:currentUser.uid,nick:currentUser.nick,at:Date.now(),bootstrap:true});openAdminPanel()}
-else $("admin-pass-error").textContent="Şifre yanlış!";
-return;
-}
-$("admin-pass-error").textContent="Yetkin yok.";
-};
-$("admin-pass-input").onkeydown=function(e){if(e.key==="Enter")$("admin-pass-submit").click()};
-$("admin-pass-modal").onclick=function(e){if(e.target===this)closeAdmin()};
-$("admin-panel-modal").onclick=function(e){if(e.target===this)closeAdmin()};
-
-/* ---- profil ---- */
-function openProfile(){
-if(!currentUser)return;
-$("profile-avatar").textContent=(currentUser.nick||"?").charAt(0).toUpperCase();
-$("profile-nick-ro").textContent=currentUser.nick||"-";
-$("profile-status-select").value=myStatusClass;
-$("profile-email").textContent=currentUser.email||"-";
-$("profile-uid").textContent=currentUser.uid||"-";
-$("profile-device").textContent=isMobile?"Mobil":"Masaüstü";
-const badges=$("profile-badges");
-const stBadge=myStatusClass==="online"?'<span class="pb-online">🟢 Çevrimiçi</span>':(myStatusClass==="dnd"?'<span class="pb-dnd">⛔ Rahatsız Etme</span>':'<span class="pb-offline">⚫ Çevrimdışı</span>');
-badges.innerHTML=stBadge;
-if(isRegisteredAdmin())badges.innerHTML+='<span class="pb-admin">ADMIN</span>';
-if(primesMap[currentUser.uid])badges.innerHTML+='<span class="pb-prime">★ PRIME</span>';
-if(visibleTag(currentUser.uid))badges.innerHTML+='<span class="pb-tag">'+escapeHtml(visibleTag(currentUser.uid))+'</span>';
-$("profile-panel").classList.toggle("hidden");
-}
-$("btn-profile").onclick=function(e){e.stopPropagation();openProfile()};
-$("profile-close").onclick=function(){$("profile-panel").classList.add("hidden")};
-document.addEventListener("click",function(e){const p=$("profile-panel");if(!p.classList.contains("hidden")&&!p.contains(e.target)&&e.target.id!=="btn-profile")p.classList.add("hidden")});
-
-/* ================= INSTAGRAM TARZI BİLDİRİMLER & 3 DK OTOMATİK SİLME ================= */
-let dmPeer=null,dmRef=null,dmInbox={},dmReady=false,dmEls={},bcQuery=null,musicTarget="channel",mpTimer=null,audioEl=null,audioUrl="";
-const THREE_MIN_MS=3*60*1000;
-
-function syncToastStack(){
-const st=$("toast-stack");
-const items=st.querySelectorAll(".toast");
-st.classList.toggle("has-many",items.length>=2);
-$("toast-count-lbl").textContent=items.length+" bildirim";
-}
-function clearAllToasts(){
-const st=$("toast-stack");
-st.querySelectorAll(".toast").forEach(function(el){
-el.classList.add("out");
-setTimeout(function(){if(el.parentNode)el.remove();syncToastStack()},250);
-});
-}
-$("toast-clear-all").onclick=clearAllToasts;
-
-function pushToast(cls,title,text,sub,ms,onClick){
-if(myStatusClass==="dnd"&&cls==="dm")return null;
-const st=$("toast-stack");
-const d=document.createElement("div");
-d.className="toast "+(cls||"");
-const ico=cls==="dm"?"💬":(cls==="call"?"📞":"🔔");
-const nowStr=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
-d.innerHTML='<div class="toast-ico">'+ico+'</div>'
-+'<div class="toast-body"><div class="tt"><span>'+escapeHtml(title)+'</span><span class="t-time">'+nowStr+'</span></div>'
-+'<div class="tx">'+escapeHtml(text)+'</div>'
-+(sub?'<div class="tb">'+escapeHtml(sub)+'</div>':'')+'</div>';
-const rm=function(){if(!d.parentNode)return;d.classList.add("out");setTimeout(function(){d.remove();syncToastStack()},260)};
-d.onclick=function(){if(onClick)onClick();rm()};
-const bar=$("toast-bar");
-if(bar&&bar.nextSibling)st.insertBefore(d,bar.nextSibling);
-else st.appendChild(d);
-syncToastStack();
-setTimeout(rm,ms||THREE_MIN_MS);
-return rm;
-}
-
-setInterval(function(){
-clearAllToasts();
-document.querySelectorAll("#messages .message.system").forEach(function(el){el.remove()});
-},THREE_MIN_MS);
-
-/* --- /duyuru : herkesin ekranında küçük kutu --- */
-function canBroadcast(){return canModerateMessages()}
-function sendBroadcast(t){
-db.ref("broadcasts").push({text:t.slice(0,200),by:currentUser.nick,uid:currentUser.uid,at:Date.now()});
-modLog("duyuru kutucuğu","tüm site",t.slice(0,80));
-}
-function listenBroadcasts(){
-const ref=db.ref("broadcasts");
-ref.limitToLast(1).once("value").then(function(s){
-let lastKey=null;s.forEach(function(c){lastKey=c.key});
-bcQuery=lastKey?ref.orderByKey().startAt(lastKey):ref.orderByKey();
-bcQuery.on("child_added",function(c){
-if(c.key===lastKey)return;
-const b=c.val();
-if(b&&b.text)pushToast("","📢 Duyuru",b.text,"— "+(b.by||"Admin"),THREE_MIN_MS);
-});
-}).catch(function(){});
-}
-
-/* ================= SESLİ & GÖRÜNTÜLÜ ARAMA + GRUP ARAMASI + SOHBET BALONCUĞU ================= */
-const ICE_CFG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
-let pc=null,localStream=null,activeCall=null,callRef=null,incomingListener=null,callTimerInt=null,callSec=0;
-let groupCallTargets=[],groupCallIdx=0;
-
-function logCallEventToChannel(withVideo,ended){
-if(!currentUser)return;
-db.ref("channels/"+currentChannel+"/messages").push({
-type:"call_event",
-uid:currentUser.uid,
-nick:currentUser.nick,
-video:!!withVideo,
-ended:!!ended,
-time:Date.now()
-});
-}
-
-function stopMediaTracks(){
-if(localStream){localStream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});localStream=null}
-$("call-local-video").srcObject=null;
-$("call-remote-video").srcObject=null;
-$("call-remote-audio").srcObject=null;
-}
-function resetCallState(emitEnded){
-if(emitEnded&&activeCall&&activeCall.isCaller){
-logCallEventToChannel(activeCall.video,true);
-}
-clearInterval(callTimerInt);callTimerInt=null;callSec=0;
-if(callRef){try{callRef.off()}catch(e){}callRef=null}
-if(pc){try{pc.close()}catch(e){}pc=null}
-stopMediaTracks();
-activeCall=null;groupCallTargets=[];groupCallIdx=0;
-$("call-modal").classList.add("hidden");
-$("call-remote-video").classList.add("hidden");
-$("call-local-video").classList.add("hidden");
-$("call-avatar-box").classList.remove("hidden");
-}
-function startCallTimer(){
-clearInterval(callTimerInt);callSec=0;
-callTimerInt=setInterval(function(){
-callSec++;
-const m=String(Math.floor(callSec/60)).padStart(2,"0");
-const s=String(callSec%60).padStart(2,"0");
-$("call-status-text").textContent="Görüşmede · "+m+":"+s;
-},1000);
-}
-function renderCallControls(mode){
-const box=$("call-controls");
-if(mode==="incoming"){
-box.innerHTML='<button type="button" class="cbtn accept" id="btn-call-accept">📞 Yanıtla</button>'
-+'<button type="button" class="cbtn end" id="btn-call-reject">✖ Reddet</button>';
-$("btn-call-accept").onclick=acceptIncomingCall;
-$("btn-call-reject").onclick=function(){endCurrentCall("rejected")};
-return;
-}
-let h='<button type="button" class="cbtn" id="btn-call-mic">🎤 Mikrofon Açık</button>';
-if(activeCall&&activeCall.video){
-h+='<button type="button" class="cbtn" id="btn-call-cam">📷 Kamera Açık</button>';
-}
-h+='<button type="button" class="cbtn end" id="btn-call-hangup">📵 Aramayı Bitir</button>';
-box.innerHTML=h;
-$("btn-call-mic").onclick=function(){
-if(!localStream)return;
-const tracks=localStream.getAudioTracks();
-if(!tracks.length)return;
-tracks[0].enabled=!tracks[0].enabled;
-this.textContent=tracks[0].enabled?"🎤 Mikrofon Açık":"🔇 Mikrofon Kapalı";
-this.classList.toggle("off",!tracks[0].enabled);
-};
-const camBtn=$("btn-call-cam");
-if(camBtn){
-camBtn.onclick=function(){
-if(!localStream)return;
-const tracks=localStream.getVideoTracks();
-if(!tracks.length)return;
-tracks[0].enabled=!tracks[0].enabled;
-this.textContent=tracks[0].enabled?"📷 Kamera Açık":"🚫 Kamera Kapalı";
-this.classList.toggle("off",!tracks[0].enabled);
-};
-}
-$("btn-call-hangup").onclick=function(){endCurrentCall("ended")};
-}
-
-function setupPeerConnection(callId,isCaller){
-pc=new RTCPeerConnection(ICE_CFG);
-const remoteStream=new MediaStream();
-$("call-remote-video").srcObject=remoteStream;
-$("call-remote-audio").srcObject=remoteStream;
-
-pc.ontrack=function(ev){
-ev.streams[0].getTracks().forEach(function(tr){remoteStream.addTrack(tr)});
-if(activeCall&&activeCall.video){
-$("call-remote-video").classList.remove("hidden");
-$("call-avatar-box").classList.add("hidden");
-}
-};
-const candPath=isCaller?"callerCandidates":"calleeCandidates";
-pc.onicecandidate=function(ev){
-if(ev.candidate&&callRef){
-callRef.child(candPath).push(ev.candidate.toJSON());
-}
-};
-pc.onconnectionstatechange=function(){
-if(!pc)return;
-if(pc.connectionState==="connected")startCallTimer();
-else if(pc.connectionState==="disconnected"||pc.connectionState==="failed"||pc.connectionState==="closed")endCurrentCall("ended");
-};
-}
-
-async function startCall(peerUid,peerNick,withVideo,isGroupCall){
-if(!currentUser||peerUid===currentUser.uid)return;
-if(activeCall){alert("Zaten aktif bir araman var.");return}
-if(blockedCheck())return;
-let stream=null;
-try{
-stream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!withVideo});
-}catch(err){
-alert("Mikrofon veya kamera izni alınamadı: "+(err.message||"İzin reddedildi"));
-return;
-}
-localStream=stream;
-const callId=db.ref("calls").push().key;
-activeCall={id:callId,peerUid:peerUid,peerNick:peerNick,video:!!withVideo,isCaller:true,isGroup:!!isGroupCall};
-
-if(!isGroupCall){
-logCallEventToChannel(withVideo,false);
-}
-
-$("call-peer-title").textContent=(isGroupCall?"👥 Grup Araması · ":(withVideo?"📹 Görüntülü Arama · ":"📞 Sesli Arama · "))+peerNick;
-$("call-status-text").textContent="Aranıyor...";
-$("call-avatar-letter").textContent=(peerNick||"?").charAt(0).toUpperCase();
-$("call-avatar-name").textContent=peerNick;
-$("call-sub-info").textContent=withVideo?"Görüntülü arama başlatıldı...":"Sesli arama başlatıldı...";
-if(withVideo){
-$("call-local-video").srcObject=localStream;
-$("call-local-video").classList.remove("hidden");
-}
-renderCallControls("active");
-$("call-modal").classList.remove("hidden");
-
-callRef=db.ref("calls/"+callId);
-setupPeerConnection(callId,true);
-localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});
-
-const offer=await pc.createOffer();
-await pc.setLocalDescription(offer);
-
-await callRef.set({
-id:callId,
-callerUid:currentUser.uid,
-callerNick:currentUser.nick,
-calleeUid:peerUid,
-calleeNick:peerNick,
-video:!!withVideo,
-isGroup:!!isGroupCall,
-status:"ringing",
-at:Date.now(),
-offer:{type:offer.type,sdp:offer.sdp}
-});
-db.ref("incomingCalls/"+peerUid+"/"+callId).set({
-callId:callId,
-callerUid:currentUser.uid,
-callerNick:currentUser.nick,
-video:!!withVideo,
-isGroup:!!isGroupCall,
-at:Date.now()
-});
-
-callRef.child("answer").on("value",async function(s){
-const ans=s.val();
-if(ans&&pc&&!pc.currentRemoteDescription){
-await pc.setRemoteDescription(new RTCSessionDescription(ans));
-$("call-status-text").textContent="Bağlandı";
-}
-});
-callRef.child("calleeCandidates").on("child_added",function(s){
-const c=s.val();
-if(c&&pc)pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){});
-});
-callRef.child("status").on("value",function(s){
-const st=s.val();
-if(st==="rejected"){
-pushToast("call","📵 Arama Reddedildi",peerNick+" aramayı reddetti.",null,6000);
-cleanupRemoteCallNodes();resetCallState(false);
-}else if(st==="ended"){
-cleanupRemoteCallNodes();resetCallState(true);
-}
-});
-}
-
-async function startGroupCall(withVideo){
-const targets=Object.values(channelUsers).filter(function(u){return u.uid&&u.uid!==currentUser.uid&&getUserStatus(u.uid)!=="dnd"});
-if(!targets.length){
-alert("Şu an kanalda aranabilecek uygun kullanıcı yok.");
-return;
-}
-logCallEventToChannel(withVideo,false);
-const names=targets.map(function(t){return t.nick}).join(", ");
-startCall(targets[0].uid,"Grup ("+names+")",withVideo,true);
-for(let i=1;i<targets.length;i++){
-const cid=db.ref("calls").push().key;
-db.ref("calls/"+cid).set({
-id:cid,callerUid:currentUser.uid,callerNick:currentUser.nick+" (Grup)",
-calleeUid:targets[i].uid,calleeNick:targets[i].nick,video:!!withVideo,status:"ringing",at:Date.now()
-});
-db.ref("incomingCalls/"+targets[i].uid+"/"+cid).set({
-callId:cid,callerUid:currentUser.uid,callerNick:currentUser.nick+" (Grup)",video:!!withVideo,at:Date.now()
-});
-}
-}
-
-async function acceptIncomingCall(){
-if(!activeCall||activeCall.isCaller)return;
-let stream=null;
-try{
-stream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!activeCall.video});
-}catch(err){
-alert("Mikrofon veya kamera izni alınamadı: "+(err.message||"İzin reddedildi"));
-endCurrentCall("rejected");
-return;
-}
-localStream=stream;
-if(activeCall.video){
-$("call-local-video").srcObject=localStream;
-$("call-local-video").classList.remove("hidden");
-}
-renderCallControls("active");
-$("call-status-text").textContent="Bağlanıyor...";
-
-const snap=await callRef.once("value");
-const data=snap.val();
-if(!data||!data.offer){resetCallState(false);return}
-
-setupPeerConnection(activeCall.id,false);
-localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});
-await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
-
-const answer=await pc.createAnswer();
-await pc.setLocalDescription(answer);
-await callRef.update({status:"connected",answer:{type:answer.type,sdp:answer.sdp}});
-db.ref("incomingCalls/"+currentUser.uid+"/"+activeCall.id).remove();
-
-callRef.child("callerCandidates").on("child_added",function(s){
-const c=s.val();
-if(c&&pc)pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){});
-});
-}
-
-function cleanupRemoteCallNodes(){
-if(!activeCall||!currentUser)return;
-db.ref("incomingCalls/"+currentUser.uid+"/"+activeCall.id).remove();
-if(activeCall.peerUid)db.ref("incomingCalls/"+activeCall.peerUid+"/"+activeCall.id).remove();
-}
-
-function endCurrentCall(reason){
-const shouldLog=!!(activeCall&&activeCall.isCaller&&reason==="ended");
-if(callRef){
-callRef.update({status:reason||"ended"}).catch(function(){});
-}
-cleanupRemoteCallNodes();
-resetCallState(shouldLog);
-}
-
-function listenIncomingCalls(){
-if(!currentUser)return;
-incomingListener=db.ref("incomingCalls/"+currentUser.uid);
-incomingListener.on("child_added",function(s){
-const inc=s.val();
-if(!inc||!inc.callId)return;
-if(Date.now()-(inc.at||0)>45000){s.ref.remove();return}
-if(myStatusClass==="dnd"||activeCall){
-db.ref("calls/"+inc.callId).update({status:"rejected"});
-s.ref.remove();
-return;
-}
-activeCall={id:inc.callId,peerUid:inc.callerUid,peerNick:inc.callerNick,video:!!inc.video,isCaller:false};
-callRef=db.ref("calls/"+inc.callId);
-
-$("call-peer-title").textContent=(inc.video?"📹 Gelen Görüntülü Arama":"📞 Gelen Sesli Arama");
-$("call-status-text").textContent="Çalıyor...";
-$("call-avatar-letter").textContent=(inc.callerNick||"?").charAt(0).toUpperCase();
-$("call-avatar-name").textContent=inc.callerNick||"Kullanıcı";
-$("call-sub-info").textContent=inc.video?"Görüntülü arama geliyor...":"Sesli arama geliyor...";
-renderCallControls("incoming");
-$("call-modal").classList.remove("hidden");
-pushToast("call",(inc.video?"📹 Görüntülü Arama":"📞 Sesli Arama"),(inc.callerNick||"Bir kullanıcı")+" seni arıyor!","Yanıtlamak için tıkla",15000,function(){
-$("call-modal").classList.remove("hidden");
-});
-
-callRef.child("status").on("value",function(stSnap){
-const st=stSnap.val();
-if(st==="ended"||st==="rejected"){
-s.ref.remove();
-resetCallState(false);
-}
-});
-});
-}
-
-$("dm-voice-call").onclick=function(){if(dmPeer)startCall(dmPeer.uid,dmPeer.nick,false,false)};
-$("dm-video-call").onclick=function(){if(dmPeer)startCall(dmPeer.uid,dmPeer.nick,true,false)};
-
-$("btn-group-voice").onclick=function(){$("call-hub-modal").classList.add("hidden");startGroupCall(false)};
-$("btn-group-video").onclick=function(){$("call-hub-modal").classList.add("hidden");startGroupCall(true)};
-
-$("btn-call-hub").onclick=function(){
-const list=$("call-hub-list");list.innerHTML="";
-const others=Object.values(channelUsers).filter(function(u){return u.uid&&u.uid!==currentUser.uid});
-if(!others.length){
-list.innerHTML='<div class="empty">Şu an kanalda arayabileceğin başka kullanıcı yok.</div>';
-}else{
-others.forEach(function(u){
-const row=document.createElement("div");row.className="ucard";row.style.cursor="default";
-const st=getUserStatus(u.uid);
-row.innerHTML='<div class="avatar">'+escapeHtml((u.nick||"?").charAt(0).toUpperCase())+'<span class="dot'+(st==="online"?" on":"")+'"></span></div>'
-+'<div style="flex:1;min-width:0"><div class="uname">'+escapeHtml(u.nick||"?")+'</div><div class="umeta">'+(st==="dnd"?"⛔ Rahatsız Etme":"🟢 Çevrimiçi")+'</div></div>'
-+'<button type="button" class="mbtn ghost" data-v="0" style="padding:7px 10px">📞</button>'
-+'<button type="button" class="mbtn" data-v="1" style="padding:7px 10px">📹</button>';
-row.querySelector('[data-v="0"]').onclick=function(){$("call-hub-modal").classList.add("hidden");startCall(u.uid,u.nick,false,false)};
-row.querySelector('[data-v="1"]').onclick=function(){$("call-hub-modal").classList.add("hidden");startCall(u.uid,u.nick,true,false)};
-list.appendChild(row);
-});
-}
-$("call-hub-modal").classList.remove("hidden");
-};
-$("call-hub-x").onclick=function(){$("call-hub-modal").classList.add("hidden")};
-$("call-hub-modal").onclick=function(e){if(e.target===this)this.classList.add("hidden")};
-
-/* --- müzik kartı --- */
-function safeUrl(u){return(typeof u==="string"&&/^https:\/\//i.test(u))?u:""}
-function musicCardHtml(m){
-if(!m)return "";
-if(m.kind==="spotify"&&/^(track|album|playlist|episode)$/.test(m.type||"")&&/^[A-Za-z0-9]+$/.test(m.id||"")){
-return '<div class="music-embed"><iframe src="https://open.spotify.com/embed/'+m.type+'/'+m.id+'" height="'+((m.type==="track"||m.type==="episode")?80:152)+'" allow="encrypted-media" loading="lazy"></iframe></div>';
-}
-if(m.kind==="youtube"&&/^[A-Za-z0-9_-]{11}$/.test(m.id||"")){
-return '<div class="music-embed yt"><iframe src="https://www.youtube-nocookie.com/embed/'+m.id+'" allow="encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
-}
-const art=safeUrl(m.art),prev=safeUrl(m.preview),url=safeUrl(m.url);
-return '<div class="music-card" data-url="'+escapeHtml(prev)+'">'
-+(art?'<img class="mc-art" src="'+escapeHtml(art)+'" alt="">':'<div class="mc-art">🎵</div>')
-+'<div class="mc-info"><div class="mc-title">'+escapeHtml(m.title||"Şarkı")+'</div><div class="mc-artist">'+escapeHtml(m.artist||"")+'</div>'
-+(prev?'<div class="mc-bar"><i></i></div>':'')
-+(url?'<a class="mc-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Tam şarkıyı aç ↗</a>':'')
-+'</div>'+(prev?'<button type="button" class="mc-play">▶</button>':'')+'</div>';
-}
-function setCardStates(){
-document.querySelectorAll(".music-card").forEach(function(c){
-const url=c.dataset.url;
-const on=url&&url===audioUrl&&audioEl&&!audioEl.paused;
-const b=c.querySelector(".mc-play");if(b)b.textContent=on?"⏸":"▶";
-const bar=c.querySelector(".mc-bar i");
-if(bar)bar.style.width=(url&&url===audioUrl&&audioEl&&audioEl.duration)?((audioEl.currentTime/audioEl.duration)*100)+"%":"0%";
-});
-}
-function togglePreview(url){
-if(!url)return;
-if(!audioEl){
-audioEl=new Audio();
-audioEl.ontimeupdate=setCardStates;audioEl.onpause=setCardStates;audioEl.onplay=setCardStates;
-audioEl.onended=function(){audioUrl="";setCardStates()};
-}
-if(audioUrl===url&&!audioEl.paused){audioEl.pause();return}
-if(audioUrl!==url){audioEl.src=url;audioUrl=url}
-audioEl.play().catch(function(){});
-}
-function bindMusic(root){
-root.querySelectorAll(".music-card .mc-play").forEach(function(btn){
-btn.onclick=function(e){e.stopPropagation();togglePreview(btn.closest(".music-card").dataset.url)};
-});
-setCardStates();
-}
-
-/* --- müzik seçici --- */
-function mkMusic(o){return{kind:o.kind||"link",title:o.title||"",artist:o.artist||"",art:o.art||"",preview:o.preview||"",url:o.url||"",id:o.id||"",type:o.type||""}}
-function parseMusicLink(u){
-let m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/);
-if(m)return mkMusic({kind:"spotify",type:m[1],id:m[2],title:"Spotify",url:"https://open.spotify.com/"+m[1]+"/"+m[2]});
-m=u.match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
-if(m)return mkMusic({kind:"youtube",id:m[1],title:"YouTube",url:"https://www.youtube.com/watch?v="+m[1]});
-if(/^https:\/\/(on\.)?soundcloud\.com\//i.test(u))return mkMusic({title:"SoundCloud parçası",artist:"Linki aç",url:u});
-if(/^https:\/\/music\.apple\.com\//i.test(u))return mkMusic({title:"Apple Music",artist:"Linki aç",url:u});
-return null;
-}
-function itunesToMusic(r){
-return mkMusic({kind:"preview",title:r.trackName,artist:r.artistName,art:(r.artworkUrl100||"").replace("100x100bb","200x200bb"),preview:r.previewUrl,url:r.trackViewUrl});
-}
-function mpStatus(t){$("mp-status").textContent=t}
-function mpRows(items){
-const list=$("mp-list");list.innerHTML="";
-items.forEach(function(m){
-const row=document.createElement("div");row.className="mp-row";
-row.innerHTML=musicCardHtml(m)+'<button type="button" class="mbtn">Gönder</button>';
-row.querySelector(".mbtn").onclick=function(){sendMusic(m)};
-list.appendChild(row);
-});
-bindMusic(list);
-}
-function mpSearch(q){
-q=q.trim();
-if(!q){mpRows([]);mpStatus("Aramaya başla 🎧");return}
-const link=/^https?:\/\//i.test(q)?parseMusicLink(q):null;
-if(link){mpStatus("Link algılandı ✔");mpRows([link]);return}
-if(/^https?:\/\//i.test(q)){mpRows([]);mpStatus("Desteklenen linkler: Spotify, YouTube, SoundCloud, Apple Music");return}
-mpStatus("Aranıyor...");
-fetch("https://itunes.apple.com/search?media=music&entity=song&limit=15&country=TR&term="+encodeURIComponent(q))
-.then(function(r){return r.json()})
-.then(function(d){
-if($("mp-q").value.trim()!==q)return;
-const items=(d.results||[]).filter(function(r){return r.trackName}).map(itunesToMusic);
-mpRows(items);
-mpStatus(items.length?"▶ ile 30 sn önizle, sonra Gönder":"Sonuç yok. Spotify/YouTube linki de yapıştırabilirsin.");
-}).catch(function(){mpStatus("Arama yapılamadı. Spotify veya YouTube linki yapıştırmayı dene.")});
-}
-function openMusic(target){
-if(!currentUser)return;
-if(target==="dm"&&!dmPeer)return;
-musicTarget=target;
-$("mp-q").value="";mpRows([]);mpStatus("Aramaya başla 🎧");
-$("music-modal").classList.remove("hidden");
-setTimeout(function(){$("mp-q").focus()},50);
-}
-function closeMusic(){$("music-modal").classList.add("hidden");if(audioEl)audioEl.pause()}
-function sendMusic(m){
-if(!currentUser)return;
-if(musicTarget==="dm"){
-if(!dmPeer)return;
-sendDm({music:m});
-}else{
-if(blockedCheck())return;
-const payload={uid:currentUser.uid,nick:currentUser.nick,text:"",music:m,time:Date.now(),type:"message"};
-if(replyTarget){payload.replyTo=replyTarget;clearReply()}
-db.ref("channels/"+currentChannel+"/messages").push(payload);
-}
-closeMusic();
-}
-$("btn-music").onclick=function(){openMusic("channel")};
-$("dm-music").onclick=function(){openMusic("dm")};
-$("mp-x").onclick=closeMusic;
-$("music-modal").onclick=function(e){if(e.target===this)closeMusic()};
-$("mp-q").oninput=function(){const v=this.value;clearTimeout(mpTimer);mpTimer=setTimeout(function(){mpSearch(v)},450)};
-$("mp-q").onkeydown=function(e){if(e.key==="Enter"){clearTimeout(mpTimer);mpSearch(this.value)}};
-
-/* --- özel mesaj (DM) --- */
-function pairId(a,b){return[a,b].sort().join("_")}
-function dmBlocked(){
-const b=banEntry(currentUser.uid,currentUser.nick);
-if(b){pushToast("","🚫 Banlısın","Özel mesaj gönderemezsin",durText(b.until),4000);return true}
-if(isMuted(currentUser.uid)){pushToast("","🔇 Susturuldun","Özel mesaj gönderemezsin",durText(mutesMap[currentUser.uid].until),4000);return true}
-return false;
-}
-function closeDm(){
-if(dmRef){try{dmRef.off()}catch(e){}dmRef=null}
-dmPeer=null;dmEls={};
-$("dm-win").classList.add("hidden");
-}
-function clearUnread(uid){
-if(!currentUser)return;
-if(dmInbox[uid]&&dmInbox[uid].unread>0)db.ref("dmInbox/"+currentUser.uid+"/"+uid+"/unread").set(0);
-}
-function openDm(uid,nick){
-if(!currentUser||uid===currentUser.uid)return;
-if(dmRef){try{dmRef.off()}catch(e){}dmRef=null}
-dmPeer={uid:uid,nick:nick};dmEls={};
-$("dm-title").textContent="💬 "+nick;
-$("dm-msgs").innerHTML="";
-$("dm-win").classList.remove("hidden");
-$("dm-inbox").classList.add("hidden");
-dmRef=db.ref("dms/"+pairId(currentUser.uid,uid)+"/messages").limitToLast(100);
-dmRef.on("child_added",function(s){renderDm(s.key,s.val())});
-dmRef.on("child_changed",function(s){renderDm(s.key,s.val())});
-dmRef.on("child_removed",function(s){if(dmEls[s.key]){dmEls[s.key].remove();delete dmEls[s.key]}});
-clearUnread(uid);
-setTimeout(function(){$("dm-text").focus()},60);
-}
-function renderDm(id,msg){
-if(!msg||!currentUser)return;
-const box=$("dm-msgs");
-let div=dmEls[id];
-if(!div){div=document.createElement("div");dmEls[id]=div;box.appendChild(div)}
-const own=msg.uid===currentUser.uid;
-div.className="dm-msg"+(own?" own":"");
-let body="";
-if(msg.text)body+='<span>'+escapeHtml(msg.text)+'</span>';
-if(msg.music)body+=musicCardHtml(msg.music);
-div.innerHTML='<div class="dm-bubble"><div class="dm-meta">'+escapeHtml(own?"Sen":(msg.nick||"?"))+' · '+formatTime(msg.time)+'</div>'+body+'</div>';
-bindMusic(div);
-box.scrollTop=box.scrollHeight;
-if(!own&&dmPeer)clearUnread(dmPeer.uid);
-}
-function sendDm(payload){
-if(!dmPeer||!currentUser)return;
-if(dmBlocked())return;
-const now=Date.now(),me=currentUser.uid,peer=dmPeer;
-const msg={uid:me,nick:currentUser.nick,time:now,text:payload.text||""};
-if(payload.music)msg.music=payload.music;
-db.ref("dms/"+pairId(me,peer.uid)+"/messages").push(msg);
-const last=payload.music?("🎵 "+(payload.music.title||"Şarkı")):(payload.text||"");
-db.ref("dmInbox/"+me+"/"+peer.uid).update({uid:peer.uid,nick:peer.nick,last:last,at:now,unread:0});
-db.ref("dmInbox/"+peer.uid+"/"+me).update({uid:me,nick:currentUser.nick,last:last,at:now,unread:firebase.database.ServerValue.increment(1)});
-}
-function sendDmText(){
-const t=$("dm-text").value.trim();
-if(!t)return;
-sendDm({text:t.slice(0,500)});
-$("dm-text").value="";$("dm-text").focus();
-}
-$("dm-send").onclick=sendDmText;
-$("dm-text").onkeydown=function(e){if(e.key==="Enter")sendDmText()};
-$("dm-close").onclick=closeDm;
-
-function updateDmBadge(){
-let n=0;Object.keys(dmInbox).forEach(function(k){n+=(dmInbox[k].unread||0)});
-const b=$("dm-badge");b.textContent=n;b.classList.toggle("hidden",!n);
-}
-function renderInbox(){
-const list=$("dm-inbox-list");list.innerHTML="";
-const arr=Object.keys(dmInbox).map(function(k){const v=dmInbox[k];return{uid:k,nick:v.nick||k,last:v.last||"",at:v.at||0,unread:v.unread||0}}).sort(function(a,b){return b.at-a.at});
-if(!arr.length){list.innerHTML='<div class="empty">Henüz özel mesajın yok.</div>';return}
-arr.forEach(function(c){
-const d=document.createElement("div");d.className="ucard";
-d.innerHTML='<div class="avatar">'+escapeHtml((c.nick||"?").charAt(0).toUpperCase())+'</div><div style="min-width:0;flex:1"><div class="uname">'+escapeHtml(c.nick)+(c.unread?'<span class="badge b-ban">'+c.unread+' yeni</span>':'')+'</div><div class="umeta" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escapeHtml(c.last)+'</div></div><div class="umeta">'+(c.at?formatDate(c.at):"")+'</div>';
-d.onclick=function(){openDm(c.uid,c.nick)};
-list.appendChild(d);
-});
-}
-function listenDmInbox(){
-db.ref("dmInbox/"+currentUser.uid).on("value",function(s){
-const prev=dmInbox;dmInbox=s.val()||{};
-Object.keys(dmInbox).forEach(function(k){
-const n=dmInbox[k],p=prev[k];
-const viewing=dmPeer&&dmPeer.uid===k&&!$("dm-win").classList.contains("hidden");
-if(dmReady&&n.unread>0&&(!p||(n.at||0)>(p.at||0))&&!viewing){
-pushToast("dm","💬 "+(n.nick||"Özel mesaj"),n.last||"",null,THREE_MIN_MS,function(){openDm(k,n.nick)});
-}
-});
-dmReady=true;
-if(dmPeer)clearUnread(dmPeer.uid);
-updateDmBadge();
-if(!$("dm-inbox").classList.contains("hidden"))renderInbox();
-});
-}
-function cleanupExtras(){
-try{if(bcQuery){bcQuery.off();bcQuery=null}}catch(e){}
-try{if(incomingListener){incomingListener.off();incomingListener=null}}catch(e){}
-try{if(currentUser){db.ref("dmInbox/"+currentUser.uid).off();db.ref("moderation/kicks/"+currentUser.uid).off()}}catch(e){}
-resetCallState(false);
-closeDm();dmInbox={};dmReady=false;updateDmBadge();clearAllToasts();
-}
-$("btn-dm").onclick=function(){renderInbox();$("dm-inbox").classList.remove("hidden")};
-$("dm-inbox-x").onclick=function(){$("dm-inbox").classList.add("hidden")};
-$("dm-inbox").onclick=function(e){if(e.target===this)this.classList.add("hidden")};
-
-/* --- üye listesinden menü --- */
-function showNickMenu(u,x,y){
-if(!currentUser||u.uid===currentUser.uid)return;
-const m=$("nick-menu");
-let h='<div style="padding:8px 14px;font-weight:bold;background:#ece9d8;color:#000080">'+escapeHtml(u.nick||"?")+'</div>'
-+'<button type="button" data-a="dm">💬 Özel Mesaj</button>'
-+'<button type="button" data-a="voice">📞 Sesli Ara</button>'
-+'<button type="button" data-a="video">📹 Görüntülü Ara</button>';
-if(isRegisteredAdmin()){
-h+='<div class="ctx-sep"></div><button type="button" data-a="mod">🛡️ Moderasyon</button>'
-+'<button type="button" data-a="delacc" class="danger">🗑️ Hesabı Sil</button>';
-}
-m.innerHTML=h;m.classList.remove("hidden");
-const mw=m.offsetWidth||175,mh=m.offsetHeight||190;
-let left=x,top=y;
-if(left+mw>window.innerWidth-8)left=window.innerWidth-mw-8;
-if(top+mh>window.innerHeight-8)top=window.innerHeight-mh-8;
-if(left<8)left=8;if(top<8)top=8;
-m.style.left=left+"px";m.style.top=top+"px";
-m.querySelector('[data-a="dm"]').onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");openDm(u.uid,u.nick)};
-m.querySelector('[data-a="voice"]').onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");startCall(u.uid,u.nick,false,false)};
-m.querySelector('[data-a="video"]').onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");startCall(u.uid,u.nick,true,false)};
-const mb=m.querySelector('[data-a="mod"]');
-if(mb)mb.onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");modPre=u.uid;openAdminPanel()};
-const dbn=m.querySelector('[data-a="delacc"]');
-if(dbn)dbn.onclick=function(){m.classList.add("hidden");document.querySelector(".nicks").classList.remove("open");deleteUserAccount(u)};
-}
-document.addEventListener("click",function(e){
-const m=$("nick-menu");
-if(!m.classList.contains("hidden")&&!m.contains(e.target))m.classList.add("hidden");
-const np=document.querySelector(".nicks");
-if(np.classList.contains("open")&&!np.contains(e.target)&&e.target.id!=="btn-people"&&!m.contains(e.target))np.classList.remove("open");
-});
-if(isMobile){
-$("btn-people").classList.remove("hidden");
-$("btn-people").onclick=function(e){e.stopPropagation();document.querySelector(".nicks").classList.toggle("open")};
-}
-
-/* ---- giriş / kayıt ---- */
-document.querySelectorAll(".tab").forEach(function(tab){tab.onclick=function(){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});tab.classList.add("active");const login=tab.dataset.tab==="login";$("login-form").classList.toggle("hidden",!login);$("register-form").classList.toggle("hidden",login)}});
-$("login-button").onclick=async function(){$("login-error").textContent="";this.disabled=true;try{const email=$("login-email").value.trim(),pass=$("login-pass").value;await auth.setPersistence($("remember-me").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);await auth.signInWithEmailAndPassword(email,pass)}catch(e){$("login-error").textContent="Giriş başarısız."}finally{this.disabled=false}};
-$("register-button").onclick=async function(){$("reg-error").textContent="";this.disabled=true;try{const nick=$("reg-nick").value.trim(),email=$("reg-email").value.trim(),pass=$("reg-pass").value;if(nick.length<3)throw new Error("Nick kısa");await auth.setPersistence($("remember-me-reg").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);const r=await auth.createUserWithEmailAndPassword(email,pass);await r.user.updateProfile({displayName:nick});await db.ref("users/"+r.user.uid).set({nick:nick,email:email,statusClass:"online",createdAt:Date.now()});$("reg-error").className="success";$("reg-error").textContent="Oluşturuldu!"}catch(e){$("reg-error").className="error";$("reg-error").textContent=e.message||"Hata"}finally{this.disabled=false}};
-$("login-pass").onkeydown=function(e){if(e.key==="Enter")$("login-button").click()};
-$("reg-pass").onkeydown=function(e){if(e.key==="Enter")$("register-button").click()};
-
-auth.onAuthStateChanged(async function(user){
-if(user){
-try{
-const delSnap=await db.ref("moderation/deletedAccounts/"+user.uid).once("value");
-if(delSnap.exists()){
-try{await user.delete()}catch(e){}
-await auth.signOut();
-$("login-error").textContent="Bu hesap moderatör tarafından kalıcı olarak silinmiş.";
-showAuth();
-return;
-}
-}catch(e){}
-
-let nick=user.displayName,savedStatus="online";
-try{
-const s=await db.ref("users/"+user.uid).once("value");
-const ud=s.val()||{};
-if(!nick)nick=ud.nick||user.email.split("@")[0];
-if(ud.statusClass&&["online","dnd","offline"].indexOf(ud.statusClass)>=0)savedStatus=ud.statusClass;
-await db.ref("users/"+user.uid).update({nick:nick,email:user.email||"",statusClass:savedStatus,lastSeen:Date.now()});
-}catch(e){if(!nick)nick="User"}
-
-currentUser={uid:user.uid,email:user.email,nick:nick};
-myStatusClass=savedStatus;
-syncStatusUi();
-sessionStart=Date.now();
-$("my-nick").textContent=nick;$("connection-status").textContent="Bağlı: "+nick;
-$("message-input").disabled=false;$("send-btn").disabled=false;
-showChat();await ensureDefaults();listenMeta();listenAllRegisteredUsers();joinChannel(currentChannel);listenDmInbox();listenBroadcasts();listenIncomingCalls();
-}else{
-if(messagesRef)messagesRef.off();
-if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{await presenceRef.remove()}catch(e){}}
-if(onlineRef)onlineRef.off();
-if(usersRosterRef)usersRosterRef.off();
-["channelList","moderation/bans","moderation/mutes","moderation/primes","moderation/tags","moderation/admins","moderation/deletedAccounts","moderation/logs"].forEach(function(p){try{db.ref(p).off()}catch(e){}});
-modListening=false;
-cleanupExtras();currentUser=null;closeAdmin();$("btn-mod").classList.add("hidden");showAuth();
-}
-});
-
-function listenAllRegisteredUsers(){
-if(usersRosterRef)usersRosterRef.off();
-usersRosterRef=db.ref("users");
-usersRosterRef.on("value",function(s){
-allUsers=s.val()||{};
-renderUsers();
-modRefresh();
-});
-}
-
-function joinChannel(id){
-if(!currentUser)return;
-if(messagesRef){messagesRef.off();messagesRef=null}
-if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{presenceRef.remove()}catch(e){}}
-if(onlineRef)onlineRef.off();
-Object.keys(msgEls).forEach(function(k){delete msgEls[k];delete msgData[k]});
-const prev=currentChannel;
-currentChannel=id;
-const ch=channelsMap[id]||{},dn=ch.name||id;
-$("current-channel").textContent="#"+dn;$("channel-topic").textContent=ch.topic||"";
-$("titlebar-text").textContent="Agalar Sohbet Grubu - [#"+dn+"]";$("sb-channel").textContent="#"+dn;
-renderChannelTabs();$("messages").innerHTML="";addSystem(currentUser.nick+" joined #"+dn);checkSelfBan();
-try{db.ref("channelThemes/"+prev).off()}catch(e){}
-listenTheme(id);
-messagesRef=db.ref("channels/"+id+"/messages").limitToLast(100);
-messagesRef.on("child_added",function(s){renderMessage(s.key,s.val(),false)});
-messagesRef.on("child_changed",function(s){renderMessage(s.key,s.val(),true)});
-messagesRef.on("child_removed",function(s){if(msgEls[s.key]){msgEls[s.key].remove();delete msgEls[s.key];delete msgData[s.key]}});
-if(!isBanned(currentUser.uid,currentUser.nick)&&myStatusClass!=="offline"){
-presenceRef=db.ref("channels/"+id+"/online/"+currentUser.uid);
-presenceRef.set({nick:currentUser.nick,uid:currentUser.uid,statusClass:myStatusClass,lastSeen:Date.now(),device:isMobile?"mobile":"desktop"});
-presenceRef.onDisconnect().remove();
-}else presenceRef=null;
-onlineRef=db.ref("channels/"+id+"/online");
-onlineRef.on("value",function(s){channelUsers=s.val()||{};renderUsers();modRefresh()});
-}
-
-/* Sağ panel: Tüm kayıtlı üyeleri Çevrimiçi / Rahatsız Etme / Çevrimdışı sınıflarına ayırır */
-function renderUsers(){
-if(!currentUser)return;
-const ul=$("user-list");ul.innerHTML="";
-const rosterMap={};
-Object.keys(allUsers).forEach(function(uid){
-if(deletedAccountsMap[uid])return;
-const u=allUsers[uid];
-rosterMap[uid]={uid:uid,nick:u.nick||uid,statusClass:getUserStatus(uid),device:channelUsers[uid]?channelUsers[uid].device:""};
-});
-Object.keys(channelUsers).forEach(function(uid){
-if(deletedAccountsMap[uid])return;
-const cu=channelUsers[uid];
-if(!rosterMap[uid]){
-rosterMap[uid]={uid:uid,nick:cu.nick||uid,statusClass:getUserStatus(uid),device:cu.device||""};
-}else{
-rosterMap[uid].device=cu.device||rosterMap[uid].device;
-}
-});
-const allArr=Object.values(rosterMap);
-const groups=[
-{key:"online",title:"🟢 Çevrimiçi",dot:"st-online"},
-{key:"dnd",title:"⛔ Rahatsız Etme",dot:"st-dnd"},
-{key:"offline",title:"⚫ Çevrimdışı",dot:"st-offline"}
-];
-const onlineCount=allArr.filter(function(x){return x.statusClass==="online"}).length;
-$("user-count").textContent="("+onlineCount+"/"+allArr.length+")";
-
-groups.forEach(function(g){
-const items=allArr.filter(function(u){return u.statusClass===g.key})
-.sort(function(a,b){return (a.nick||"").localeCompare(b.nick||"")});
-const hdr=document.createElement("div");
-hdr.className="roster-group-hdr";
-hdr.innerHTML='<span>'+g.title+'</span><span>'+items.length+'</span>';
-ul.appendChild(hdr);
-
-items.forEach(function(u){
-const li=document.createElement("li");
-if(u.uid===currentUser.uid)li.classList.add("me");
-if(g.key==="offline")li.classList.add("offline-item");
-let h='<span class="st-dot '+g.dot+'"></span>';
-h+=primesMap[u.uid]?'<span class="rainbow">'+escapeHtml(u.nick||"?")+'</span>':escapeHtml(u.nick||"?");
-if(adminsMap[u.uid])h+=' <span style="font-size:9px;background:#ff00cc;color:#1a001f;padding:0 3px;border-radius:2px;font-weight:bold">ADMIN</span>';
-if(visibleTag(u.uid))h+=' <span style="font-size:9px;background:#ddd;color:#333;padding:0 3px;border-radius:2px">'+escapeHtml(visibleTag(u.uid))+'</span>';
-if(u.device==="mobile")h+=" 📱";
-li.innerHTML=h;
-li.onclick=function(e){e.stopPropagation();showNickMenu(u,e.clientX,e.clientY)};
-ul.appendChild(li);
-});
-});
-}
-
-function renderMessage(id,msg,update){
-if(!msg)return;
-msgData[id]=msg;
-let div=msgEls[id];
-if(!div){div=document.createElement("div");div.dataset.id=id;msgEls[id]=div;$("messages").appendChild(div)}
-const own=msg.uid===(currentUser&&currentUser.uid);
-div.className="message"+(own?" own":"")+(msg.type==="system"?" system":"")+(msg.type==="announce"?" announce":"");
-
-/* Fotoğraftaki gibi arama baloncukları */
-if(msg.type==="call_event"){
-const isDark=!!(THEMES[effectiveTheme()]&&THEMES[effectiveTheme()].dark);
-const label=msg.ended?(msg.video?"Görüntülü arama bitti":"Sesli arama bitti"):(msg.video?"Görüntülü arama":"Sesli arama");
-const ico=msg.video?"📹":"📞";
-div.innerHTML='<div class="call-event-bubble'+(isDark?" dark-mode":"")+'"><div class="call-event-ico">'+ico+'</div><div class="call-event-meta"><span class="call-event-title">'+escapeHtml(label)+'</span><span class="call-event-sub">'+escapeHtml(msg.nick||"")+' · '+formatShortTime(msg.time)+'</span></div></div>';
-div.querySelector(".call-event-bubble").onclick=function(){
-if(msg.uid&&msg.uid!==(currentUser&&currentUser.uid)){
-startCall(msg.uid,msg.nick||"Kullanıcı",!!msg.video,false);
-}else{
-$("btn-call-hub").click();
-}
-};
-if(!update)$("messages").scrollTop=$("messages").scrollHeight;
-return;
-}
-
-if(msg.type==="system"){
-div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
-const age=Date.now()-(msg.time||Date.now());
-const rem=Math.max(5000,THREE_MIN_MS-age);
-setTimeout(function(){if(div.parentNode)div.remove();delete msgEls[id];delete msgData[id]},rem);
-return;
-}
-if(msg.type==="announce"){div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>📢 <span class="text">DUYURU ('+escapeHtml(msg.nick)+'): '+escapeHtml(msg.text)+'</span>';return}
-if(msg.type==="action"){div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* '+escapeHtml(msg.nick)+' '+escapeHtml(msg.text)+'</span>';return}
-
-let badges="";
-if(msg.uid&&primesMap[msg.uid])badges+='<span class="prime">★</span>';
-if(msg.uid&&adminsMap[msg.uid])badges+='<span class="tag" style="background:#ff00cc;color:#1a001f;font-weight:bold">ADMIN</span>';
-if(msg.uid&&visibleTag(msg.uid))badges+='<span class="tag">'+escapeHtml(visibleTag(msg.uid))+'</span>';
-let body="";
-if(msg.replyTo&&msg.replyTo.nick){
-body+='<div class="reply-quote">↩ <b>'+escapeHtml(msg.replyTo.nick)+'</b>: '+escapeHtml(msg.replyTo.text||"")+'</div>';
-}
-if(msg.image)body+='<img class="message-img" src="'+msg.image+'" alt="foto">';
-if(msg.voice)body+=voiceCardHtml(msg.voice);
-if(msg.music)body+=musicCardHtml(msg.music);
-if(msg.text)body+='<span class="text">'+escapeHtml(msg.text)+'</span>';
-if(msg.edited)body+='<span class="edited">(düzenlendi)</span>';
-let reacts='<div class="reactions">';
-if(msg.reactions){Object.keys(msg.reactions).forEach(function(emoji){const users=msg.reactions[emoji]||{};const count=Object.keys(users).length;if(!count)return;const mine=currentUser&&users[currentUser.uid];reacts+='<span class="react-chip'+(mine?" mine":"")+'" data-emoji="'+escapeHtml(emoji)+'">'+escapeHtml(emoji)+' '+count+'</span>'})}
-reacts+='</div>';
-const html='<span class="time">['+formatTime(msg.time)+']</span>'+badges+nickHtml(msg.nick,msg.uid)+' '+body+reacts;
-if(div._html===html)return;
-div._html=html;div.innerHTML=html;
-
-bindMusic(div);
-bindVoiceCards(div);
-const img=div.querySelector(".message-img");
-if(img)img.onclick=function(e){e.stopPropagation();$("lightbox-img").src=img.src;$("lightbox").classList.remove("hidden")};
-div.querySelectorAll(".react-chip").forEach(function(chip){chip.onclick=function(e){e.stopPropagation();toggleReaction(id,msgData[id],chip.dataset.emoji)}});
-div.oncontextmenu=function(e){e.preventDefault();showCtx(id,e.clientX,e.clientY)};
-let lastTap=0;
-div.ontouchend=function(e){
-const now=Date.now();
-if(now-lastTap<300){e.preventDefault();const t=e.changedTouches[0];showCtx(id,t.clientX,t.clientY)}
-lastTap=now;
-};
-div.ondblclick=function(e){
-if(e.target.closest("button,a,.react-chip,.voice-card"))return;
-toggleReaction(id,msgData[id],"❤️");
-};
-if(!update)$("messages").scrollTop=$("messages").scrollHeight;
-}
-
-function toggleReaction(id,msg,emoji){
-if(!currentUser||!msg)return;
-const path="channels/"+currentChannel+"/messages/"+id+"/reactions/"+emoji+"/"+currentUser.uid;
-const has=msg.reactions&&msg.reactions[emoji]&&msg.reactions[emoji][currentUser.uid];
-if(has)db.ref(path).remove();else db.ref(path).set(true);
-}
-function addSystem(t){
-const d=document.createElement("div");
-d.className="message system";
-d.innerHTML='<span class="time">['+formatTime()+']</span><span class="text">*** '+escapeHtml(t)+'</span>';
-$("messages").appendChild(d);
-$("messages").scrollTop=$("messages").scrollHeight;
-setTimeout(function(){if(d.parentNode)d.remove()},THREE_MIN_MS);
-}
-
-function sendMessage(){
-const text=$("message-input").value.trim();
-if(!text||!currentUser)return;
-const low=text.toLowerCase();
-
-if(low==="admin"||low==="/admin"){$("message-input").value="";openAdminFlow();return}
-if(blockedCheck()){$("message-input").value="";return}
-
-if(text.startsWith("/")){
-const p=text.slice(1).trim().split(/\s+/),cmd=p[0].toLowerCase(),arg=p.slice(1).join(" ").trim().toLowerCase();
-if(cmd==="temalar"||cmd==="themes")openThemePicker();
-else if(cmd==="tema"||cmd==="theme"){
-if(!arg){openThemePicker()}
-else if(THEMES[arg])setChannelTheme(arg);
-else addSystem("Bilinmeyen tema. /temalar ile bak.");
-}
-else if(cmd==="me"&&arg)db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:p.slice(1).join(" "),time:Date.now(),type:"action"});
-else if(cmd==="join"&&arg){const id=slugify(arg.replace(/^#/,""));if(channelsMap[id])joinChannel(id)}
-else if(cmd==="clear")$("messages").innerHTML="";
-else if(cmd==="duyuru"){
-if(!canBroadcast())addSystem("/duyuru sadece adminler içindir.");
-else{const dt=p.slice(1).join(" ").trim();if(!dt)addSystem("Kullanım: /duyuru mesajınız");else sendBroadcast(dt)}
-}
-else if(cmd==="help")addSystem("/tema /temalar /me /join /clear /admin /duyuru (admin)");
-else addSystem("Bilinmeyen: "+cmd+" — /help");
-}else{
-const payload={uid:currentUser.uid,nick:currentUser.nick,text:text,time:Date.now(),type:"message"};
-if(replyTarget){payload.replyTo=replyTarget;clearReply()}
-db.ref("channels/"+currentChannel+"/messages").push(payload);
-}
-$("message-input").value="";$("message-input").focus();ep.classList.add("hidden");
-}
-$("send-btn").onclick=sendMessage;
-$("message-input").onkeydown=function(e){if(e.key==="Enter")sendMessage()};
-$("btn-logout").onclick=async function(){
-try{
-if(currentUser)await db.ref("users/"+currentUser.uid).update({statusClass:"offline",lastSeen:Date.now()});
-if(presenceRef){try{presenceRef.onDisconnect().cancel()}catch(e){}try{await presenceRef.remove()}catch(e){}}
-await auth.signOut();
-}catch(e){}
-};
-$("my-nick").onclick=function(){$("btn-profile").click()};
-setInterval(function(){$("sb-time").textContent=new Date().toLocaleTimeString("tr-TR")},1000);
-})();
-</script>
-</body>
-</html>
+main.querySelectorAll("[data-add]").forEach(function(b){b
