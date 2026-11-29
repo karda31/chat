@@ -99,7 +99,9 @@ button { cursor:pointer; }
     gap:12px;
 }
 
-.auth-form input {
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
     width:100%;
     padding:14px;
     background:#111722;
@@ -400,11 +402,11 @@ button { cursor:pointer; }
         <p class="auth-desc">Hesap oluştur veya giriş yap</p>
 
         <div class="tabs">
-            <button class="tab active" data-tab="login">Giriş Yap</button>
-            <button class="tab" data-tab="register">Hesap Aç</button>
+            <button type="button" class="tab active" data-tab="login">Giriş Yap</button>
+            <button type="button" class="tab" data-tab="register">Hesap Aç</button>
         </div>
 
-        <form id="login-form" class="auth-form">
+        <form id="login-form" class="auth-form" onsubmit="return false;">
             <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
 
@@ -413,11 +415,11 @@ button { cursor:pointer; }
                 Bilgilerimi bu cihazda kaydet
             </label>
 
-            <button type="submit" id="login-button">Giriş Yap</button>
+            <button type="button" id="login-button">Giriş Yap</button>
             <p id="login-error" class="error"></p>
         </form>
 
-        <form id="register-form" class="auth-form hidden">
+        <form id="register-form" class="auth-form hidden" onsubmit="return false;">
             <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
             <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
@@ -427,7 +429,7 @@ button { cursor:pointer; }
                 Bilgilerimi bu cihazda kaydet
             </label>
 
-            <button type="submit" id="register-button">Hesap Oluştur</button>
+            <button type="button" id="register-button">Hesap Oluştur</button>
             <p id="reg-error" class="error"></p>
         </form>
 
@@ -526,8 +528,6 @@ button { cursor:pointer; }
 
 </div>
 
-<!-- FIREBASE VE MEVCUT SOHBET KODU -->
-
 <script src="config.js"></script>
 <script src="app.js"></script>
 
@@ -553,11 +553,9 @@ button { cursor:pointer; }
 
     const auth = firebase.auth();
 
-    // GİRİŞ / KAYIT SEKME DEĞİŞTİRME
-
+    // Sekme değiştirme
     document.querySelectorAll(".tab").forEach(function(tab) {
         tab.addEventListener("click", function() {
-
             document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
             tab.classList.add("active");
 
@@ -571,173 +569,170 @@ button { cursor:pointer; }
 
             loginError.textContent = "";
             registerError.textContent = "";
+            registerError.className = "error";
         });
     });
-
-    // GİRİŞ HATALARI
 
     function loginErrorMessage(error) {
         switch(error.code) {
             case "auth/wrong-password":
                 return "Şifre yanlış! Tekrar deneyin.";
-
             case "auth/user-not-found":
                 return "Bu e-posta ile hesap bulunamadı.";
-
             case "auth/invalid-email":
                 return "Geçerli bir e-posta adresi girin.";
-
             case "auth/invalid-credential":
                 return "E-posta veya şifre yanlış!";
-
             case "auth/too-many-requests":
                 return "Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.";
-
             case "auth/network-request-failed":
                 return "İnternet bağlantınızı kontrol edin.";
-
             default:
-                return "Giriş yapılamadı: " + error.message;
+                return "Giriş yapılamadı: " + (error.message || "Bilinmeyen hata");
         }
     }
 
-    // FORM GÖNDERİMLERİNİ KONTROL ET
-    // Capture kullanımı mevcut app.js form dinleyicilerinin
-    // aynı işlemi ikinci kez yapmasını önler.
+    function showChat() {
+        authScreen.classList.add("hidden");
+        chatScreen.classList.remove("hidden");
+    }
 
-    document.addEventListener("submit", async function(event) {
+    function showAuth() {
+        chatScreen.classList.add("hidden");
+        authScreen.classList.remove("hidden");
+    }
 
-        if (event.target !== loginForm && event.target !== registerForm) {
-            return;
-        }
+    // Form native submit'i engelle (URL'de ? çıkmasın)
+    loginForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    });
+    registerForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    });
 
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
+    // GİRİŞ
+    loginButton.addEventListener("click", async function() {
+        loginError.textContent = "";
+        loginButton.disabled = true;
+        loginButton.textContent = "Kontrol ediliyor...";
 
-        // GİRİŞ
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-pass").value;
+        const remember = document.getElementById("remember-me").checked;
 
-        if (event.target === loginForm) {
-
-            loginError.textContent = "";
-            loginButton.disabled = true;
-            loginButton.textContent = "Kontrol ediliyor...";
-
-            const email = document.getElementById("login-email").value.trim();
-            const password = document.getElementById("login-pass").value;
-            const remember = document.getElementById("remember-me").checked;
-
-            try {
-                // Oturum kalıcılığı
-                await auth.setPersistence(
-                    remember
-                        ? firebase.auth.Auth.Persistence.LOCAL
-                        : firebase.auth.Auth.Persistence.SESSION
-                );
-
-                await auth.signInWithEmailAndPassword(email, password);
-
-                loginError.textContent = "";
-
-            } catch(error) {
-                loginError.textContent = loginErrorMessage(error);
-            } finally {
-                loginButton.disabled = false;
-                loginButton.textContent = "Giriş Yap";
+        try {
+            if (!email || !password) {
+                throw { code: "auth/invalid-email", message: "E-posta ve şifre gerekli." };
             }
 
-            return;
+            await auth.setPersistence(
+                remember
+                    ? firebase.auth.Auth.Persistence.LOCAL
+                    : firebase.auth.Auth.Persistence.SESSION
+            );
+
+            await auth.signInWithEmailAndPassword(email, password);
+            showChat();
+
+        } catch(error) {
+            loginError.textContent = loginErrorMessage(error);
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Giriş Yap";
         }
+    });
 
-        // HESAP OLUŞTURMA
+    // KAYIT
+    registerButton.addEventListener("click", async function() {
+        registerError.textContent = "";
+        registerError.className = "error";
+        registerButton.disabled = true;
+        registerButton.textContent = "Hesap oluşturuluyor...";
 
-        if (event.target === registerForm) {
+        const nick = document.getElementById("reg-nick").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-pass").value;
+        const remember = document.getElementById("remember-me-reg").checked;
 
-            registerError.textContent = "";
-            registerButton.disabled = true;
-            registerButton.textContent = "Hesap oluşturuluyor...";
-
-            const nick = document.getElementById("reg-nick").value.trim();
-            const email = document.getElementById("reg-email").value.trim();
-            const password = document.getElementById("reg-pass").value;
-            const remember = document.getElementById("remember-me-reg").checked;
-
-            try {
-
-                if (!nick) {
-                    throw new Error("Lütfen bir nick girin.");
-                }
-
-                if (nick.length > 20) {
-                    throw new Error("Nick en fazla 20 karakter olabilir.");
-                }
-
-                // Oturum kalıcılığı
-                await auth.setPersistence(
-                    remember
-                        ? firebase.auth.Auth.Persistence.LOCAL
-                        : firebase.auth.Auth.Persistence.SESSION
-                );
-
-                const result = await auth.createUserWithEmailAndPassword(email, password);
-
-                await result.user.updateProfile({
-                    displayName: nick
-                });
-
-                registerError.className = "success";
-                registerError.textContent = "Hesabınız oluşturuldu! Sohbete yönlendiriliyorsunuz.";
-
-            } catch(error) {
-
-                registerError.className = "error";
-
-                if (error.code === "auth/email-already-in-use") {
-                    registerError.textContent = "Bu e-posta adresi zaten kullanılıyor.";
-                } else if (error.code === "auth/weak-password") {
-                    registerError.textContent = "Şifre en az 6 karakter olmalıdır.";
-                } else if (error.code === "auth/invalid-email") {
-                    registerError.textContent = "Geçerli bir e-posta girin.";
-                } else {
-                    registerError.textContent = error.message;
-                }
-
-            } finally {
-                registerButton.disabled = false;
-                registerButton.textContent = "Hesap Oluştur";
+        try {
+            if (!nick) {
+                throw new Error("Lütfen bir nick girin.");
             }
-        }
+            if (nick.length > 20) {
+                throw new Error("Nick en fazla 20 karakter olabilir.");
+            }
+            if (!email || !password) {
+                throw new Error("E-posta ve şifre gerekli.");
+            }
 
-    }, true);
+            await auth.setPersistence(
+                remember
+                    ? firebase.auth.Auth.Persistence.LOCAL
+                    : firebase.auth.Auth.Persistence.SESSION
+            );
+
+            const result = await auth.createUserWithEmailAndPassword(email, password);
+
+            await result.user.updateProfile({
+                displayName: nick
+            });
+
+            registerError.className = "success";
+            registerError.textContent = "Hesabınız oluşturuldu! Yönlendiriliyorsunuz...";
+
+            showChat();
+
+        } catch(error) {
+            registerError.className = "error";
+
+            if (error.code === "auth/email-already-in-use") {
+                registerError.textContent = "Bu e-posta adresi zaten kullanılıyor.";
+            } else if (error.code === "auth/weak-password") {
+                registerError.textContent = "Şifre en az 6 karakter olmalıdır.";
+            } else if (error.code === "auth/invalid-email") {
+                registerError.textContent = "Geçerli bir e-posta girin.";
+            } else {
+                registerError.textContent = error.message || "Kayıt yapılamadı.";
+            }
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Hesap Oluştur";
+        }
+    });
+
+    // Enter tuşu ile de çalışsın
+    document.getElementById("login-pass").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            loginButton.click();
+        }
+    });
+    document.getElementById("reg-pass").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            registerButton.click();
+        }
+    });
 
     // OTURUM KONTROLÜ
-
     auth.onAuthStateChanged(function(user) {
-
         if (user) {
-
-            authScreen.classList.add("hidden");
-            chatScreen.classList.remove("hidden");
-
+            showChat();
         } else {
-
-            chatScreen.classList.add("hidden");
-            authScreen.classList.remove("hidden");
-
+            showAuth();
         }
-
     });
 
     // ÇIKIŞ
-
     document.getElementById("btn-logout").addEventListener("click", async function() {
-
         try {
             await auth.signOut();
+            showAuth();
         } catch(error) {
             alert("Çıkış yapılamadı: " + error.message);
         }
-
     });
 
 })();
