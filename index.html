@@ -11,432 +11,368 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing:border-box; margin:0; padding:0; }
 
 body {
-    background: #10131a;
-    color: #e4e8f0;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+    background:#10131a;
+    color:#e4e8f0;
+    font-family:Arial,sans-serif;
+    min-height:100vh;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display:none !important; }
 
-/* GİRİŞ EKRANI */
+button { cursor:pointer; }
+
+/* GİRİŞ */
 
 .auth-screen {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background:
-      radial-gradient(circle at 50% 20%, #263b59, transparent 45%),
-      #10131a;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:radial-gradient(circle at 50% 20%,#263b59,transparent 45%),#10131a;
 }
 
 .auth-box {
-    width: 100%;
-    max-width: 420px;
-    padding: 35px;
-    background: #1b202b;
-    border: 1px solid #303949;
-    border-radius: 16px;
-    box-shadow: 0 20px 70px #0008;
+    width:100%;
+    max-width:420px;
+    padding:35px;
+    background:#1b202b;
+    border:1px solid #303949;
+    border-radius:16px;
+    box-shadow:0 20px 70px #0008;
 }
 
 .auth-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:15px;
 }
 
-.auth-logo .icon,
-.logo .icon {
-    width: 38px;
-    height: 38px;
-    background: #4388ef;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    font-size: 25px;
-    font-weight: bold;
+.auth-logo .icon,.logo .icon {
+    width:38px;
+    height:38px;
+    background:#4388ef;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-size:25px;
+    font-weight:bold;
 }
 
-.auth-logo h1 {
-    font-size: 25px;
-}
+.auth-logo h1 { font-size:25px; }
 
 .auth-desc {
-    text-align: center;
-    color: #9ba8bb;
-    margin-bottom: 25px;
+    text-align:center;
+    color:#9ba8bb;
+    margin-bottom:25px;
 }
 
 .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
 }
 
 .tabs button {
-    flex: 1;
-    padding: 12px;
-    background: #282f3d;
-    color: #aab5c6;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+    flex:1;
+    padding:12px;
+    background:#282f3d;
+    color:#aab5c6;
+    border:none;
+    border-radius:8px;
 }
 
 .tabs button.active {
-    background: #347fe5;
-    color: white;
+    background:#347fe5;
+    color:white;
 }
 
 .auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
 }
 
 .auth-form input {
-    width: 100%;
-    padding: 14px;
-    background: #111722;
-    color: white;
-    border: 1px solid #394457;
-    border-radius: 8px;
-    outline: none;
+    width:100%;
+    padding:14px;
+    background:#111722;
+    color:white;
+    border:1px solid #394457;
+    border-radius:8px;
+    outline:none;
 }
 
-.auth-form input:focus {
-    border-color: #4388ef;
-}
+.auth-form input:focus { border-color:#4388ef; }
 
 .auth-form button {
-    padding: 14px;
-    background: #347fe5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
+    padding:14px;
+    background:#347fe5;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
 }
 
-.auth-form button:hover {
-    background: #2268c9;
+.auth-form button:hover { background:#2268c9; }
+
+.auth-form button:disabled {
+    opacity:.6;
+    cursor:wait;
 }
 
 .error {
-    color: #ff6868;
-    font-size: 13px;
+    color:#ff6868;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.success {
+    color:#70c99b;
+    font-size:13px;
 }
 
 .setup-note {
-    margin-top: 20px;
-    text-align: center;
-    color: #758297;
-    font-size: 12px;
+    margin-top:20px;
+    text-align:center;
+    color:#758297;
+    font-size:12px;
 }
 
-/* SOHBET UYGULAMASI */
+/* SOHBET */
 
 .app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
 }
 
 .menubar {
-    height: 34px;
-    background: #171c26;
-    border-bottom: 1px solid #303949;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 0 16px;
-    color: #aab5c6;
-    font-size: 13px;
-}
-
-.menu-item {
-    cursor: pointer;
+    height:34px;
+    background:#171c26;
+    border-bottom:1px solid #303949;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    padding:0 16px;
+    color:#aab5c6;
+    font-size:13px;
 }
 
 .topbar {
-    height: 65px;
-    background: #1c2330;
-    border-bottom: 1px solid #303949;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
+    height:65px;
+    background:#1c2330;
+    border-bottom:1px solid #303949;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 19px;
-    font-weight: bold;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:19px;
+    font-weight:bold;
 }
 
-.logo .icon {
-    width: 35px;
-    height: 35px;
-}
+.logo .icon { width:35px; height:35px; }
 
 .status-text {
-    color: #70c99b;
-    font-size: 13px;
+    color:#70c99b;
+    font-size:13px;
 }
 
 .ctrl {
-    padding: 9px 17px;
-    background: #303b4e;
-    color: white;
-    border: 1px solid #46546a;
-    border-radius: 6px;
-    cursor: pointer;
+    padding:9px 17px;
+    background:#303b4e;
+    color:white;
+    border:1px solid #46546a;
+    border-radius:6px;
 }
 
-.ctrl:hover {
-    background: #a83d48;
-}
+.ctrl:hover { background:#a83d48; }
 
 .main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 190px;
-    min-height: 0;
-    height: calc(100vh - 130px);
+    flex:1;
+    display:grid;
+    grid-template-columns:220px minmax(0,1fr) 190px;
+    min-height:0;
+    height:calc(100vh - 130px);
 }
 
 .sidebar {
-    background: #191f2a;
-    border-right: 1px solid #303949;
-    overflow-y: auto;
+    background:#191f2a;
+    border-right:1px solid #303949;
+    overflow-y:auto;
 }
 
 .nicks {
-    border-right: none;
-    border-left: 1px solid #303949;
+    border-right:none;
+    border-left:1px solid #303949;
 }
 
 .panel-title {
-    padding: 16px;
-    font-weight: bold;
-    color: #aab9ce;
-    border-bottom: 1px solid #303949;
+    padding:16px;
+    font-weight:bold;
+    color:#aab9ce;
+    border-bottom:1px solid #303949;
 }
 
-#channel-list,
-#user-list {
-    list-style: none;
-    padding: 10px;
+#channel-list,#user-list {
+    list-style:none;
+    padding:10px;
 }
 
 #channel-list li {
-    padding: 12px;
-    color: #aebbd0;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-bottom: 4px;
+    padding:12px;
+    color:#aebbd0;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:4px;
 }
 
-#channel-list li:hover {
-    background: #29364a;
-}
+#channel-list li:hover { background:#29364a; }
 
 #channel-list li.active {
-    background: #284b78;
-    color: white;
+    background:#284b78;
+    color:white;
 }
 
-.panel-bottom {
-    padding: 12px;
-}
+.panel-bottom { padding:12px; }
 
 #join-btn {
-    width: 100%;
-    padding: 10px;
-    background: #29364a;
-    border: 1px solid #40516b;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
+    width:100%;
+    padding:10px;
+    background:#29364a;
+    border:1px solid #40516b;
+    color:white;
+    border-radius:6px;
 }
 
 #user-list li {
-    padding: 9px;
-    color: #b8c7dc;
-    font-size: 13px;
+    padding:9px;
+    color:#b8c7dc;
+    font-size:13px;
 }
 
 .chat-area {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    background: #111722;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:#111722;
 }
 
 .channel-bar {
-    height: 55px;
-    background: #1a2230;
-    border-bottom: 1px solid #303949;
-    display: flex;
-    align-items: center;
-    padding: 0 20px;
-    gap: 15px;
+    height:55px;
+    background:#1a2230;
+    border-bottom:1px solid #303949;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    gap:15px;
 }
 
 .chan-name {
-    font-size: 17px;
-    font-weight: bold;
-    color: #70aaff;
+    font-size:17px;
+    font-weight:bold;
+    color:#70aaff;
 }
 
 .topic {
-    font-size: 12px;
-    color: #8795a9;
+    font-size:12px;
+    color:#8795a9;
 }
 
 .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
+    flex:1;
+    overflow-y:auto;
+    padding:20px;
 }
 
 .input-area {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px;
-    background: #1a2230;
-    border-top: 1px solid #303949;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    background:#1a2230;
+    border-top:1px solid #303949;
 }
 
 .nick-box {
-    color: #70aaff;
-    font-weight: bold;
-    white-space: nowrap;
+    color:#70aaff;
+    font-weight:bold;
+    white-space:nowrap;
 }
 
 #message-input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    background: #111722;
-    color: white;
-    border: 1px solid #39475b;
-    border-radius: 7px;
-    outline: none;
-}
-
-#message-input:focus {
-    border-color: #4388ef;
+    flex:1;
+    min-width:0;
+    padding:13px;
+    background:#111722;
+    color:white;
+    border:1px solid #39475b;
+    border-radius:7px;
+    outline:none;
 }
 
 #send-btn {
-    padding: 12px 20px;
-    background: #347fe5;
-    border: none;
-    color: white;
-    border-radius: 7px;
-    cursor: pointer;
+    padding:12px 20px;
+    background:#347fe5;
+    border:none;
+    color:white;
+    border-radius:7px;
 }
 
-#send-btn:disabled,
-#message-input:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+#send-btn:disabled,#message-input:disabled {
+    opacity:.45;
+    cursor:not-allowed;
 }
 
 .statusbar {
-    height: 31px;
-    background: #1c2330;
-    border-top: 1px solid #303949;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 14px;
-    color: #8391a6;
-    font-size: 12px;
+    height:31px;
+    background:#1c2330;
+    border-top:1px solid #303949;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 14px;
+    color:#8391a6;
+    font-size:12px;
 }
 
-/* MOBİL */
-
-@media (max-width: 750px) {
-    .main {
-        grid-template-columns: 130px minmax(0, 1fr);
-    }
-
-    .nicks {
-        display: none;
-    }
-
-    .topbar {
-        padding: 0 10px;
-    }
-
-    .logo {
-        font-size: 15px;
-    }
-
-    .channel-bar {
-        padding: 0 10px;
-        gap: 8px;
-    }
-
-    .topic {
-        display: none;
-    }
-
-    .input-area {
-        padding: 8px;
-        gap: 5px;
-    }
-
-    #send-btn {
-        padding: 12px;
-    }
-
-    .nick-box {
-        display: none;
-    }
-
-    .auth-box {
-        padding: 25px 18px;
-    }
+@media(max-width:750px) {
+    .main { grid-template-columns:130px minmax(0,1fr); }
+    .nicks { display:none; }
+    .topbar { padding:0 10px; }
+    .logo { font-size:15px; }
+    .channel-bar { padding:0 10px; gap:8px; }
+    .topic { display:none; }
+    .input-area { padding:8px; gap:5px; }
+    #send-btn { padding:12px; }
+    .nick-box { display:none; }
+    .auth-box { padding:25px 18px; }
 }
 
-@media (max-width: 420px) {
-    .main {
-        grid-template-columns: 100px minmax(0, 1fr);
-    }
-
-    #channel-list li {
-        font-size: 12px;
-        padding: 10px 5px;
-    }
+@media(max-width:420px) {
+    .main { grid-template-columns:100px minmax(0,1fr); }
+    #channel-list li { font-size:12px; padding:10px 5px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- GİRİŞ VE KAYIT -->
+<!-- GİRİŞ / KAYIT -->
+
 <div id="auth-screen" class="auth-screen">
     <div class="auth-box">
 
@@ -455,7 +391,7 @@ body {
         <form id="login-form" class="auth-form">
             <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
-            <button type="submit">Giriş Yap</button>
+            <button type="submit" id="login-button">Giriş Yap</button>
             <p id="login-error" class="error"></p>
         </form>
 
@@ -463,18 +399,19 @@ body {
             <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
             <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
             <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
-            <button type="submit">Hesap Oluştur</button>
+            <button type="submit" id="register-button">Hesap Oluştur</button>
             <p id="reg-error" class="error"></p>
         </form>
 
         <p class="setup-note" id="setup-note">
-            İlk kurulum için README dosyasına bak.
+            mIRC Online'a hoş geldin!
         </p>
 
     </div>
 </div>
 
 <!-- SOHBET -->
+
 <div id="chat-screen" class="app hidden">
 
     <div class="menubar">
@@ -504,7 +441,6 @@ body {
     <div class="main">
 
         <aside class="sidebar channels">
-
             <div class="panel-title">Channels</div>
 
             <ul id="channel-list">
@@ -518,7 +454,6 @@ body {
             <div class="panel-bottom">
                 <button id="join-btn">+ Join</button>
             </div>
-
         </aside>
 
         <main class="chat-area">
@@ -531,7 +466,6 @@ body {
             <div class="messages" id="messages"></div>
 
             <div class="input-area">
-
                 <div class="nick-box" id="my-nick">-</div>
 
                 <input
@@ -543,63 +477,225 @@ body {
                 >
 
                 <button id="send-btn" disabled>Send</button>
-
             </div>
 
         </main>
 
         <aside class="sidebar nicks">
-
             <div class="panel-title">
                 Nick List <span id="user-count">(0)</span>
             </div>
-
             <ul id="user-list"></ul>
-
         </aside>
 
     </div>
 
     <footer class="statusbar">
-        <div class="sb-left">
-            <span id="sb-info">Hazır</span>
-        </div>
-
+        <div class="sb-left"><span id="sb-info">Hazır</span></div>
         <div class="sb-center"></div>
-
-        <div class="sb-right">
-            <span id="sb-time"></span>
-        </div>
+        <div class="sb-right"><span id="sb-time"></span></div>
     </footer>
 
 </div>
 
-<!-- FIREBASE AYARLARI VE UYGULAMA -->
+<!-- FIREBASE VE MEVCUT SOHBET KODU -->
+
 <script src="config.js"></script>
 <script src="app.js"></script>
 
-<!-- OTURUM KONTROLÜ -->
 <script>
 (function() {
-    if (typeof firebase === "undefined" ||
-        !firebase.apps ||
-        firebase.apps.length === 0) {
-        console.error("Firebase başlatılamadı. config.js dosyasını kontrol edin.");
-        return;
-    }
 
     const authScreen = document.getElementById("auth-screen");
     const chatScreen = document.getElementById("chat-screen");
 
-    firebase.auth().onAuthStateChanged(function(user) {
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+
+    const loginError = document.getElementById("login-error");
+    const registerError = document.getElementById("reg-error");
+
+    const loginButton = document.getElementById("login-button");
+    const registerButton = document.getElementById("register-button");
+
+    if (typeof firebase === "undefined" || !firebase.apps.length) {
+        loginError.textContent = "Firebase bağlantısı kurulamadı. config.js dosyasını kontrol edin.";
+        return;
+    }
+
+    const auth = firebase.auth();
+
+    // GİRİŞ / KAYIT SEKME DEĞİŞTİRME
+
+    document.querySelectorAll(".tab").forEach(function(tab) {
+        tab.addEventListener("click", function() {
+
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            if (tab.dataset.tab === "login") {
+                loginForm.classList.remove("hidden");
+                registerForm.classList.add("hidden");
+            } else {
+                registerForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+            }
+
+            loginError.textContent = "";
+            registerError.textContent = "";
+        });
+    });
+
+    // GİRİŞ HATALARI
+
+    function loginErrorMessage(error) {
+        switch(error.code) {
+            case "auth/wrong-password":
+                return "Şifre yanlış! Tekrar deneyin.";
+
+            case "auth/user-not-found":
+                return "Bu e-posta ile hesap bulunamadı.";
+
+            case "auth/invalid-email":
+                return "Geçerli bir e-posta adresi girin.";
+
+            case "auth/invalid-credential":
+                return "E-posta veya şifre yanlış!";
+
+            case "auth/too-many-requests":
+                return "Çok fazla deneme yaptınız. Biraz sonra tekrar deneyin.";
+
+            case "auth/network-request-failed":
+                return "İnternet bağlantınızı kontrol edin.";
+
+            default:
+                return "Giriş yapılamadı: " + error.message;
+        }
+    }
+
+    // FORM GÖNDERİMLERİNİ KONTROL ET
+    // Capture kullanımı mevcut app.js form dinleyicilerinin
+    // aynı işlemi ikinci kez yapmasını önler.
+
+    document.addEventListener("submit", async function(event) {
+
+        if (event.target !== loginForm && event.target !== registerForm) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        // GİRİŞ
+
+        if (event.target === loginForm) {
+
+            loginError.textContent = "";
+            loginButton.disabled = true;
+            loginButton.textContent = "Kontrol ediliyor...";
+
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-pass").value;
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+
+                loginError.textContent = "";
+
+            } catch(error) {
+                loginError.textContent = loginErrorMessage(error);
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Giriş Yap";
+            }
+
+            return;
+        }
+
+        // HESAP OLUŞTURMA
+
+        if (event.target === registerForm) {
+
+            registerError.textContent = "";
+            registerButton.disabled = true;
+            registerButton.textContent = "Hesap oluşturuluyor...";
+
+            const nick = document.getElementById("reg-nick").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const password = document.getElementById("reg-pass").value;
+
+            try {
+
+                if (!nick) {
+                    throw new Error("Lütfen bir nick girin.");
+                }
+
+                if (nick.length > 20) {
+                    throw new Error("Nick en fazla 20 karakter olabilir.");
+                }
+
+                const result = await auth.createUserWithEmailAndPassword(email, password);
+
+                await result.user.updateProfile({
+                    displayName: nick
+                });
+
+                registerError.className = "success";
+                registerError.textContent = "Hesabınız oluşturuldu! Sohbete yönlendiriliyorsunuz.";
+
+            } catch(error) {
+
+                registerError.className = "error";
+
+                if (error.code === "auth/email-already-in-use") {
+                    registerError.textContent = "Bu e-posta adresi zaten kullanılıyor.";
+                } else if (error.code === "auth/weak-password") {
+                    registerError.textContent = "Şifre en az 6 karakter olmalıdır.";
+                } else if (error.code === "auth/invalid-email") {
+                    registerError.textContent = "Geçerli bir e-posta girin.";
+                } else {
+                    registerError.textContent = error.message;
+                }
+
+            } finally {
+                registerButton.disabled = false;
+                registerButton.textContent = "Hesap Oluştur";
+            }
+        }
+
+    }, true);
+
+    // OTURUM KONTROLÜ
+
+    auth.onAuthStateChanged(function(user) {
+
         if (user) {
+
             authScreen.classList.add("hidden");
             chatScreen.classList.remove("hidden");
+
         } else {
+
             chatScreen.classList.add("hidden");
             authScreen.classList.remove("hidden");
+
         }
+
     });
+
+    // ÇIKIŞ
+
+    document.getElementById("btn-logout").addEventListener("click", async function() {
+
+        try {
+            await auth.signOut();
+        } catch(error) {
+            alert("Çıkış yapılamadı: " + error.message);
+        }
+
+    });
+
 })();
 </script>
 
