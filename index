@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mIRC Online</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+</head>
+<body>
+  <!-- GİRİŞ / KAYIT -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <span class="icon">m</span>
+        <h1>mIRC Online</h1>
+      </div>
+      <p class="auth-desc">Hesap oluştur veya giriş yap</p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Giriş Yap</button>
+        <button class="tab" data-tab="register">Hesap Aç</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input type="email" id="login-email" placeholder="E-posta" required autocomplete="email">
+        <input type="password" id="login-pass" placeholder="Şifre" required autocomplete="current-password">
+        <button type="submit">Giriş Yap</button>
+        <p id="login-error" class="error"></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="reg-nick" placeholder="Nick (görünen isim)" required maxlength="20">
+        <input type="email" id="reg-email" placeholder="E-posta" required autocomplete="email">
+        <input type="password" id="reg-pass" placeholder="Şifre (en az 6 karakter)" required minlength="6" autocomplete="new-password">
+        <button type="submit">Hesap Oluştur</button>
+        <p id="reg-error" class="error"></p>
+      </form>
+
+      <p class="setup-note" id="setup-note">
+        İlk kurulum için README dosyasına bak.
+      </p>
+    </div>
+  </div>
+
+  <!-- SOHBET -->
+  <div id="chat-screen" class="app hidden">
+    <div class="menubar">
+      <span class="menu-item">File</span>
+      <span class="menu-item">View</span>
+      <span class="menu-item">Tools</span>
+      <span class="menu-item">Help</span>
+    </div>
+
+    <header class="topbar">
+      <div class="logo">
+        <span class="icon">m</span>
+        mIRC Online
+      </div>
+      <div class="status-text">
+        <span id="connection-status">Bağlanıyor...</span>
+      </div>
+      <div class="window-controls">
+        <button class="ctrl" id="btn-logout">Çıkış</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar channels">
+        <div class="panel-title">Channels</div>
+        <ul id="channel-list">
+          <li class="active" data-channel="turkiye">#türkiye</li>
+          <li data-channel="genel">#genel</li>
+          <li data-channel="sohbet">#sohbet</li>
+          <li data-channel="oyun">#oyun</li>
+          <li data-channel="yardim">#yardim</li>
+        </ul>
+        <div class="panel-bottom">
+          <button id="join-btn">+ Join</button>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <div class="channel-bar">
+          <span class="chan-name" id="current-channel">#türkiye</span>
+          <span class="topic" id="channel-topic">Türkiye sohbet kanalı</span>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="input-area">
+          <div class="nick-box" id="my-nick">-</div>
+          <input type="text" id="message-input" placeholder="Mesaj yazın..." autocomplete="off" disabled>
+          <button id="send-btn" disabled>Send</button>
+        </div>
+      </main>
+
+      <aside class="sidebar nicks">
+        <div class="panel-title">Nick List <span id="user-count">(0)</span></div>
+        <ul id="user-list"></ul>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <div class="sb-left"><span id="sb-info">Hazır</span></div>
+      <div class="sb-center"></div>
+      <div class="sb-right"><span id="sb-time"></span></div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
