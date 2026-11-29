@@ -2,180 +2,180 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>mIRC Online</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <style>
 * { box-sizing:border-box; margin:0; padding:0; }
-body { background:#3a6ea5; color:#000; font-family:"Tahoma","MS Sans Serif",Arial,sans-serif; font-size:12px; min-height:100vh; }
+body { background:#3a6ea5; color:#000; font-family:Tahoma,Arial,sans-serif; font-size:12px; min-height:100vh; }
 .hidden { display:none !important; }
 button { cursor:pointer; font-family:inherit; }
 
-.auth-screen { min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px; background:#3a6ea5; }
-.auth-box { width:100%; max-width:380px; background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:2px 2px 8px #0006; }
-.auth-titlebar { background:linear-gradient(90deg,#0a246a 0%,#a6caf0 100%); color:#fff; font-weight:bold; font-size:12px; padding:4px 8px; display:flex; align-items:center; gap:6px; }
-.auth-titlebar .icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:bold; border-radius:2px; }
-.auth-body { padding:18px 20px 16px; }
-.auth-desc { text-align:center; color:#333; margin-bottom:14px; }
-.tabs { display:flex; gap:4px; margin-bottom:12px; }
-.tabs button { flex:1; padding:6px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:12px; }
+/* Auth */
+.auth-screen { min-height:100vh; display:flex; justify-content:center; align-items:center; padding:16px; background:#3a6ea5; }
+.auth-box { width:100%; max-width:380px; background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; }
+.auth-titlebar { background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; padding:5px 8px; display:flex; gap:6px; align-items:center; }
+.auth-titlebar .icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-weight:bold; border-radius:2px; font-size:11px; }
+.auth-body { padding:16px; }
+.tabs { display:flex; gap:4px; margin-bottom:10px; }
+.tabs button { flex:1; padding:8px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; }
 .tabs button.active { background:#ece9d8; border-color:#808080 #fff #fff #808080; font-weight:bold; }
 .auth-form { display:flex; flex-direction:column; gap:8px; }
-.auth-form input { width:100%; padding:6px 8px; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-size:12px; }
-.auth-form button[type="button"] { padding:7px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
-.auth-form button:disabled { opacity:.6; }
-.remember-row { display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer; }
-.error { color:#c00; font-size:11px; min-height:16px; }
+.auth-form input { padding:8px; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; }
+.auth-form button { padding:9px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
+.remember-row { display:flex; gap:6px; align-items:center; font-size:11px; }
+.error { color:#c00; font-size:11px; min-height:14px; }
 .success { color:#060; font-size:11px; }
-.setup-note { margin-top:12px; text-align:center; color:#666; font-size:11px; }
+.setup-note { text-align:center; color:#666; margin-top:10px; font-size:11px; }
 
+/* App */
 .app { min-height:100vh; display:flex; flex-direction:column; background:#d4d0c8; position:relative; }
-.titlebar { height:26px; background:linear-gradient(90deg,#0a246a 0%,#a6caf0 100%); color:#fff; font-weight:bold; font-size:12px; display:flex; align-items:center; justify-content:space-between; padding:0 4px 0 6px; }
+.titlebar { height:26px; background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; display:flex; align-items:center; justify-content:space-between; padding:0 4px 0 6px; flex-shrink:0; }
 .titlebar-left { display:flex; align-items:center; gap:6px; }
-.titlebar-icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; border-radius:1px; }
-.titlebar-btns { display:flex; gap:2px; }
-.titlebar-btns button { width:21px; height:21px; background:#d4d0c8; border:2px solid; border-color:#fff #404040 #404040 #fff; font-size:11px; line-height:1; padding:0; }
+.titlebar-icon { width:16px; height:16px; background:#fff; color:#0a246a; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; }
+.titlebar-btns button { width:22px; height:20px; background:#d4d0c8; border:2px solid; border-color:#fff #404040 #404040 #fff; font-size:11px; line-height:1; padding:0; }
 .titlebar-btns button.close-btn:hover { background:#c44; color:#fff; }
-.toolbar { height:28px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:center; gap:4px; padding:0 6px; }
-.toolbar button { padding:3px 10px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
-.toolbar-status { margin-left:auto; color:#003399; font-size:11px; padding-right:6px; }
-.chantabs { height:24px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:flex-end; padding:0 4px; gap:2px; overflow-x:auto; }
-.chantab { padding:3px 12px 2px; background:#c0c0c0; font-size:11px; border:1px solid; border-color:#fff #808080 #c0c0c0 #fff; border-bottom:none; cursor:pointer; border-radius:3px 3px 0 0; white-space:nowrap; }
-.chantab.active { background:#fff; font-weight:bold; border-color:#fff #808080 #fff #fff; padding-bottom:3px; margin-bottom:-1px; }
-.main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 150px; min-height:0; height:calc(100vh - 106px); background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; margin:2px 3px 0; }
-.chat-area { display:flex; flex-direction:column; min-width:0; border-right:1px solid #808080; }
-.channel-bar { height:22px; background:#ece9d8; border-bottom:1px solid #808080; display:flex; align-items:center; padding:0 8px; gap:10px; font-size:11px; }
+.toolbar { height:28px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:center; gap:4px; padding:0 6px; flex-shrink:0; }
+.toolbar button { padding:4px 10px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
+.toolbar-status { margin-left:auto; color:#003399; font-size:11px; }
+.chantabs { height:26px; background:#d4d0c8; border-bottom:1px solid #808080; display:flex; align-items:flex-end; padding:0 4px; gap:2px; overflow-x:auto; flex-shrink:0; }
+.chantab { padding:4px 12px 3px; background:#c0c0c0; font-size:11px; border:1px solid; border-color:#fff #808080 #c0c0c0 #fff; border-bottom:none; cursor:pointer; border-radius:3px 3px 0 0; white-space:nowrap; }
+.chantab.active { background:#fff; font-weight:bold; border-color:#fff #808080 #fff #fff; margin-bottom:-1px; padding-bottom:4px; }
+.main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 150px; min-height:0; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; margin:2px 3px 0; }
+.chat-area { display:flex; flex-direction:column; min-width:0; border-right:1px solid #808080; min-height:0; }
+.channel-bar { height:22px; background:#ece9d8; border-bottom:1px solid #808080; display:flex; align-items:center; padding:0 8px; gap:8px; font-size:11px; flex-shrink:0; }
 .chan-name { font-weight:bold; color:#000080; }
 .topic { color:#333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.messages { flex:1; overflow-y:auto; padding:4px 6px; font-family:"Courier New",monospace; font-size:12px; line-height:1.45; background:#fff; }
-.message { margin-bottom:1px; word-break:break-word; }
-.message .time { color:#808080; margin-right:4px; }
+.messages { flex:1; overflow-y:auto; padding:6px 8px; font-family:"Courier New",monospace; font-size:13px; line-height:1.5; background:#fff; -webkit-overflow-scrolling:touch; }
+.message { margin-bottom:6px; word-break:break-word; position:relative; padding:2px 4px; border-radius:4px; }
+.message:hover { background:#f5f5f5; }
+.message .time { color:#808080; margin-right:4px; font-size:11px; }
 .message .nick { font-weight:bold; margin-right:4px; }
 .message.system .text { color:#808080; }
 .message.own .nick { color:#008000; }
-.message .prime { color:#b8860b; font-weight:bold; margin-right:2px; font-family:Tahoma,sans-serif; font-size:10px; }
+.message .prime { margin-right:2px; }
 .message .tag { font-size:10px; padding:0 4px; background:#e8e0c0; border-radius:2px; margin-right:3px; font-family:Tahoma,sans-serif; }
-.input-area { display:flex; align-items:center; gap:4px; padding:4px 6px; background:#d4d0c8; border-top:1px solid #808080; }
-.nick-box { color:#000080; font-weight:bold; font-size:11px; padding:2px 6px; background:#ece9d8; border:1px solid; border-color:#808080 #fff #fff #808080; cursor:pointer; white-space:nowrap; }
-#message-input { flex:1; padding:4px 6px; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-family:"Courier New",monospace; font-size:12px; }
-#send-btn { padding:4px 14px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
+.message .edited { color:#888; font-size:10px; font-style:italic; margin-left:4px; }
+.message-img { max-width:min(280px,90%); max-height:220px; border-radius:6px; margin-top:4px; display:block; cursor:pointer; border:1px solid #ccc; }
+.message-actions { display:none; gap:4px; margin-top:3px; flex-wrap:wrap; }
+.message:hover .message-actions, .message.show-actions .message-actions { display:flex; }
+.message-actions button { padding:2px 7px; font-size:11px; background:#eee; border:1px solid #bbb; border-radius:4px; }
+.message-actions button:hover { background:#ddd; }
+.reactions { margin-top:2px; display:flex; gap:4px; flex-wrap:wrap; }
+.react-chip { font-size:12px; background:#f0f0f0; border:1px solid #ccc; border-radius:10px; padding:1px 7px; cursor:pointer; font-family:Tahoma,sans-serif; }
+.react-chip.mine { background:#d0e8ff; border-color:#6af; }
+
+/* Rainbow prime */
+.rainbow {
+  background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8b00ff,#ff0000);
+  background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; animation:rainbow 3s linear infinite; font-weight:bold;
+}
+@keyframes rainbow { to { background-position:200% center; } }
+
+.input-area { display:flex; align-items:center; gap:4px; padding:6px; background:#d4d0c8; border-top:1px solid #808080; flex-shrink:0; position:relative; }
+.nick-box { color:#000080; font-weight:bold; font-size:11px; padding:4px 6px; background:#ece9d8; border:1px solid; border-color:#808080 #fff #fff #808080; cursor:pointer; white-space:nowrap; }
+#message-input { flex:1; padding:8px; border:2px solid; border-color:#808080 #fff #fff #808080; outline:none; font-family:"Courier New",monospace; font-size:13px; min-width:0; }
+.icon-btn { padding:6px 8px; background:#d4d0c8; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:14px; line-height:1; }
+#send-btn { padding:6px 12px; background:#d4d0c8; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:11px; }
 #send-btn:disabled, #message-input:disabled { opacity:.5; }
+
+.emoji-panel {
+  position:absolute; bottom:100%; left:0; right:0; max-height:160px; overflow-y:auto;
+  background:#fff; border:1px solid #808080; padding:8px; display:grid;
+  grid-template-columns:repeat(8,1fr); gap:4px; z-index:50;
+}
+.emoji-panel button { border:none; background:transparent; font-size:20px; padding:4px; border-radius:4px; }
+.emoji-panel button:hover { background:#e8e8e8; }
+
 .nicks { background:#fff; overflow-y:auto; display:flex; flex-direction:column; }
 .nicks-title { padding:4px 6px; background:#ece9d8; border-bottom:1px solid #808080; font-weight:bold; font-size:11px; }
 #user-list { list-style:none; padding:2px 0; flex:1; }
-#user-list li { padding:1px 6px; font-family:"Courier New",monospace; font-size:12px; }
+#user-list li { padding:2px 6px; font-family:"Courier New",monospace; font-size:12px; }
 #user-list li.me { font-weight:bold; color:#000080; }
 #user-list li:hover { background:#000080; color:#fff; }
-#user-list li .prime-mark { color:#b8860b; font-weight:bold; }
-#user-list li .tag-mark { font-size:9px; background:#ddd; padding:0 3px; border-radius:2px; margin-left:3px; font-family:Tahoma,sans-serif; }
-.statusbar { height:22px; background:#d4d0c8; display:flex; align-items:center; padding:0 4px; gap:4px; font-size:11px; margin:2px 3px 3px; }
+#user-list li:hover .rainbow { -webkit-text-fill-color:#fff; background:none; animation:none; color:#fff; }
+.statusbar { height:22px; background:#d4d0c8; display:flex; align-items:center; padding:0 4px; gap:4px; font-size:11px; margin:2px 3px 3px; flex-shrink:0; }
 .sb-panel { padding:1px 8px; border:1px solid; border-color:#808080 #fff #fff #808080; white-space:nowrap; }
-.sb-panel.grow { flex:1; }
-.profile-panel { position:absolute; top:54px; right:8px; width:240px; z-index:100; background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:3px 3px 10px #0005; }
-.profile-panel .ptitle { background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; font-size:11px; padding:4px 8px; }
-.profile-panel .pbody { padding:10px 12px; }
+.sb-panel.grow { flex:1; overflow:hidden; text-overflow:ellipsis; }
+
+/* Profile improved */
+.profile-panel {
+  position:absolute; top:54px; right:8px; width:280px; z-index:100;
+  background:#ece9d8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:3px 3px 12px #0005;
+}
+.profile-panel .ptitle { background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-weight:bold; padding:6px 10px; font-size:12px; }
+.profile-panel .pbody { padding:12px; }
+.profile-avatar {
+  width:64px; height:64px; border-radius:8px; background:#0a246a; color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold;
+  margin:0 auto 10px; border:2px solid #fff; box-shadow:0 2px 6px #0003;
+}
 .profile-row { margin-bottom:8px; font-size:11px; }
 .profile-row label { display:block; color:#555; font-size:10px; margin-bottom:2px; }
-.profile-row input { width:100%; padding:4px 6px; border:2px solid; border-color:#808080 #fff #fff #808080; font-size:11px; outline:none; }
+.profile-row input { width:100%; padding:6px; border:2px solid; border-color:#808080 #fff #fff #808080; font-size:12px; outline:none; }
+.profile-badges { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; justify-content:center; }
+.profile-badges span { font-size:10px; padding:2px 8px; border-radius:4px; font-weight:bold; }
+.pb-prime { background:#fbbf24; color:#422006; }
+.pb-tag { background:#6366f1; color:#fff; }
+.pb-online { background:#22c55e; color:#052e16; }
 .profile-actions { display:flex; gap:6px; margin-top:8px; }
-.profile-actions button { flex:1; padding:5px; background:#d4d0c8; font-size:11px; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
+.profile-actions button { flex:1; padding:7px; background:#d4d0c8; font-size:11px; font-weight:bold; border:2px solid; border-color:#fff #808080 #808080 #fff; }
 
-/* ===== MODERN ADMIN PANEL ===== */
-.modal-overlay { position:fixed; inset:0; background:#000a; z-index:200; display:flex; align-items:center; justify-content:center; padding:16px; }
-.admin-shell {
-  width:100%; max-width:420px; max-height:92vh; overflow:hidden;
-  background:#1a1525; border-radius:18px; border:1px solid #3d2f55;
-  box-shadow:0 20px 60px #000c; display:flex; flex-direction:column;
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  color:#e8e0f0;
-}
-.admin-shell-head {
-  display:flex; align-items:center; justify-content:space-between;
-  padding:14px 16px; border-bottom:1px solid #2e2440;
-}
-.admin-shell-head h2 { font-size:15px; font-weight:700; color:#c4b5fd; }
-.admin-x {
-  width:32px; height:32px; border-radius:10px; border:none;
-  background:#2a2038; color:#aaa; font-size:18px; line-height:1;
-}
-.admin-x:hover { background:#3d2f55; color:#fff; }
+/* Admin modern */
+.modal-overlay { position:fixed; inset:0; background:#000a; z-index:200; display:flex; align-items:center; justify-content:center; padding:12px; }
+.admin-shell { width:100%; max-width:420px; max-height:92vh; overflow:hidden; background:#1a1525; border-radius:18px; border:1px solid #3d2f55; display:flex; flex-direction:column; font-family:system-ui,sans-serif; color:#e8e0f0; }
+.admin-shell-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid #2e2440; }
+.admin-shell-head h2 { font-size:15px; color:#c4b5fd; }
+.admin-x { width:32px; height:32px; border-radius:10px; border:none; background:#2a2038; color:#aaa; font-size:18px; }
 .admin-shell-body { padding:14px 16px 18px; overflow-y:auto; }
-
-.admin-menu { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-.admin-menu button {
-  width:100%; padding:14px 16px; border:none; border-radius:14px;
-  background:#2a1848; color:#f0e6ff; font-size:14px; font-weight:600;
-  text-align:left; display:flex; align-items:center; gap:10px;
-  transition:background .15s, transform .1s;
-}
-.admin-menu button:hover { background:#3b2260; }
-.admin-menu button.active { background:#5b2d9e; box-shadow:0 0 0 2px #a78bfa44; }
-.admin-menu button span.icon { font-size:16px; width:22px; text-align:center; }
-
-.admin-section-label {
-  font-size:12px; color:#9b8bb8; margin-bottom:10px; font-weight:500;
-}
-.admin-action-bar {
-  display:none; gap:8px; margin-bottom:12px; flex-wrap:wrap;
-}
+.admin-menu { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.admin-menu button { width:100%; padding:14px 16px; border:none; border-radius:14px; background:#2a1848; color:#f0e6ff; font-size:14px; font-weight:600; text-align:left; }
+.admin-menu button.active { background:#5b2d9e; }
+.admin-section-label { font-size:12px; color:#9b8bb8; margin-bottom:10px; }
+.admin-action-bar { display:none; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
 .admin-action-bar.show { display:flex; }
-.admin-action-bar input {
-  flex:1; min-width:120px; padding:10px 12px; border-radius:10px;
-  border:1px solid #3d2f55; background:#120e1c; color:#fff; font-size:13px; outline:none;
-}
-.admin-action-bar input:focus { border-color:#7c3aed; }
-.admin-action-bar button {
-  padding:10px 14px; border:none; border-radius:10px;
-  background:#7c3aed; color:#fff; font-weight:600; font-size:12px;
-}
-.admin-action-bar button:hover { background:#6d28d9; }
-.admin-action-bar button.danger { background:#7f1d1d; }
-.admin-action-bar button.danger:hover { background:#991b1b; }
+.admin-action-bar input { flex:1; min-width:100px; padding:10px 12px; border-radius:10px; border:1px solid #3d2f55; background:#120e1c; color:#fff; font-size:13px; outline:none; }
+.admin-action-bar button { padding:10px 14px; border:none; border-radius:10px; background:#7c3aed; color:#fff; font-weight:600; font-size:12px; }
 .admin-msg { font-size:12px; min-height:16px; margin-bottom:8px; color:#f87171; }
 .admin-msg.ok { color:#4ade80; }
-
 .user-pick-list { display:flex; flex-direction:column; gap:8px; }
-.user-card {
-  display:flex; align-items:center; gap:12px; padding:12px 14px;
-  background:#221a32; border-radius:14px; border:2px solid transparent;
-  cursor:pointer; transition:border-color .15s, background .15s;
-}
-.user-card:hover { background:#2a203e; }
+.user-card { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#221a32; border-radius:14px; border:2px solid transparent; cursor:pointer; }
 .user-card.selected { border-color:#a78bfa; background:#2f2148; }
-.user-card .avatar {
-  width:36px; height:36px; border-radius:50%; background:#4c1d95;
-  display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
-}
-.user-card .info { flex:1; min-width:0; }
-.user-card .name-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.user-card .avatar { width:36px; height:36px; border-radius:50%; background:#4c1d95; display:flex; align-items:center; justify-content:center; font-size:16px; }
 .user-card .name { font-weight:700; font-size:14px; color:#fff; }
-.user-card .badge {
-  font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; text-transform:uppercase;
-}
+.user-card .badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; margin-left:4px; }
 .badge-prime { background:#fbbf24; color:#422006; }
 .badge-ban { background:#ef4444; color:#fff; }
 .badge-tag { background:#6366f1; color:#fff; }
 .badge-you { background:#22c55e; color:#052e16; }
 .user-card .meta { font-size:11px; color:#8b7aa8; margin-top:3px; }
-.user-card .uid-short { font-size:10px; color:#6b5b80; font-family:monospace; }
-
-.pass-box input {
-  width:100%; padding:12px 14px; border-radius:12px; border:1px solid #3d2f55;
-  background:#120e1c; color:#fff; font-size:14px; outline:none; margin-bottom:10px;
-}
-.pass-box input:focus { border-color:#7c3aed; }
-.pass-box button {
-  width:100%; padding:12px; border:none; border-radius:12px;
-  background:#7c3aed; color:#fff; font-weight:700; font-size:14px;
-}
-.pass-box button:hover { background:#6d28d9; }
+.pass-box input { width:100%; padding:12px; border-radius:12px; border:1px solid #3d2f55; background:#120e1c; color:#fff; margin-bottom:10px; outline:none; }
+.pass-box button { width:100%; padding:12px; border:none; border-radius:12px; background:#7c3aed; color:#fff; font-weight:700; }
 .pass-hint { font-size:12px; color:#9b8bb8; margin-bottom:10px; text-align:center; }
 
+.lightbox { position:fixed; inset:0; background:#000c; z-index:300; display:flex; align-items:center; justify-content:center; padding:16px; }
+.lightbox img { max-width:100%; max-height:90vh; border-radius:8px; }
+
+/* Mobile */
+body.is-mobile .nicks { display:none; }
+body.is-mobile .main { grid-template-columns:1fr; }
+body.is-mobile .titlebar-btns button:not(.close-btn) { display:none; }
+body.is-mobile .toolbar button { padding:6px 12px; font-size:12px; }
+body.is-mobile .messages { font-size:14px; padding:8px; }
+body.is-mobile .message-actions { display:flex; }
+body.is-mobile .input-area { padding:8px; gap:6px; }
+body.is-mobile #message-input { padding:10px; font-size:16px; }
+body.is-mobile .icon-btn, body.is-mobile #send-btn { padding:10px 12px; min-height:44px; }
+body.is-mobile .profile-panel { left:8px; right:8px; width:auto; }
+body.is-mobile .channel-bar .topic { display:none; }
+body.is-mobile .emoji-panel { grid-template-columns:repeat(7,1fr); }
+
 @media(max-width:700px) {
-  .main { grid-template-columns:minmax(0,1fr); }
   .nicks { display:none; }
+  .main { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -185,7 +185,7 @@ button { cursor:pointer; font-family:inherit; }
   <div class="auth-box">
     <div class="auth-titlebar"><span class="icon">m</span> mIRC Online - Giriş</div>
     <div class="auth-body">
-      <p class="auth-desc">Hesap oluştur veya giriş yap</p>
+      <p style="text-align:center;margin-bottom:12px;">Hesap oluştur veya giriş yap</p>
       <div class="tabs">
         <button type="button" class="tab active" data-tab="login">Giriş Yap</button>
         <button type="button" class="tab" data-tab="register">Hesap Aç</button>
@@ -205,7 +205,7 @@ button { cursor:pointer; font-family:inherit; }
         <button type="button" id="register-button">Hesap Oluştur</button>
         <p id="reg-error" class="error"></p>
       </div>
-      <p class="setup-note">mIRC Online'a hoş geldin!</p>
+      <p class="setup-note">mIRC Online</p>
     </div>
   </div>
 </div>
@@ -232,8 +232,12 @@ button { cursor:pointer; font-family:inherit; }
       <div class="messages" id="messages"></div>
       <div class="input-area">
         <div class="nick-box" id="my-nick">-</div>
+        <button type="button" class="icon-btn" id="btn-emoji" title="Emoji">😀</button>
+        <button type="button" class="icon-btn" id="btn-photo" title="Foto">📷</button>
+        <input type="file" id="photo-input" accept="image/*" class="hidden">
         <input type="text" id="message-input" autocomplete="off" disabled>
         <button id="send-btn" type="button" disabled>Send</button>
+        <div id="emoji-panel" class="emoji-panel hidden"></div>
       </div>
     </main>
     <aside class="nicks">
@@ -244,14 +248,19 @@ button { cursor:pointer; font-family:inherit; }
   <div class="statusbar">
     <div class="sb-panel" id="sb-info">Hazır</div>
     <div class="sb-panel grow" id="sb-channel">-</div>
+    <div class="sb-panel" id="sb-device"></div>
     <div class="sb-panel" id="sb-time"></div>
   </div>
+
   <div id="profile-panel" class="profile-panel hidden">
-    <div class="ptitle">Profil</div>
+    <div class="ptitle">Profilim</div>
     <div class="pbody">
+      <div class="profile-avatar" id="profile-avatar">?</div>
+      <div class="profile-badges" id="profile-badges"></div>
       <div class="profile-row"><label>Nick</label><input type="text" id="profile-nick" maxlength="20"></div>
       <div class="profile-row"><label>E-posta</label><span id="profile-email">-</span></div>
       <div class="profile-row"><label>UID</label><span id="profile-uid" style="font-size:10px;color:#666;word-break:break-all;">-</span></div>
+      <div class="profile-row"><label>Cihaz</label><span id="profile-device">-</span></div>
       <div class="profile-actions">
         <button type="button" id="profile-save">Kaydet</button>
         <button type="button" id="profile-close">Kapat</button>
@@ -260,13 +269,9 @@ button { cursor:pointer; font-family:inherit; }
   </div>
 </div>
 
-<!-- ADMIN PASS -->
 <div id="admin-pass-modal" class="modal-overlay hidden">
   <div class="admin-shell" style="max-width:340px;">
-    <div class="admin-shell-head">
-      <h2>Admin Girişi</h2>
-      <button type="button" class="admin-x" id="admin-pass-close">×</button>
-    </div>
+    <div class="admin-shell-head"><h2>Admin Girişi</h2><button type="button" class="admin-x" id="admin-pass-close">×</button></div>
     <div class="admin-shell-body pass-box">
       <p class="pass-hint">Şifre: <b>mod123</b></p>
       <p class="admin-msg" id="admin-pass-error"></p>
@@ -276,44 +281,41 @@ button { cursor:pointer; font-family:inherit; }
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div id="admin-panel-modal" class="modal-overlay hidden">
   <div class="admin-shell">
-    <div class="admin-shell-head">
-      <h2>Moderatör Paneli</h2>
-      <button type="button" class="admin-x" id="admin-panel-close">×</button>
-    </div>
+    <div class="admin-shell-head"><h2>Moderatör Paneli</h2><button type="button" class="admin-x" id="admin-panel-close">×</button></div>
     <div class="admin-shell-body">
       <div class="admin-menu">
-        <button type="button" class="admin-act active" data-act="ban"><span class="icon">🚫</span> Ban / Ban Kaldır</button>
-        <button type="button" class="admin-act" data-act="prime"><span class="icon">⭐</span> Prime Ver / Al</button>
-        <button type="button" class="admin-act" data-act="tag"><span class="icon">🏷️</span> Tag Ekle / Sil</button>
-        <button type="button" class="admin-act" data-act="page"><span class="icon">📄</span> Sayfa Ekle / Sil</button>
+        <button type="button" class="admin-act active" data-act="ban">🚫 Ban / Ban Kaldır</button>
+        <button type="button" class="admin-act" data-act="prime">⭐ Prime Ver / Al</button>
+        <button type="button" class="admin-act" data-act="tag">🏷️ Tag Ekle / Sil</button>
+        <button type="button" class="admin-act" data-act="page">📄 Sayfa Ekle / Sil</button>
       </div>
-
       <div id="admin-extra" class="admin-action-bar">
         <input type="text" id="admin-extra-input" placeholder="">
         <button type="button" id="admin-do-btn">Uygula</button>
       </div>
       <p class="admin-msg" id="admin-msg"></p>
-
-      <p class="admin-section-label" id="admin-list-label">İşlem yapmak istediğin kişiyi seç:</p>
+      <p class="admin-section-label" id="admin-list-label">Kişiyi seç:</p>
       <div class="user-pick-list" id="admin-user-list"></div>
     </div>
   </div>
 </div>
 
+<div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt=""></div>
+
 <script>
-(function () {
-  const ADMIN_PASSWORD = "mod123";
-  const DEFAULT_CHANNELS = {
-    turkiye: { id:"turkiye", name:"türkiye", topic:"Türkiye sohbet kanalı | Saygılı olun" },
-    genel: { id:"genel", name:"genel", topic:"Genel sohbet" },
-    sohbet: { id:"sohbet", name:"sohbet", topic:"Rahat sohbet ortamı" },
-    oyun: { id:"oyun", name:"oyun", topic:"Oyun muhabbeti" },
-    yardim: { id:"yardim", name:"yardim", topic:"Yardım kanalı" }
+(function(){
+  const ADMIN_PASSWORD="mod123";
+  const EMOJIS="😀😁😂🤣😃😄😅😆😉😊😋😎😍😘🥰😗😙😚🙂🤗🤩🤔🤨😐😑😶🙄😏😣😥😮🤐😯😪😫🥱😴😌😛😜😝🤤😒😓😔😕🙃🤑😲☹️🙁😖😞😟😤😢😭😦😧😨😩🤯😬😰😱🥵🥶😳🤪😵😡😠🤬😷🤒🤕🤢🤮🥴😇🥳🥺🤠🤡🤥🤫🤭🧐🤓😈👿👹👺💀👻👽🤖💩🙈🙉🙊💋💘💝💖💗💓💞💕💟❣️💔❤️🧡💛💚💙💜🖤💯💢💥💫💦💨💣💬👁️‍🗨️🗨️💭💤👋🤚🖐️✋🖖👌🤏✌️🤞🤟🤘🤙👈👉👆👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🤝🙏✍️💅🤳💪🦾🦿🦵🦶👂🦻👃🧠🦷🦴👀👁️👅👄👶🧒👦👧🧑👨👩🧓👴👵".split("");
+  const DEFAULT_CHANNELS={
+    turkiye:{id:"turkiye",name:"türkiye",topic:"Türkiye sohbet kanalı"},
+    genel:{id:"genel",name:"genel",topic:"Genel sohbet"},
+    sohbet:{id:"sohbet",name:"sohbet",topic:"Rahat sohbet"},
+    oyun:{id:"oyun",name:"oyun",topic:"Oyun muhabbeti"},
+    yardim:{id:"yardim",name:"yardim",topic:"Yardım kanalı"}
   };
-  const firebaseConfig = {
+  const firebaseConfig={
     apiKey:"AIzaSyAk-zMIOyelZn_KdLfgWQ3ZUgcqCKZkfEI",
     authDomain:"chat-a6b61.firebaseapp.com",
     databaseURL:"https://chat-a6b61-default-rtdb.europe-west1.firebasedatabase.app",
@@ -323,48 +325,101 @@ button { cursor:pointer; font-family:inherit; }
     appId:"1:169703949034:web:7ee1aa472708a5c2c28d93",
     measurementId:"G-NMWQWQDMH2"
   };
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth(), db = firebase.database();
+  if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const auth=firebase.auth(), db=firebase.database();
+
+  const isMobile=/Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry/i.test(navigator.userAgent)||window.innerWidth<700;
+  if(isMobile) document.body.classList.add("is-mobile");
 
   let currentUser=null, currentChannel="turkiye";
   let messagesRef=null, presenceRef=null, onlineRef=null;
   let channelUsers={}, channelsMap={}, bansMap={}, primesMap={}, tagsMap={};
   let adminAct="ban", selectedUid=null;
+  let editingMsgId=null;
+  const msgEls={};
 
   const nickColors=["#000080","#008000","#800000","#808000","#800080","#008080","#0000aa","#aa0000"];
-  const $ = function(id){ return document.getElementById(id); };
-
-  function getNickColor(n){ let h=0; for(let i=0;i<n.length;i++) h=n.charCodeAt(i)+((h<<5)-h); return nickColors[Math.abs(h)%nickColors.length]; }
-  function escapeHtml(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
-  function formatTime(ts){ return new Date(ts||Date.now()).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
-  function showChat(){ $("auth-screen").classList.add("hidden"); $("chat-screen").classList.remove("hidden"); }
-  function showAuth(){ $("chat-screen").classList.add("hidden"); $("auth-screen").classList.remove("hidden"); }
-  function slugify(n){ return n.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa"; }
+  const $=function(id){return document.getElementById(id);};
+  function getNickColor(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);return nickColors[Math.abs(h)%nickColors.length];}
+  function escapeHtml(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+  function formatTime(ts){return new Date(ts||Date.now()).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+  function showChat(){$("auth-screen").classList.add("hidden");$("chat-screen").classList.remove("hidden");}
+  function showAuth(){$("chat-screen").classList.add("hidden");$("auth-screen").classList.remove("hidden");}
+  function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9ğüşıöç\-_\s]/gi,"").replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,30)||"sayfa";}
   function isBanned(uid,nick){
-    if(uid&&bansMap[uid]) return true;
-    if(nick){ const low=nick.toLowerCase(); return Object.keys(bansMap).some(function(k){ return (bansMap[k].nick||"").toLowerCase()===low; }); }
+    if(uid&&bansMap[uid])return true;
+    if(nick){const low=nick.toLowerCase();return Object.keys(bansMap).some(function(k){return(bansMap[k].nick||"").toLowerCase()===low;});}
     return false;
   }
-  function setMsg(t,ok){ const el=$("admin-msg"); el.textContent=t||""; el.className="admin-msg"+(ok?" ok":""); }
-
-  // ----- channels / mod data -----
-  function ensureDefaults(){
-    return db.ref("channelList").once("value").then(function(s){ if(!s.exists()) return db.ref("channelList").set(DEFAULT_CHANNELS); });
+  function setMsg(t,ok){const el=$("admin-msg");el.textContent=t||"";el.className="admin-msg"+(ok?" ok":"");}
+  function nickHtml(nick,uid){
+    if(uid&&primesMap[uid]) return '<span class="nick rainbow">'+escapeHtml(nick)+'</span>';
+    const c=(uid&&currentUser&&uid===currentUser.uid)?"#008000":getNickColor(nick||"?");
+    return '<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(nick||"?")+'&gt;</span>';
   }
+
+  $("sb-device").textContent=isMobile?"📱 Mobil":"💻 PC";
+
+  // emoji panel
+  const ep=$("emoji-panel");
+  EMOJIS.forEach(function(e){
+    const b=document.createElement("button");b.type="button";b.textContent=e;
+    b.onclick=function(){ $("message-input").value+=e; $("message-input").focus(); };
+    ep.appendChild(b);
+  });
+  $("btn-emoji").onclick=function(e){ e.stopPropagation(); ep.classList.toggle("hidden"); };
+  document.addEventListener("click",function(e){
+    if(!ep.classList.contains("hidden")&&!ep.contains(e.target)&&e.target.id!=="btn-emoji") ep.classList.add("hidden");
+  });
+
+  // photo
+  $("btn-photo").onclick=function(){ $("photo-input").click(); };
+  $("photo-input").onchange=function(){
+    const file=this.files&&this.files[0]; this.value="";
+    if(!file||!currentUser) return;
+    if(isBanned(currentUser.uid,currentUser.nick)){ addSystem("Banlısın."); return; }
+    if(file.size>2*1024*1024){ alert("Max 2MB foto."); return; }
+    const reader=new FileReader();
+    reader.onload=function(){
+      resizeImage(reader.result,800,function(dataUrl){
+        db.ref("channels/"+currentChannel+"/messages").push({
+          uid:currentUser.uid, nick:currentUser.nick, text:"", image:dataUrl,
+          time:Date.now(), type:"message"
+        });
+      });
+    };
+    reader.readAsDataURL(file);
+  };
+  function resizeImage(dataUrl,maxW,cb){
+    const img=new Image();
+    img.onload=function(){
+      let w=img.width,h=img.height;
+      if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
+      const c=document.createElement("canvas"); c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.72));
+    };
+    img.src=dataUrl;
+  }
+  $("lightbox").onclick=function(){ this.classList.add("hidden"); };
+
+  // meta
+  function ensureDefaults(){ return db.ref("channelList").once("value").then(function(s){ if(!s.exists()) return db.ref("channelList").set(DEFAULT_CHANNELS); }); }
   function listenMeta(){
-    db.ref("channelList").on("value", function(s){
+    db.ref("channelList").on("value",function(s){
       channelsMap=s.val()||{}; renderChannelTabs(); refreshAdminList();
       if(!channelsMap[currentChannel]){ const ids=Object.keys(channelsMap); if(ids.length) joinChannel(ids[0]); }
     });
-    db.ref("moderation/bans").on("value", function(s){ bansMap=s.val()||{}; refreshAdminList(); checkSelfBan(); renderUsers(); });
-    db.ref("moderation/primes").on("value", function(s){ primesMap=s.val()||{}; refreshAdminList(); renderUsers(); });
-    db.ref("moderation/tags").on("value", function(s){ tagsMap=s.val()||{}; refreshAdminList(); renderUsers(); });
+    db.ref("moderation/bans").on("value",function(s){ bansMap=s.val()||{}; refreshAdminList(); checkSelfBan(); renderUsers(); });
+    db.ref("moderation/primes").on("value",function(s){ primesMap=s.val()||{}; refreshAdminList(); renderUsers(); redrawNicks(); });
+    db.ref("moderation/tags").on("value",function(s){ tagsMap=s.val()||{}; refreshAdminList(); renderUsers(); });
   }
   function checkSelfBan(){
     if(!currentUser) return;
-    if(isBanned(currentUser.uid,currentUser.nick)){ $("message-input").disabled=true; $("send-btn").disabled=true; }
-    else { $("message-input").disabled=false; $("send-btn").disabled=false; }
+    const b=isBanned(currentUser.uid,currentUser.nick);
+    $("message-input").disabled=b; $("send-btn").disabled=b;
   }
+  function redrawNicks(){ /* messages keep rainbow via re-render on prime change - optional */ }
 
   function renderChannelTabs(){
     const el=$("channel-tabs"); el.innerHTML="";
@@ -378,203 +433,96 @@ button { cursor:pointer; font-family:inherit; }
     });
   }
 
-  // ----- admin UI -----
-  function openAdminPass(){
-    $("admin-pass-error").textContent=""; $("admin-pass-input").value="";
-    $("admin-pass-modal").classList.remove("hidden");
-    setTimeout(function(){ $("admin-pass-input").focus(); },40);
-  }
-  function openAdminPanel(){
-    $("admin-pass-modal").classList.add("hidden");
-    $("admin-panel-modal").classList.remove("hidden");
-    adminAct="ban"; selectedUid=null;
-    document.querySelectorAll(".admin-act").forEach(function(b){ b.classList.toggle("active", b.dataset.act==="ban"); });
-    updateAdminChrome();
-    refreshAdminList();
-  }
-  function closeAdmin(){
-    $("admin-pass-modal").classList.add("hidden");
-    $("admin-panel-modal").classList.add("hidden");
-  }
-
+  // admin
+  function openAdminPass(){ $("admin-pass-error").textContent=""; $("admin-pass-input").value=""; $("admin-pass-modal").classList.remove("hidden"); setTimeout(function(){$("admin-pass-input").focus();},40); }
+  function openAdminPanel(){ $("admin-pass-modal").classList.add("hidden"); $("admin-panel-modal").classList.remove("hidden"); adminAct="ban"; selectedUid=null;
+    document.querySelectorAll(".admin-act").forEach(function(b){ b.classList.toggle("active",b.dataset.act==="ban"); }); updateAdminChrome(); refreshAdminList(); }
+  function closeAdmin(){ $("admin-pass-modal").classList.add("hidden"); $("admin-panel-modal").classList.add("hidden"); }
   function updateAdminChrome(){
     const extra=$("admin-extra"), input=$("admin-extra-input"), btn=$("admin-do-btn"), label=$("admin-list-label");
     setMsg("");
-    if(adminAct==="ban"){
-      extra.classList.remove("show"); label.textContent="Banlamak / ban kaldırmak için kişiyi seç:";
-    } else if(adminAct==="prime"){
-      extra.classList.remove("show"); label.textContent="Prime vermek / almak için kişiyi seç:";
-    } else if(adminAct==="tag"){
-      extra.classList.add("show"); input.placeholder="Tag yaz (VIP, MOD...)"; input.value="";
-      btn.textContent="Tag Ver"; label.textContent="Tag için kişiyi seç, tag yaz, Uygula:";
-    } else if(adminAct==="page"){
-      extra.classList.add("show"); input.placeholder="Yeni sayfa adı"; input.value="";
-      btn.textContent="Sayfa Ekle"; label.textContent="Sayfalar (silmek için tıkla):";
-    }
+    if(adminAct==="tag"){ extra.classList.add("show"); input.placeholder="Tag (VIP)"; btn.textContent="Tag Ver"; label.textContent="Kişi seç, tag yaz:"; }
+    else if(adminAct==="page"){ extra.classList.add("show"); input.placeholder="Sayfa adı"; btn.textContent="Sayfa Ekle"; label.textContent="Sayfalar:"; }
+    else { extra.classList.remove("show"); label.textContent="Kişiyi seç (tekrar tıkla = geri al):"; }
   }
-
   function refreshAdminList(){
     const list=$("admin-user-list"); list.innerHTML="";
     if(adminAct==="page"){
       Object.keys(channelsMap).forEach(function(id){
         const ch=channelsMap[id];
-        const card=document.createElement("div");
-        card.className="user-card";
-        card.innerHTML='<div class="avatar">📄</div><div class="info"><div class="name-row"><span class="name">#'+escapeHtml(ch.name||id)+'</span>'+
-          (DEFAULT_CHANNELS[id]?'<span class="badge badge-you">varsayılan</span>':'')+
-          '</div><div class="meta">'+escapeHtml(ch.topic||"")+'</div></div>';
-        if(!DEFAULT_CHANNELS[id]){
-          card.onclick=function(){
-            if(!confirm("#"+id+" silinsin mi?")) return;
-            db.ref("channelList/"+id).remove();
-            db.ref("channels/"+id).remove();
-            setMsg("Sayfa silindi.", true);
-          };
-        }
+        const card=document.createElement("div"); card.className="user-card";
+        card.innerHTML='<div class="avatar">📄</div><div class="info"><div class="name-row"><span class="name">#'+escapeHtml(ch.name||id)+'</span>'+(DEFAULT_CHANNELS[id]?'<span class="badge badge-you">varsayılan</span>':'')+'</div></div>';
+        if(!DEFAULT_CHANNELS[id]) card.onclick=function(){ if(confirm("Sil?")){ db.ref("channelList/"+id).remove(); db.ref("channels/"+id).remove(); } };
         list.appendChild(card);
-      });
-      return;
+      }); return;
     }
-
-    // online users + banned/prime/tag not online
-    const seen={};
-    const entries=[];
-    Object.values(channelUsers).forEach(function(u){
-      if(!u.uid) return;
-      seen[u.uid]=true;
-      entries.push({ uid:u.uid, nick:u.nick, online:true });
+    const seen={}, entries=[];
+    Object.values(channelUsers).forEach(function(u){ if(u.uid){ seen[u.uid]=true; entries.push({uid:u.uid,nick:u.nick,online:true}); } });
+    [bansMap,primesMap,tagsMap].forEach(function(map){
+      Object.keys(map).forEach(function(k){ const v=map[k]; const uid=v.uid||k; if(!seen[uid]){ entries.push({uid:uid,nick:v.nick||uid,online:false}); seen[uid]=true; } });
     });
-    // also show banned/prime/tag people not in channel
-    Object.keys(bansMap).forEach(function(k){
-      const b=bansMap[k]; const uid=b.uid||k;
-      if(!seen[uid]){ entries.push({ uid:uid, nick:b.nick||uid, online:false }); seen[uid]=true; }
-    });
-    Object.keys(primesMap).forEach(function(k){
-      if(!seen[k]){ entries.push({ uid:k, nick:primesMap[k].nick||k, online:false }); seen[k]=true; }
-    });
-    Object.keys(tagsMap).forEach(function(k){
-      if(!seen[k]){ entries.push({ uid:k, nick:tagsMap[k].nick||k, online:false }); seen[k]=true; }
-    });
-
-    if(!entries.length){
-      list.innerHTML='<div class="user-card" style="cursor:default;opacity:.7"><div class="info">Kullanıcı yok</div></div>';
-      return;
-    }
-
     entries.sort(function(a,b){ return (a.nick||"").localeCompare(b.nick||""); });
     entries.forEach(function(u){
-      const banned=isBanned(u.uid,u.nick);
-      const prime=!!primesMap[u.uid];
-      const tag=tagsMap[u.uid]&&tagsMap[u.uid].tag;
-      const card=document.createElement("div");
-      card.className="user-card"+(selectedUid===u.uid?" selected":"");
-      let badges="";
-      if(u.uid===currentUser.uid) badges+='<span class="badge badge-you">Sen</span>';
-      if(prime) badges+='<span class="badge badge-prime">PRIME</span>';
-      if(banned) badges+='<span class="badge badge-ban">BAN</span>';
-      if(tag) badges+='<span class="badge badge-tag">'+escapeHtml(tag)+'</span>';
-      card.innerHTML='<div class="avatar">👤</div><div class="info"><div class="name-row"><span class="name">'+escapeHtml(u.nick||"?")+'</span>'+badges+
-        '</div><div class="meta">'+(u.online?"Online":"Offline")+' · <span class="uid-short">'+escapeHtml((u.uid||"").slice(0,10))+'</span></div></div>';
+      const card=document.createElement("div"); card.className="user-card"+(selectedUid===u.uid?" selected":"");
+      let badges=""; if(u.uid===currentUser.uid) badges+='<span class="badge badge-you">Sen</span>';
+      if(primesMap[u.uid]) badges+='<span class="badge badge-prime">PRIME</span>';
+      if(isBanned(u.uid,u.nick)) badges+='<span class="badge badge-ban">BAN</span>';
+      if(tagsMap[u.uid]&&tagsMap[u.uid].tag) badges+='<span class="badge badge-tag">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+      card.innerHTML='<div class="avatar">👤</div><div class="info"><div class="name-row"><span class="name">'+escapeHtml(u.nick||"?")+'</span>'+badges+'</div><div class="meta">'+(u.online?"Online":"Offline")+'</div></div>';
       card.onclick=function(){ selectedUid=u.uid; applyAdminOnUser(u); refreshAdminList(); };
       list.appendChild(card);
     });
   }
-
   function applyAdminOnUser(u){
-    setMsg("");
     if(adminAct==="ban"){
-      if(isBanned(u.uid,u.nick)){
-        db.ref("moderation/bans/"+u.uid).remove();
-        // also remove nick_ keys
-        Object.keys(bansMap).forEach(function(k){
-          if((bansMap[k].nick||"").toLowerCase()===(u.nick||"").toLowerCase()) db.ref("moderation/bans/"+k).remove();
-        });
-        setMsg(u.nick+" banı kaldırıldı.", true);
-      } else {
-        db.ref("moderation/bans/"+u.uid).set({ uid:u.uid, nick:u.nick, by:currentUser.nick, at:Date.now() });
-        db.ref("channels/"+currentChannel+"/online/"+u.uid).remove();
-        setMsg(u.nick+" banlandı.", true);
-      }
+      if(isBanned(u.uid,u.nick)){ db.ref("moderation/bans/"+u.uid).remove(); setMsg(u.nick+" ban kalktı.",true); }
+      else { db.ref("moderation/bans/"+u.uid).set({uid:u.uid,nick:u.nick,by:currentUser.nick,at:Date.now()}); db.ref("channels/"+currentChannel+"/online/"+u.uid).remove(); setMsg(u.nick+" banlandı.",true); }
     } else if(adminAct==="prime"){
-      if(primesMap[u.uid]){
-        db.ref("moderation/primes/"+u.uid).remove();
-        setMsg(u.nick+" prime alındı.", true);
-      } else {
-        db.ref("moderation/primes/"+u.uid).set({ uid:u.uid, nick:u.nick, at:Date.now() });
-        setMsg(u.nick+" prime verildi.", true);
-      }
-    } else if(adminAct==="tag"){
-      selectedUid=u.uid;
-      setMsg(u.nick+" seçildi — tag yazıp Uygula'ya bas.", true);
-    }
+      if(primesMap[u.uid]){ db.ref("moderation/primes/"+u.uid).remove(); setMsg("Prime alındı.",true); }
+      else { db.ref("moderation/primes/"+u.uid).set({uid:u.uid,nick:u.nick,at:Date.now()}); setMsg("Prime verildi.",true); }
+    } else if(adminAct==="tag"){ selectedUid=u.uid; setMsg(u.nick+" seçildi.",true); }
   }
-
-  $("admin-do-btn").addEventListener("click", function(){
+  $("admin-do-btn").onclick=function(){
     const val=($("admin-extra-input").value||"").trim();
     if(adminAct==="tag"){
-      if(!selectedUid){ setMsg("Önce kullanıcı seç."); return; }
-      if(!val){ setMsg("Tag yaz."); return; }
-      const nick=(channelUsers[selectedUid]&&channelUsers[selectedUid].nick)||(tagsMap[selectedUid]&&tagsMap[selectedUid].nick)||selectedUid;
-      db.ref("moderation/tags/"+selectedUid).set({ uid:selectedUid, nick:nick, tag:val.slice(0,12), at:Date.now() });
-      $("admin-extra-input").value="";
-      setMsg("Tag verildi: "+val, true);
+      if(!selectedUid){ setMsg("Kişi seç."); return; }
+      if(!val){ db.ref("moderation/tags/"+selectedUid).remove(); setMsg("Tag silindi.",true); return; }
+      const nick=(channelUsers[selectedUid]&&channelUsers[selectedUid].nick)||selectedUid;
+      db.ref("moderation/tags/"+selectedUid).set({uid:selectedUid,nick:nick,tag:val.slice(0,12),at:Date.now()});
+      $("admin-extra-input").value=""; setMsg("Tag verildi.",true);
     } else if(adminAct==="page"){
-      if(!val){ setMsg("Sayfa adı gir."); return; }
+      if(!val){ setMsg("İsim gir."); return; }
       const id=slugify(val.replace(/^#/,""));
-      if(channelsMap[id]){ setMsg("Zaten var."); return; }
-      db.ref("channelList/"+id).set({ id:id, name:val.toLowerCase().replace(/^#/,""), topic:val+" sayfası", createdAt:Date.now(), byAdmin:true });
-      $("admin-extra-input").value="";
-      setMsg("Sayfa eklendi: #"+id, true);
+      if(channelsMap[id]){ setMsg("Var."); return; }
+      db.ref("channelList/"+id).set({id:id,name:val.toLowerCase().replace(/^#/,""),topic:val+" sayfası",createdAt:Date.now(),byAdmin:true});
+      $("admin-extra-input").value=""; setMsg("Eklendi.",true);
     }
-  });
-
-  // long-press style: double action for clear tag - if tag act and user already has tag, clicking toggles clear when extra empty
-  // handled: click selects; if already has tag and click again with empty - we toggle on second click in apply - for tag we only select
-
-  document.querySelectorAll(".admin-act").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      document.querySelectorAll(".admin-act").forEach(function(b){ b.classList.remove("active"); });
-      btn.classList.add("active");
-      adminAct=btn.dataset.act;
-      selectedUid=null;
-      updateAdminChrome();
-      refreshAdminList();
-    });
-  });
-
-  // clear tag: if user has tag, second button - add small helper via clicking selected user when they have tag and input empty
-  // Simpler: right side of tag list - when user selected and has tag, do-btn can say "Tag Sil" if input empty
-  $("admin-extra-input").addEventListener("input", function(){
-    if(adminAct==="tag") $("admin-do-btn").textContent=this.value.trim()?"Tag Ver":"Tag Sil";
-  });
-  // Tag Sil when empty + selected
-  const origDo=$("admin-do-btn").onclick;
-  $("admin-do-btn").addEventListener("click", function(){
-    if(adminAct==="tag" && !($("admin-extra-input").value||"").trim() && selectedUid){
-      db.ref("moderation/tags/"+selectedUid).remove();
-      setMsg("Tag silindi.", true);
-    }
-  });
-
-  $("admin-pass-close").onclick=closeAdmin;
-  $("admin-panel-close").onclick=closeAdmin;
-  $("admin-pass-submit").onclick=function(){
-    if($("admin-pass-input").value===ADMIN_PASSWORD) openAdminPanel();
-    else $("admin-pass-error").textContent="Şifre yanlış!";
   };
-  $("admin-pass-input").addEventListener("keydown", function(e){ if(e.key==="Enter") $("admin-pass-submit").click(); });
-  $("admin-pass-modal").addEventListener("click", function(e){ if(e.target===this) closeAdmin(); });
-  $("admin-panel-modal").addEventListener("click", function(e){ if(e.target===this) closeAdmin(); });
+  document.querySelectorAll(".admin-act").forEach(function(btn){
+    btn.onclick=function(){ document.querySelectorAll(".admin-act").forEach(function(b){b.classList.remove("active");}); btn.classList.add("active"); adminAct=btn.dataset.act; selectedUid=null; updateAdminChrome(); refreshAdminList(); };
+  });
+  $("admin-pass-close").onclick=closeAdmin; $("admin-panel-close").onclick=closeAdmin;
+  $("admin-pass-submit").onclick=function(){ if($("admin-pass-input").value===ADMIN_PASSWORD) openAdminPanel(); else $("admin-pass-error").textContent="Şifre yanlış!"; };
+  $("admin-pass-input").onkeydown=function(e){ if(e.key==="Enter") $("admin-pass-submit").click(); };
+  $("admin-pass-modal").onclick=function(e){ if(e.target===this) closeAdmin(); };
+  $("admin-panel-modal").onclick=function(e){ if(e.target===this) closeAdmin(); };
 
-  // ----- profile / auth (same as before, condensed) -----
-  $("btn-profile").onclick=function(e){
-    e.stopPropagation();
+  // profile
+  function openProfile(){
     if(!currentUser) return;
+    const av=$("profile-avatar");
+    av.textContent=(currentUser.nick||"?").charAt(0).toUpperCase();
     $("profile-nick").value=currentUser.nick||"";
     $("profile-email").textContent=currentUser.email||"-";
     $("profile-uid").textContent=currentUser.uid||"-";
+    $("profile-device").textContent=isMobile?"Mobil tarayıcı":"Masaüstü tarayıcı";
+    const badges=$("profile-badges"); badges.innerHTML="";
+    badges.innerHTML+='<span class="pb-online">Online</span>';
+    if(primesMap[currentUser.uid]) badges.innerHTML+='<span class="pb-prime">★ PRIME</span>';
+    if(tagsMap[currentUser.uid]&&tagsMap[currentUser.uid].tag) badges.innerHTML+='<span class="pb-tag">'+escapeHtml(tagsMap[currentUser.uid].tag)+'</span>';
     $("profile-panel").classList.toggle("hidden");
-  };
+  }
+  $("btn-profile").onclick=function(e){ e.stopPropagation(); openProfile(); };
   $("profile-close").onclick=function(){ $("profile-panel").classList.add("hidden"); };
   $("profile-save").onclick=function(){
     const n=$("profile-nick").value.trim().slice(0,20); if(!n||!currentUser) return;
@@ -584,45 +532,42 @@ button { cursor:pointer; font-family:inherit; }
     if(presenceRef) presenceRef.update({nick:n});
     $("profile-panel").classList.add("hidden");
   };
-  document.addEventListener("click", function(e){
+  document.addEventListener("click",function(e){
     const p=$("profile-panel");
     if(!p.classList.contains("hidden")&&!p.contains(e.target)&&e.target.id!=="btn-profile") p.classList.add("hidden");
   });
 
+  // auth UI
   document.querySelectorAll(".tab").forEach(function(tab){
     tab.onclick=function(){
-      document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+      document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active");});
       tab.classList.add("active");
       const login=tab.dataset.tab==="login";
       $("login-form").classList.toggle("hidden",!login);
       $("register-form").classList.toggle("hidden",login);
-      $("login-error").textContent=""; $("reg-error").textContent="";
     };
   });
-
   $("login-button").onclick=async function(){
     $("login-error").textContent=""; this.disabled=true;
     try{
       const email=$("login-email").value.trim(), pass=$("login-pass").value;
-      if(!email||!pass) throw {code:"auth/invalid-email"};
       await auth.setPersistence($("remember-me").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
       await auth.signInWithEmailAndPassword(email,pass);
-    }catch(e){
-      $("login-error").textContent=(e.code==="auth/invalid-credential"||e.code==="auth/wrong-password")?"E-posta veya şifre yanlış!":(e.message||"Hata");
-    } finally { this.disabled=false; }
+    }catch(e){ $("login-error").textContent="Giriş başarısız."; }
+    finally{ this.disabled=false; }
   };
   $("register-button").onclick=async function(){
-    $("reg-error").textContent=""; $("reg-error").className="error"; this.disabled=true;
+    $("reg-error").textContent=""; this.disabled=true;
     try{
       const nick=$("reg-nick").value.trim(), email=$("reg-email").value.trim(), pass=$("reg-pass").value;
-      if(!nick||nick.length<3) throw new Error("Nick en az 3 karakter.");
+      if(nick.length<3) throw new Error("Nick kısa");
       await auth.setPersistence($("remember-me-reg").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
       const r=await auth.createUserWithEmailAndPassword(email,pass);
       await r.user.updateProfile({displayName:nick});
       await db.ref("users/"+r.user.uid).set({nick:nick,email:email,createdAt:Date.now()});
-      $("reg-error").className="success"; $("reg-error").textContent="Hesap oluşturuldu!";
-    }catch(e){ $("reg-error").textContent=e.message||"Kayıt hatası"; }
-    finally { this.disabled=false; }
+      $("reg-error").className="success"; $("reg-error").textContent="Oluşturuldu!";
+    }catch(e){ $("reg-error").className="error"; $("reg-error").textContent=e.message||"Hata"; }
+    finally{ this.disabled=false; }
   };
   $("login-pass").onkeydown=function(e){ if(e.key==="Enter") $("login-button").click(); };
   $("reg-pass").onkeydown=function(e){ if(e.key==="Enter") $("register-button").click(); };
@@ -639,62 +584,137 @@ button { cursor:pointer; font-family:inherit; }
       if(messagesRef) messagesRef.off();
       if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} }
       if(onlineRef) onlineRef.off();
-      try{ db.ref("channelList").off(); db.ref("moderation/bans").off(); db.ref("moderation/primes").off(); db.ref("moderation/tags").off(); }catch(e){}
-      currentUser=null; $("message-input").disabled=true; $("send-btn").disabled=true;
-      $("messages").innerHTML=""; $("user-list").innerHTML=""; $("user-count").textContent="(0)";
-      closeAdmin(); showAuth();
+      currentUser=null; closeAdmin(); showAuth();
     }
   });
 
   function joinChannel(id){
     if(!currentUser) return;
-    if(messagesRef) messagesRef.off();
+    if(messagesRef){ messagesRef.off(); messagesRef=null; }
     if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{presenceRef.remove();}catch(e){} }
     if(onlineRef) onlineRef.off();
-    currentChannel=id;
+    Object.keys(msgEls).forEach(function(k){ delete msgEls[k]; });
+    currentChannel=id; editingMsgId=null;
     const ch=channelsMap[id]||{}, dn=ch.name||id;
-    $("current-channel").textContent="#"+dn; $("channel-topic").textContent=ch.topic||"Kanal";
+    $("current-channel").textContent="#"+dn; $("channel-topic").textContent=ch.topic||"";
     $("titlebar-text").textContent="mIRC - [#"+dn+"]"; $("sb-channel").textContent="#"+dn;
     renderChannelTabs(); $("messages").innerHTML=""; addSystem(currentUser.nick+" joined #"+dn);
     checkSelfBan();
-    messagesRef=db.ref("channels/"+id+"/messages").limitToLast(80);
-    messagesRef.on("child_added", function(s){ if(s.val()) addMessage(s.val()); });
+    messagesRef=db.ref("channels/"+id+"/messages").limitToLast(100);
+    messagesRef.on("child_added", function(s){ renderMessage(s.key, s.val(), false); });
+    messagesRef.on("child_changed", function(s){ renderMessage(s.key, s.val(), true); });
+    messagesRef.on("child_removed", function(s){
+      if(msgEls[s.key]){ msgEls[s.key].remove(); delete msgEls[s.key]; }
+    });
     if(!isBanned(currentUser.uid,currentUser.nick)){
       presenceRef=db.ref("channels/"+id+"/online/"+currentUser.uid);
-      presenceRef.set({nick:currentUser.nick,uid:currentUser.uid,lastSeen:Date.now()});
+      presenceRef.set({nick:currentUser.nick,uid:currentUser.uid,lastSeen:Date.now(),device:isMobile?"mobile":"desktop"});
       presenceRef.onDisconnect().remove();
     } else presenceRef=null;
     onlineRef=db.ref("channels/"+id+"/online");
-    onlineRef.on("value", function(s){ channelUsers=s.val()||{}; renderUsers(); refreshAdminList(); });
+    onlineRef.on("value",function(s){ channelUsers=s.val()||{}; renderUsers(); refreshAdminList(); });
   }
 
   function renderUsers(){
     const list=Object.values(channelUsers); const ul=$("user-list"); ul.innerHTML="";
     $("user-count").textContent="("+list.length+")";
-    list.sort(function(a,b){ return (a.nick||"").localeCompare(b.nick||""); }).forEach(function(u){
+    list.sort(function(a,b){return (a.nick||"").localeCompare(b.nick||"");}).forEach(function(u){
       const li=document.createElement("li");
       if(u.uid===currentUser.uid) li.classList.add("me");
-      let h=""; if(primesMap[u.uid]) h+='<span class="prime-mark">★</span> ';
-      h+=escapeHtml(u.nick||"?");
-      if(tagsMap[u.uid]&&tagsMap[u.uid].tag) h+=' <span class="tag-mark">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+      let h="";
+      if(primesMap[u.uid]) h+='<span class="rainbow">'+escapeHtml(u.nick||"?")+'</span>';
+      else h+=escapeHtml(u.nick||"?");
+      if(tagsMap[u.uid]&&tagsMap[u.uid].tag) h+=' <span class="tag-mark" style="font-size:9px;background:#ddd;padding:0 3px;border-radius:2px;">'+escapeHtml(tagsMap[u.uid].tag)+'</span>';
+      if(u.device==="mobile") h+=' 📱';
       li.innerHTML=h; ul.appendChild(li);
     });
   }
 
-  function addMessage(msg){
-    const div=document.createElement("div");
-    const own=msg.uid===(currentUser&&currentUser.uid);
-    div.className="message"+(own?" own":"");
-    if(msg.type==="system") div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
-    else if(msg.type==="action") div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* '+escapeHtml(msg.nick)+" "+escapeHtml(msg.text)+'</span>';
-    else {
-      let b=""; if(msg.uid&&primesMap[msg.uid]) b+='<span class="prime">★</span>';
-      if(msg.uid&&tagsMap[msg.uid]&&tagsMap[msg.uid].tag) b+='<span class="tag">'+escapeHtml(tagsMap[msg.uid].tag)+'</span>';
-      const c=own?"#008000":getNickColor(msg.nick||"?");
-      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>'+b+'<span class="nick" style="color:'+c+'">&lt;'+escapeHtml(msg.nick||"?")+'&gt;</span><span class="text">'+escapeHtml(msg.text||"")+'</span>';
+  function renderMessage(id, msg, update){
+    if(!msg) return;
+    let div=msgEls[id];
+    if(!div){
+      div=document.createElement("div");
+      div.dataset.id=id;
+      msgEls[id]=div;
+      $("messages").appendChild(div);
     }
-    $("messages").appendChild(div); $("messages").scrollTop=$("messages").scrollHeight;
+    const own=msg.uid===(currentUser&&currentUser.uid);
+    div.className="message"+(own?" own":"")+(msg.type==="system"?" system":"");
+
+    if(msg.type==="system"){
+      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">*** '+escapeHtml(msg.text)+'</span>';
+      return;
+    }
+    if(msg.type==="action"){
+      div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span><span class="text">* '+escapeHtml(msg.nick)+' '+escapeHtml(msg.text)+'</span>';
+      return;
+    }
+
+    let badges="";
+    if(msg.uid&&primesMap[msg.uid]) badges+='<span class="prime">★</span>';
+    if(msg.uid&&tagsMap[msg.uid]&&tagsMap[msg.uid].tag) badges+='<span class="tag">'+escapeHtml(tagsMap[msg.uid].tag)+'</span>';
+    let body="";
+    if(msg.image) body+='<img class="message-img" src="'+msg.image+'" alt="foto">';
+    if(msg.text) body+='<span class="text">'+escapeHtml(msg.text)+'</span>';
+    if(msg.edited) body+='<span class="edited">(düzenlendi)</span>';
+
+    let actions='<div class="message-actions">';
+    actions+='<button type="button" data-act="react">😀</button>';
+    if(own){
+      if(msg.text&&!msg.image) actions+='<button type="button" data-act="edit">Düzenle</button>';
+      actions+='<button type="button" data-act="del">Sil</button>';
+    }
+    actions+='</div>';
+
+    let reacts='<div class="reactions">';
+    if(msg.reactions){
+      Object.keys(msg.reactions).forEach(function(emoji){
+        const users=msg.reactions[emoji]||{};
+        const count=Object.keys(users).length;
+        if(!count) return;
+        const mine=currentUser&&users[currentUser.uid];
+        reacts+='<span class="react-chip'+(mine?" mine":"")+'" data-emoji="'+escapeHtml(emoji)+'">'+emoji+' '+count+'</span>';
+      });
+    }
+    reacts+='</div>';
+
+    div.innerHTML='<span class="time">['+formatTime(msg.time)+']</span>'+badges+nickHtml(msg.nick,msg.uid)+' '+body+actions+reacts;
+
+    const img=div.querySelector(".message-img");
+    if(img) img.onclick=function(){ $("lightbox-img").src=img.src; $("lightbox").classList.remove("hidden"); };
+
+    div.querySelectorAll(".message-actions button").forEach(function(btn){
+      btn.onclick=function(e){
+        e.stopPropagation();
+        const act=btn.dataset.act;
+        if(act==="del"){
+          if(confirm("Mesaj silinsin mi?")) db.ref("channels/"+currentChannel+"/messages/"+id).remove();
+        } else if(act==="edit"){
+          const nt=prompt("Düzenle:", msg.text||"");
+          if(nt!==null && nt.trim()){
+            db.ref("channels/"+currentChannel+"/messages/"+id).update({ text:nt.trim(), edited:true, editedAt:Date.now() });
+          }
+        } else if(act==="react"){
+          const emoji=prompt("Emoji (örn 👍 ❤️ 😂):","👍");
+          if(emoji&&emoji.trim()) toggleReaction(id, msg, emoji.trim().slice(0,4));
+        }
+      };
+    });
+    div.querySelectorAll(".react-chip").forEach(function(chip){
+      chip.onclick=function(){ toggleReaction(id, msg, chip.dataset.emoji); };
+    });
+    if(!update) $("messages").scrollTop=$("messages").scrollHeight;
   }
+
+  function toggleReaction(id, msg, emoji){
+    if(!currentUser) return;
+    const path="channels/"+currentChannel+"/messages/"+id+"/reactions/"+emoji+"/"+currentUser.uid;
+    const has=msg.reactions&&msg.reactions[emoji]&&msg.reactions[emoji][currentUser.uid];
+    if(has) db.ref(path).remove();
+    else db.ref(path).set(true);
+  }
+
   function addSystem(t){
     const d=document.createElement("div"); d.className="message system";
     d.innerHTML='<span class="time">['+formatTime()+']</span><span class="text">*** '+escapeHtml(t)+'</span>';
@@ -702,33 +722,43 @@ button { cursor:pointer; font-family:inherit; }
   }
 
   function sendMessage(){
-    const text=$("message-input").value.trim(); if(!text||!currentUser) return;
+    const text=$("message-input").value.trim();
+    if(!text||!currentUser) return;
     const low=text.toLowerCase();
-    if(low==="admin"||low==="admin mod123"){
+
+    // /admin — mesaj da görünsün, menü açılsın
+    if(low==="admin"||low==="/admin"||low==="admin mod123"||low==="/admin mod123"){
+      db.ref("channels/"+currentChannel+"/messages").push({
+        uid:currentUser.uid, nick:currentUser.nick, text:text, time:Date.now(), type:"message"
+      });
       $("message-input").value="";
-      if(low==="admin mod123") openAdminPanel(); else openAdminPass();
+      if(low.indexOf("mod123")!==-1) openAdminPanel();
+      else openAdminPass();
       return;
     }
+
     if(isBanned(currentUser.uid,currentUser.nick)){ addSystem("Banlısın."); $("message-input").value=""; return; }
+
     if(text.startsWith("/")){
       const p=text.slice(1).trim().split(/\s+/), cmd=p[0].toLowerCase(), arg=p.slice(1).join(" ");
       if(cmd==="me"&&arg) db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:arg,time:Date.now(),type:"action"});
       else if(cmd==="nick"&&arg){ const n=arg.slice(0,20); currentUser.nick=n; $("my-nick").textContent=n; if(auth.currentUser) auth.currentUser.updateProfile({displayName:n}); db.ref("users/"+currentUser.uid).update({nick:n}); if(presenceRef) presenceRef.update({nick:n}); }
-      else if(cmd==="join"&&arg){ const id=slugify(arg.replace(/^#/,"")); if(channelsMap[id]) joinChannel(id); else addSystem("Yok: #"+id); }
-      else if(cmd==="clear"){ $("messages").innerHTML=""; }
-      else if(cmd==="admin") openAdminPass();
+      else if(cmd==="join"&&arg){ const id=slugify(arg.replace(/^#/,"")); if(channelsMap[id]) joinChannel(id); }
+      else if(cmd==="clear") $("messages").innerHTML="";
       else if(cmd==="help") addSystem("/me /nick /join /clear /admin");
       else addSystem("Bilinmeyen: "+cmd);
     } else {
-      db.ref("channels/"+currentChannel+"/messages").push({uid:currentUser.uid,nick:currentUser.nick,text:text,time:Date.now(),type:"message"});
+      db.ref("channels/"+currentChannel+"/messages").push({
+        uid:currentUser.uid, nick:currentUser.nick, text:text, time:Date.now(), type:"message"
+      });
     }
-    $("message-input").value=""; $("message-input").focus();
+    $("message-input").value=""; $("message-input").focus(); ep.classList.add("hidden");
   }
 
   $("send-btn").onclick=sendMessage;
   $("message-input").onkeydown=function(e){ if(e.key==="Enter") sendMessage(); };
   $("btn-logout").onclick=async function(){
-    try{ if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{await presenceRef.remove();}catch(e){} } await auth.signOut(); }catch(e){ alert(e.message); }
+    try{ if(presenceRef){ try{presenceRef.onDisconnect().cancel();}catch(e){} try{await presenceRef.remove();}catch(e){} } await auth.signOut(); }catch(e){}
   };
   $("my-nick").onclick=function(){ $("btn-profile").click(); };
   setInterval(function(){ $("sb-time").textContent=new Date().toLocaleTimeString("tr-TR"); },1000);
